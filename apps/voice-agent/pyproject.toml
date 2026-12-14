@@ -5,7 +5,11 @@ description = "Voxen live call engine (LiveKit Agents). Conversation only; all b
 requires-python = ">=3.12,<3.14"
 dependencies = [
     "httpx==0.28.1",
-    "livekit-agents[azure,silero,turn-detector]==1.9.2",
+    "livekit-agents[azure,silero]==1.9.2",
+    "livekit-plugins-anthropic==1.9.2",
+    "livekit-plugins-deepgram==1.9.2",
+    "livekit-plugins-google==1.9.2",
+    "livekit-plugins-openai==1.9.2",
     "pydantic-settings==2.16.4",
 ]
 
@@ -27,10 +31,20 @@ target-version = "py312"
 select = ["E", "F", "I", "B", "UP", "N", "S", "ANN", "RUF"]
 ignore = ["S101"]
 
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "SLF001"]
+
 [tool.pyright]
 include = ["src", "tests"]
 typeCheckingMode = "strict"
 pythonVersion = "3.12"
+# livekit-agents is only partly typed; keep strict for our code, relax the
+# checks that only flag the library's own missing types.
+reportUnknownMemberType = false
+reportUntypedFunctionDecorator = false
+reportMissingTypeArgument = false
+reportUnknownArgumentType = false
+reportUnknownVariableType = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

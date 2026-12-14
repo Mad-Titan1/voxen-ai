@@ -40,3 +40,28 @@ Where the build brief was open, this is what we chose and why. Newest at the bot
     inside `<Suspense>` instead of `dynamic = "force-dynamic"`.
 13. **Local without Docker.** `make dev` runs `make up` (Docker) first. If you already
     run Postgres 16 and Redis yourself, `./scripts/dev.sh` starts just the three apps.
+
+## Phase 2 (Dec 2026)
+
+14. **Speech: Cloudflare Workers AI while building** (Naushad's choice, Dec 14). Deepgram
+    Nova-3 (listen) and Aura-2 (speak) served by Cloudflare, through LiveKit's
+    Deepgram plugin pointed at Cloudflare's URL. An aiohttp middleware changes the
+    plugin's `Authorization: Token` header to the `Bearer` Cloudflare expects. English
+    only, no South African accent. `SPEECH_PROVIDER=azure` switches to Azure (en/af/zu),
+    which phase 3 needs. To verify on the first real call: that Cloudflare accepts the
+    plugin's query parameters (model, language, keyterm) unchanged.
+15. **Supplier per request** is the `X-Supplier-Id` header, set from `calls/start`, which
+    resolves the dialled number. The API opens an RLS tenant transaction for it, so a
+    wrong id can only ever see an empty supplier.
+16. **Confidence threshold** for product matches is 0.6, and the top match must lead the
+    next by 0.1. Otherwise the agent reads the options and asks. Tuned in phase 3/4.
+17. **Unverified callers** (number not on any account) get default-list prices, and their
+    order is put `on_hold` with reason `unverified` on submit.
+18. **WhatsApp in phase 2** is recorded as a `messages` row with status `fake_sent`. The
+    real send comes in phase 5.
+19. **Latency** is measured in the agent from the caller's final transcript to the agent
+    starting to speak, and stored per agent turn in `call_turns.latency_ms`.
+20. **Turn detection** is left to LiveKit's automatic choice; the old turn-detector
+    plugin is deprecated in livekit-agents 1.9.
+21. **Default LLM** is `claude-haiku-5-5` at temperature 0.2. `LLM_PROVIDER` and
+    `LLM_MODEL` switch to Google or OpenAI without code changes.

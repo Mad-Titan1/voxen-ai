@@ -12,7 +12,7 @@ use axum::http::request::Parts;
 use axum::response::{IntoResponse, Response};
 use axum::routing::{delete, get, patch, post};
 use axum::{Json, Router};
-use chrono::{Datelike, FixedOffset, Utc, Weekday};
+use chrono::{FixedOffset, Utc, Weekday};
 use serde::{Deserialize, Serialize};
 use sqlx::PgConnection;
 use utoipa::ToSchema;
@@ -950,14 +950,7 @@ pub async fn submit_order(
     };
     tx.commit().await.map_err(ApiError::from)?;
 
-    let when = delivery.map(|d| {
-        format!(
-            " for delivery on {} {} {}",
-            d.weekday(),
-            d.day(),
-            month_name(d.month())
-        )
-    });
+    let when = delivery.map(|d| format!(" for delivery on {}", d.format("%A %-d %B")));
     let say = match hold {
         None => format!(
             "Your order is in{}. {}",
@@ -976,26 +969,6 @@ pub async fn submit_order(
         total_incl_vat_cents: totals.total_incl_vat_cents,
         say,
     }))
-}
-
-fn month_name(m: u32) -> &'static str {
-    [
-        "January",
-        "February",
-        "March",
-        "April",
-        "May",
-        "June",
-        "July",
-        "August",
-        "September",
-        "October",
-        "November",
-        "December",
-    ]
-    .get(usize::try_from(m).unwrap_or(1).saturating_sub(1))
-    .copied()
-    .unwrap_or("")
 }
 
 // ---------- call logging ----------

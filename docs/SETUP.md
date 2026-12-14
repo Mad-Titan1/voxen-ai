@@ -41,8 +41,13 @@ make dev     # starts the API, dashboard and voice agent
 Open http://localhost:3000 in your browser. You should see **Voxen** and a green
 "API: ok (database ok…)" badge. Press `Ctrl+C` in the terminal to stop.
 
-The voice agent will say it is "in dev mode without call keys". That is expected
-until phase 2.
+The voice agent will say it is "in dev mode without call keys" until you add the
+phase 2 keys below.
+
+To check the ordering works without any keys, run `make secrets`, copy the
+`AGENT_SERVICE_TOKEN=...` line into `.env`, restart `make dev`, and in a second
+terminal run `make text-call`. It places a scripted 3-product order and prints the
+conversation, ending with the VAT-inclusive total and the delivery day.
 
 ## 4. Look at the test data (optional)
 
@@ -50,16 +55,68 @@ Run `docker exec -it voxen-postgres-1 psql -U voxen` then, for example,
 `select business_name, payment_type from customer_accounts limit 10;`. Type `\q` to
 leave.
 
-## Keys you will need later
+## Phase 2 keys: talk to the agent
 
-You don't need any yet. When we reach each phase, this guide will get the exact
-click-by-click steps and the `.env` line each key goes in:
+You need three free accounts. Put every value in the `.env` file in the project
+folder (open it with any text editor). Never paste keys into a chat. Button names
+can change slightly over time; look for the closest match.
+
+### 1. LiveKit Cloud (the phone line / call room)
+
+1. Go to https://cloud.livekit.io and click **Sign up** (Google sign-in is fine).
+2. It asks you to create a project: name it `voxen-dev`.
+3. In the left menu click **Settings**, then **API Keys**, then **Create key**
+   (name it `voxen-local`).
+4. Copy the three values it shows into `.env`:
+   - **WebSocket URL** (starts with `wss://`) → `LIVEKIT_URL=`
+   - **API Key** → `LIVEKIT_API_KEY=`
+   - **API Secret** (only shown once) → `LIVEKIT_API_SECRET=`
+
+### 2. Cloudflare Workers AI (the listening and speaking voice)
+
+1. Go to https://dash.cloudflare.com/sign-up and create a free account (no card needed).
+2. After signing in, open **Account Home**. Next to your account name click the
+   **⋯** menu, choose **Copy account ID**, and paste it into `.env` as
+   `CLOUDFLARE_ACCOUNT_ID=`.
+3. Click your profile icon (top right) → **Profile** → **API Tokens** →
+   **Create Token**.
+4. Find the **Workers AI** template and click **Use template**, then
+   **Continue to summary** → **Create Token**.
+5. Copy the token (only shown once) into `.env` as `CLOUDFLARE_API_TOKEN=`.
+6. Leave `SPEECH_PROVIDER=cloudflare`. The free tier covers testing; Cloudflare
+   charges about $0.009 per minute of listening past it.
+
+Cloudflare's voices are English only, with an American accent. Afrikaans and
+isiZulu move to Azure in phase 3.
+
+### 3. An AI model key (the brain)
+
+1. Go to https://console.anthropic.com and sign up.
+2. Click **Billing** and add $5 of credit (a day of testing costs a few rand).
+3. Click **API Keys** → **Create Key**, name it `voxen-local`, and copy it into `.env`
+   as `ANTHROPIC_API_KEY=`. Leave `LLM_PROVIDER=anthropic`.
+
+### 4. Make a test call
+
+1. Run `make secrets` and copy the `AGENT_SERVICE_TOKEN=` line into `.env` (once).
+2. Run `make dev`. The `[agent]` lines should say it registered with LiveKit.
+3. Open https://agents-playground.livekit.io, choose **LiveKit Cloud**, sign in and
+   pick the `voxen-dev` project, then click **Connect** and allow the microphone.
+4. The agent greets you as Mzansi Traders. Because a browser has no phone number,
+   it will ask for your account number: say "SPA 001", then order, for example,
+   "two Coke two litre, three Iwisa ten kilo, and four Sunlight liquid".
+5. After the call, the order, every transcript line and its response time are in
+   the database (`orders`, `calls`, `call_turns` tables). The dashboard shows them
+   from phase 6.
+
+## Keys for later phases
+
+When we reach each phase, this guide gets the exact steps and the `.env` line each
+key goes in:
 
 | Phase | Account | Cost while building |
 | --- | --- | --- |
-| 2 | LiveKit Cloud (calls) | Free plan |
-| 2 | Microsoft Azure Speech (voices, en/af/zu) | Free tier |
-| 2 | One LLM API key (Anthropic, Google or OpenAI) | Pay as you go, a few rand a day of testing |
+| 3 | Microsoft Azure Speech (Afrikaans and isiZulu voices) | Free tier |
 | 5 | Meta WhatsApp Cloud API, Resend (email) | Free test numbers / free tier |
 | 7 | Sage Business Cloud and Xero developer accounts | Free sandboxes |
 | 8 | Paystack, Yoco test keys | Free test mode |

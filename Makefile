@@ -3,7 +3,7 @@ SHELL := /bin/bash
 DATABASE_URL ?= postgres://voxen:voxen@localhost:5432/voxen
 export DATABASE_URL
 
-.PHONY: help setup up down dev seed test test-api test-agent test-dashboard lint fmt secrets
+.PHONY: help setup up down dev seed text-call test test-api test-agent test-dashboard lint fmt secrets
 
 help: ## List commands
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-16s %s\n", $$1, $$2}'
@@ -25,6 +25,9 @@ dev: up ## Start everything: Postgres, Redis, API, dashboard, voice agent
 
 seed: ## Load the fake supplier "Mzansi Traders" (safe to run again)
 	cd apps/api && cargo run -q -p db --bin seed
+
+text-call: ## Scripted 3-product English order through the agent tools (API must be running)
+	cd apps/voice-agent && uv run python -m voice_agent.text_call
 
 test: test-api test-agent test-dashboard ## Run every test
 

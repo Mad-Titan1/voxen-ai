@@ -13,7 +13,7 @@ import sys
 
 from livekit.agents import AgentServer, cli
 
-from voice_agent.agent import entrypoint
+from voice_agent.agent import entrypoint, prewarm
 from voice_agent.api_client import ApiClient
 from voice_agent.config import Settings
 
@@ -42,8 +42,11 @@ def build_server(settings: Settings) -> AgentServer:
         ws_url=settings.livekit_url,
         api_key=settings.livekit_api_key,
         api_secret=settings.livekit_api_secret,
+        setup_fnc=prewarm,
     )
-    server.rtc_session(entrypoint, agent_name=settings.app_name.lower())
+    # No agent_name: LiveKit dispatches the agent to every new room, which is what
+    # the browser playground and SIP calls need while we have one agent.
+    server.rtc_session(entrypoint)
     return server
 
 
