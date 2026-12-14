@@ -1,0 +1,27 @@
+[package]
+name = "db"
+description = "Postgres access: migrations, tenant-scoped transactions (RLS), queries, seed data."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "seed"
+path = "src/bin/seed.rs"
+
+[dependencies]
+anyhow.workspace = true
+chrono.workspace = true
+domain.workspace = true
+dotenvy.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true
+
+[lints]
+workspace = true

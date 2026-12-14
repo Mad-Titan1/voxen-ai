@@ -1,0 +1,11 @@
+[package]
+name = "jobs"
+description = "Postgres-backed job queue and workers."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true
