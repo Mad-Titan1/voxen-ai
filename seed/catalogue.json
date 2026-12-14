@@ -1,0 +1,1905 @@
+{
+ "_note": "Made-up test catalogue for the fake supplier Mzansi Traders. Prices are excl. VAT in cents for the Standard list. Afrikaans and isiZulu spoken names are first drafts and must be checked by native speakers before a pilot.",
+ "sizes": {
+  "330ml": {
+   "en": "three thirty can",
+   "af": "drie-dertig blikkie",
+   "zu": "ikani elincane"
+  },
+  "440ml": {
+   "en": "four forty can",
+   "af": "vier-veertig blikkie",
+   "zu": "ikani elikhulu"
+  },
+  "500ml": {
+   "en": "five hundred ml",
+   "af": "vyfhonderd ml",
+   "zu": "amamililitha angamakhulu amahlanu"
+  },
+  "750ml": {
+   "en": "seven fifty",
+   "af": "sewe-vyftig",
+   "zu": "amamililitha angamakhulu ayisikhombisa namashumi amahlanu"
+  },
+  "1L": {
+   "en": "one litre",
+   "af": "een liter",
+   "zu": "ilitha elilodwa"
+  },
+  "1.5L": {
+   "en": "one and a half litre",
+   "af": "een en 'n half liter",
+   "zu": "ilitha nengxenye"
+  },
+  "2L": {
+   "en": "two litre",
+   "af": "twee liter",
+   "zu": "amalitha amabili"
+  },
+  "5L": {
+   "en": "five litre",
+   "af": "vyf liter",
+   "zu": "amalitha amahlanu"
+  },
+  "20L": {
+   "en": "twenty litre",
+   "af": "twintig liter",
+   "zu": "amalitha angamashumi amabili"
+  },
+  "100g": {
+   "en": "hundred gram",
+   "af": "honderd gram",
+   "zu": "amagremu ayikhulu"
+  },
+  "250g": {
+   "en": "two fifty gram",
+   "af": "tweehonderd-en-vyftig gram",
+   "zu": "amagremu angamakhulu amabili namashumi amahlanu"
+  },
+  "500g": {
+   "en": "five hundred gram",
+   "af": "vyfhonderd gram",
+   "zu": "amagremu angamakhulu amahlanu"
+  },
+  "1kg": {
+   "en": "one kilo",
+   "af": "een kilo",
+   "zu": "ikhilo elilodwa"
+  },
+  "2kg": {
+   "en": "two kilo",
+   "af": "twee kilo",
+   "zu": "amakhilo amabili"
+  },
+  "2.5kg": {
+   "en": "two and a half kilo",
+   "af": "twee en 'n half kilo",
+   "zu": "amakhilo amabili nengxenye"
+  },
+  "5kg": {
+   "en": "five kilo",
+   "af": "vyf kilo",
+   "zu": "amakhilo amahlanu"
+  },
+  "10kg": {
+   "en": "ten kilo",
+   "af": "tien kilo",
+   "zu": "amakhilo ayishumi"
+  },
+  "12.5kg": {
+   "en": "twelve and a half kilo",
+   "af": "twaalf en 'n half kilo",
+   "zu": "amakhilo ayishumi nambili nengxenye"
+  },
+  "25kg": {
+   "en": "twenty five kilo",
+   "af": "vyf-en-twintig kilo",
+   "zu": "amakhilo angamashumi amabili nanhlanu"
+  },
+  "50kg": {
+   "en": "fifty kilo",
+   "af": "vyftig kilo",
+   "zu": "amakhilo angamashumi amahlanu"
+  },
+  "single": {
+   "en": "single",
+   "af": "enkel",
+   "zu": "eyodwa"
+  },
+  "pack": {
+   "en": "pack",
+   "af": "pak",
+   "zu": "iphakethe"
+  },
+  "box": {
+   "en": "box",
+   "af": "boks",
+   "zu": "ibhokisi"
+  },
+  "100ml": {
+   "en": "hundred ml",
+   "af": "honderd ml",
+   "zu": "amamililitha ayikhulu"
+  },
+  "200ml": {
+   "en": "two hundred ml",
+   "af": "tweehonderd ml",
+   "zu": "amamililitha angamakhulu amabili"
+  },
+  "300ml": {
+   "en": "three hundred ml",
+   "af": "driehonderd ml",
+   "zu": "amamililitha angamakhulu amathathu"
+  },
+  "400g": {
+   "en": "four hundred gram",
+   "af": "vierhonderd gram",
+   "zu": "amagremu angamakhulu amane"
+  },
+  "410g": {
+   "en": "four ten tin",
+   "af": "vier-tien blik",
+   "zu": "ithini elincane"
+  },
+  "750g": {
+   "en": "seven fifty gram",
+   "af": "sewehonderd-en-vyftig gram",
+   "zu": "amagremu angamakhulu ayisikhombisa namashumi amahlanu"
+  },
+  "800g": {
+   "en": "eight hundred gram",
+   "af": "agthonderd gram",
+   "zu": "amagremu angamakhulu ayisishiyagalombili"
+  }
+ },
+ "families": [
+  {
+   "brand": "Coca-Cola",
+   "name": "Coca-Cola Original",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "coke",
+     "coca cola"
+    ],
+    "af": [
+     "coke"
+    ],
+    "zu": [
+     "ikhoki",
+     "coke"
+    ]
+   },
+   "variants": [
+    [
+     "330ml",
+     "24 x 330ml",
+     1150
+    ],
+    [
+     "500ml",
+     "24 x 500ml",
+     1395
+    ],
+    [
+     "1L",
+     "12 x 1L",
+     1650
+    ],
+    [
+     "1.5L",
+     "6 x 1.5L",
+     2050
+    ],
+    [
+     "2L",
+     "6 x 2L",
+     2450
+    ]
+   ]
+  },
+  {
+   "brand": "Coca-Cola",
+   "name": "Coke No Sugar",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "coke zero",
+     "coke no sugar"
+    ],
+    "af": [
+     "coke sonder suiker"
+    ],
+    "zu": [
+     "ikhoki engenashukela"
+    ]
+   },
+   "variants": [
+    [
+     "330ml",
+     "24 x 330ml",
+     1150
+    ],
+    [
+     "500ml",
+     "24 x 500ml",
+     1395
+    ],
+    [
+     "2L",
+     "6 x 2L",
+     2450
+    ]
+   ]
+  },
+  {
+   "brand": "Fanta",
+   "name": "Fanta Orange",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "fanta",
+     "fanta orange"
+    ],
+    "af": [
+     "fanta lemoen"
+    ],
+    "zu": [
+     "ifanta",
+     "fanta orange"
+    ]
+   },
+   "variants": [
+    [
+     "330ml",
+     "24 x 330ml",
+     1090
+    ],
+    [
+     "500ml",
+     "24 x 500ml",
+     1350
+    ],
+    [
+     "2L",
+     "6 x 2L",
+     2290
+    ]
+   ]
+  },
+  {
+   "brand": "Sprite",
+   "name": "Sprite",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "sprite"
+    ],
+    "af": [
+     "sprite"
+    ],
+    "zu": [
+     "isprite"
+    ]
+   },
+   "variants": [
+    [
+     "330ml",
+     "24 x 330ml",
+     1090
+    ],
+    [
+     "2L",
+     "6 x 2L",
+     2290
+    ]
+   ]
+  },
+  {
+   "brand": "Stoney",
+   "name": "Stoney Ginger Beer",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "stoney",
+     "ginger beer"
+    ],
+    "af": [
+     "stoney",
+     "gemmerbier"
+    ],
+    "zu": [
+     "istoney"
+    ]
+   },
+   "variants": [
+    [
+     "330ml",
+     "24 x 330ml",
+     1120
+    ],
+    [
+     "2L",
+     "6 x 2L",
+     2350
+    ]
+   ]
+  },
+  {
+   "brand": "Iron Brew",
+   "name": "Iron Brew",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "iron brew"
+    ],
+    "af": [
+     "iron brew"
+    ],
+    "zu": [
+     "i-iron brew"
+    ]
+   },
+   "variants": [
+    [
+     "330ml",
+     "24 x 330ml",
+     1080
+    ],
+    [
+     "2L",
+     "6 x 2L",
+     2250
+    ]
+   ]
+  },
+  {
+   "brand": "Oros",
+   "name": "Oros Orange Squash",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "oros"
+    ],
+    "af": [
+     "oros"
+    ],
+    "zu": [
+     "i-oros"
+    ]
+   },
+   "variants": [
+    [
+     "1L",
+     "6 x 1L",
+     3990
+    ],
+    [
+     "2L",
+     "6 x 2L",
+     6450
+    ],
+    [
+     "5L",
+     "single",
+     9890
+    ]
+   ]
+  },
+  {
+   "brand": "Bonaqua",
+   "name": "Bonaqua Still Water",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "bonaqua",
+     "still water"
+    ],
+    "af": [
+     "bonaqua",
+     "water"
+    ],
+    "zu": [
+     "amanzi",
+     "ibonaqua"
+    ]
+   },
+   "variants": [
+    [
+     "500ml",
+     "24 x 500ml",
+     690
+    ],
+    [
+     "1.5L",
+     "6 x 1.5L",
+     1050
+    ],
+    [
+     "5L",
+     "4 x 5L",
+     2390
+    ]
+   ]
+  },
+  {
+   "brand": "Red Bull",
+   "name": "Red Bull Energy Drink",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "red bull"
+    ],
+    "af": [
+     "red bull"
+    ],
+    "zu": [
+     "iredbull"
+    ]
+   },
+   "variants": [
+    [
+     "250g",
+     "24 x 250ml",
+     2550
+    ]
+   ]
+  },
+  {
+   "brand": "Ceres",
+   "name": "Ceres Medley of Fruits",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "ceres",
+     "ceres juice"
+    ],
+    "af": [
+     "ceres sap"
+    ],
+    "zu": [
+     "ijusi yeceres"
+    ]
+   },
+   "variants": [
+    [
+     "1L",
+     "12 x 1L",
+     3150
+    ],
+    [
+     "200ml",
+     "24 x 200ml",
+     1250
+    ]
+   ]
+  },
+  {
+   "brand": "Iwisa",
+   "name": "Iwisa Super Maize Meal",
+   "vat": false,
+   "spoken": {
+    "en": [
+     "iwisa",
+     "maize meal",
+     "mealie meal",
+     "pap"
+    ],
+    "af": [
+     "mieliemeel",
+     "iwisa"
+    ],
+    "zu": [
+     "impuphu",
+     "iwisa",
+     "upuphu"
+    ]
+   },
+   "variants": [
+    [
+     "1kg",
+     "10 x 1kg",
+     1190
+    ],
+    [
+     "2.5kg",
+     "single",
+     3290
+    ],
+    [
+     "5kg",
+     "single",
+     5990
+    ],
+    [
+     "10kg",
+     "single",
+     11290
+    ],
+    [
+     "12.5kg",
+     "single",
+     13490
+    ]
+   ]
+  },
+  {
+   "brand": "White Star",
+   "name": "White Star Super Maize Meal",
+   "vat": false,
+   "spoken": {
+    "en": [
+     "white star",
+     "white star pap"
+    ],
+    "af": [
+     "white star mieliemeel"
+    ],
+    "zu": [
+     "impuphu ye-white star"
+    ]
+   },
+   "variants": [
+    [
+     "2.5kg",
+     "single",
+     3150
+    ],
+    [
+     "5kg",
+     "single",
+     5790
+    ],
+    [
+     "10kg",
+     "single",
+     10990
+    ],
+    [
+     "12.5kg",
+     "single",
+     12990
+    ]
+   ]
+  },
+  {
+   "brand": "Tastic",
+   "name": "Tastic Long Grain Rice",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "tastic",
+     "rice",
+     "tastic rice"
+    ],
+    "af": [
+     "rys",
+     "tastic"
+    ],
+    "zu": [
+     "irayisi",
+     "itastic"
+    ]
+   },
+   "variants": [
+    [
+     "1kg",
+     "10 x 1kg",
+     2690
+    ],
+    [
+     "2kg",
+     "single",
+     5190
+    ],
+    [
+     "5kg",
+     "single",
+     12490
+    ],
+    [
+     "10kg",
+     "single",
+     23990
+    ]
+   ]
+  },
+  {
+   "brand": "Selati",
+   "name": "Selati White Sugar",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "selati",
+     "sugar",
+     "white sugar"
+    ],
+    "af": [
+     "suiker",
+     "wit suiker"
+    ],
+    "zu": [
+     "ushukela",
+     "ushukela omhlophe"
+    ]
+   },
+   "variants": [
+    [
+     "1kg",
+     "10 x 1kg",
+     2050
+    ],
+    [
+     "2.5kg",
+     "single",
+     4990
+    ],
+    [
+     "10kg",
+     "single",
+     18990
+    ],
+    [
+     "50kg",
+     "single",
+     89900
+    ]
+   ]
+  },
+  {
+   "brand": "Snowflake",
+   "name": "Snowflake Cake Wheat Flour",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "snowflake",
+     "cake flour",
+     "flour"
+    ],
+    "af": [
+     "koekmeel",
+     "meel"
+    ],
+    "zu": [
+     "ufulawa",
+     "isnowflake"
+    ]
+   },
+   "variants": [
+    [
+     "1kg",
+     "10 x 1kg",
+     1590
+    ],
+    [
+     "2.5kg",
+     "single",
+     3690
+    ],
+    [
+     "10kg",
+     "single",
+     13490
+    ]
+   ]
+  },
+  {
+   "brand": "Sunfoil",
+   "name": "Sunfoil Sunflower Oil",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "sunfoil",
+     "cooking oil",
+     "oil"
+    ],
+    "af": [
+     "kookolie",
+     "olie"
+    ],
+    "zu": [
+     "amafutha",
+     "oyela",
+     "isunfoil"
+    ]
+   },
+   "variants": [
+    [
+     "750ml",
+     "single",
+     3290
+    ],
+    [
+     "2L",
+     "single",
+     7990
+    ],
+    [
+     "5L",
+     "single",
+     18990
+    ],
+    [
+     "20L",
+     "single",
+     69900
+    ]
+   ]
+  },
+  {
+   "brand": "Koo",
+   "name": "Koo Baked Beans in Tomato Sauce",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "koo beans",
+     "baked beans",
+     "beans"
+    ],
+    "af": [
+     "boontjies",
+     "koo boontjies"
+    ],
+    "zu": [
+     "ubhontshisi",
+     "ama-beans"
+    ]
+   },
+   "variants": [
+    [
+     "410g",
+     "single",
+     1690
+    ],
+    [
+     "410g",
+     "pack",
+     18990
+    ]
+   ]
+  },
+  {
+   "brand": "All Gold",
+   "name": "All Gold Tomato Sauce",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "all gold",
+     "tomato sauce",
+     "sauce"
+    ],
+    "af": [
+     "tamatiesous"
+    ],
+    "zu": [
+     "isoso",
+     "itamatisi sauce"
+    ]
+   },
+   "variants": [
+    [
+     "500ml",
+     "single",
+     2890
+    ],
+    [
+     "750ml",
+     "single",
+     3690
+    ],
+    [
+     "5L",
+     "single",
+     18990
+    ]
+   ]
+  },
+  {
+   "brand": "Knorr",
+   "name": "Knorrox Beef Stock Cubes",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "knorrox",
+     "stock cubes",
+     "beef cubes"
+    ],
+    "af": [
+     "vleisblokkies",
+     "knorrox"
+    ],
+    "zu": [
+     "iknorrox",
+     "ama-cubes"
+    ]
+   },
+   "variants": [
+    [
+     "box",
+     "24 cubes",
+     2590
+    ],
+    [
+     "pack",
+     "12 x 24 cubes",
+     29900
+    ]
+   ]
+  },
+  {
+   "brand": "Rajah",
+   "name": "Rajah Curry Powder Medium",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "rajah",
+     "curry powder"
+    ],
+    "af": [
+     "kerrie",
+     "rajah"
+    ],
+    "zu": [
+     "ikheri",
+     "irajah"
+    ]
+   },
+   "variants": [
+    [
+     "100g",
+     "single",
+     2990
+    ],
+    [
+     "500g",
+     "single",
+     11990
+    ]
+   ]
+  },
+  {
+   "brand": "Lucky Star",
+   "name": "Lucky Star Pilchards in Tomato Sauce",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "lucky star",
+     "pilchards",
+     "fish tin"
+    ],
+    "af": [
+     "sardiens",
+     "lucky star"
+    ],
+    "zu": [
+     "inhlanzi",
+     "ilucky star",
+     "amapilchards"
+    ]
+   },
+   "variants": [
+    [
+     "400g",
+     "single",
+     2790
+    ],
+    [
+     "400g",
+     "pack",
+     31990
+    ]
+   ]
+  },
+  {
+   "brand": "Ina Paarman",
+   "name": "Ina Paarman Seasoned Salt",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "seasoned salt",
+     "ina paarman"
+    ],
+    "af": [
+     "gegeurde sout"
+    ],
+    "zu": [
+     "usawoti"
+    ]
+   },
+   "variants": [
+    [
+     "250g",
+     "single",
+     4290
+    ]
+   ]
+  },
+  {
+   "brand": "Cerebos",
+   "name": "Cerebos Iodated Table Salt",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "salt",
+     "cerebos"
+    ],
+    "af": [
+     "sout"
+    ],
+    "zu": [
+     "usawoti"
+    ]
+   },
+   "variants": [
+    [
+     "500g",
+     "single",
+     1190
+    ],
+    [
+     "1kg",
+     "single",
+     1990
+    ],
+    [
+     "10kg",
+     "single",
+     15990
+    ]
+   ]
+  },
+  {
+   "brand": "Joko",
+   "name": "Joko Tagless Tea Bags",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "joko",
+     "tea",
+     "joko tea"
+    ],
+    "af": [
+     "tee",
+     "joko"
+    ],
+    "zu": [
+     "itiye",
+     "ijoko"
+    ]
+   },
+   "variants": [
+    [
+     "box",
+     "100 bags",
+     6490
+    ],
+    [
+     "pack",
+     "6 x 100 bags",
+     37990
+    ]
+   ]
+  },
+  {
+   "brand": "Five Roses",
+   "name": "Five Roses Tea Bags",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "five roses",
+     "five roses tea"
+    ],
+    "af": [
+     "five roses tee"
+    ],
+    "zu": [
+     "itiye le-five roses"
+    ]
+   },
+   "variants": [
+    [
+     "box",
+     "100 bags",
+     6690
+    ],
+    [
+     "pack",
+     "6 x 100 bags",
+     38990
+    ]
+   ]
+  },
+  {
+   "brand": "Ricoffy",
+   "name": "Ricoffy Instant Coffee",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "ricoffy",
+     "coffee"
+    ],
+    "af": [
+     "koffie",
+     "ricoffy"
+    ],
+    "zu": [
+     "ikhofi",
+     "iricoffy"
+    ]
+   },
+   "variants": [
+    [
+     "250g",
+     "single",
+     5990
+    ],
+    [
+     "750g",
+     "single",
+     15490
+    ]
+   ]
+  },
+  {
+   "brand": "Cremora",
+   "name": "Cremora Coffee Creamer",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "cremora",
+     "creamer"
+    ],
+    "af": [
+     "cremora"
+    ],
+    "zu": [
+     "icremora"
+    ]
+   },
+   "variants": [
+    [
+     "750g",
+     "single",
+     5990
+    ]
+   ]
+  },
+  {
+   "brand": "Clover",
+   "name": "Clover Long Life Full Cream Milk",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "long life milk",
+     "clover milk",
+     "milk"
+    ],
+    "af": [
+     "melk",
+     "langlewe melk"
+    ],
+    "zu": [
+     "ubisi",
+     "ubisi lweclover"
+    ]
+   },
+   "variants": [
+    [
+     "1L",
+     "6 x 1L",
+     9590
+    ]
+   ]
+  },
+  {
+   "brand": "Albany",
+   "name": "Albany Superior White Bread",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "albany white",
+     "white bread"
+    ],
+    "af": [
+     "witbrood"
+    ],
+    "zu": [
+     "isinkwa esimhlophe"
+    ]
+   },
+   "variants": [
+    [
+     "single",
+     "700g loaf",
+     1690
+    ]
+   ]
+  },
+  {
+   "brand": "Albany",
+   "name": "Albany Brown Bread",
+   "vat": false,
+   "spoken": {
+    "en": [
+     "albany brown",
+     "brown bread"
+    ],
+    "af": [
+     "bruinbrood"
+    ],
+    "zu": [
+     "isinkwa esinsundu"
+    ]
+   },
+   "variants": [
+    [
+     "single",
+     "700g loaf",
+     1490
+    ]
+   ]
+  },
+  {
+   "brand": "Rama",
+   "name": "Rama Original Spread",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "rama",
+     "margarine",
+     "butter"
+    ],
+    "af": [
+     "margarien",
+     "botter"
+    ],
+    "zu": [
+     "irama",
+     "ibhotela"
+    ]
+   },
+   "variants": [
+    [
+     "500g",
+     "single",
+     3290
+    ],
+    [
+     "1kg",
+     "single",
+     5990
+    ]
+   ]
+  },
+  {
+   "brand": "Black Cat",
+   "name": "Black Cat Smooth Peanut Butter",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "black cat",
+     "peanut butter"
+    ],
+    "af": [
+     "grondboontjiebotter"
+    ],
+    "zu": [
+     "ipeanut butter",
+     "iblack cat"
+    ]
+   },
+   "variants": [
+    [
+     "400g",
+     "single",
+     3790
+    ],
+    [
+     "800g",
+     "single",
+     6990
+    ]
+   ]
+  },
+  {
+   "brand": "Simba",
+   "name": "Simba Chips Salt and Vinegar",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "simba",
+     "simba chips",
+     "salt and vinegar"
+    ],
+    "af": [
+     "simba skyfies"
+    ],
+    "zu": [
+     "ama-chips",
+     "isimba"
+    ]
+   },
+   "variants": [
+    [
+     "single",
+     "36g",
+     690
+    ],
+    [
+     "box",
+     "48 x 36g",
+     29900
+    ]
+   ]
+  },
+  {
+   "brand": "Niknaks",
+   "name": "Niknaks Cheese",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "niknaks",
+     "nik naks"
+    ],
+    "af": [
+     "niknaks"
+    ],
+    "zu": [
+     "iniknaks"
+    ]
+   },
+   "variants": [
+    [
+     "single",
+     "55g",
+     790
+    ],
+    [
+     "box",
+     "48 x 55g",
+     33900
+    ]
+   ]
+  },
+  {
+   "brand": "Bakers",
+   "name": "Bakers Tennis Biscuits",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "tennis biscuits",
+     "tennis"
+    ],
+    "af": [
+     "tennis koekies"
+    ],
+    "zu": [
+     "amabhisikidi e-tennis"
+    ]
+   },
+   "variants": [
+    [
+     "single",
+     "200g",
+     2190
+    ],
+    [
+     "box",
+     "24 x 200g",
+     49900
+    ]
+   ]
+  },
+  {
+   "brand": "Handy Andy",
+   "name": "Handy Andy Cream Cleaner Lemon Fresh",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "handy andy",
+     "the yellow handy andy",
+     "handy andy lemon"
+    ],
+    "af": [
+     "handy andy suurlemoen"
+    ],
+    "zu": [
+     "ihandy andy ephuzi"
+    ]
+   },
+   "variants": [
+    [
+     "500ml",
+     "single",
+     2790
+    ],
+    [
+     "750ml",
+     "single",
+     3690
+    ],
+    [
+     "5L",
+     "single",
+     18990
+    ]
+   ]
+  },
+  {
+   "brand": "Handy Andy",
+   "name": "Handy Andy Cream Cleaner Ammonia",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "the green handy andy",
+     "handy andy ammonia"
+    ],
+    "af": [
+     "groen handy andy"
+    ],
+    "zu": [
+     "ihandy andy eluhlaza"
+    ]
+   },
+   "variants": [
+    [
+     "500ml",
+     "single",
+     2790
+    ],
+    [
+     "750ml",
+     "single",
+     3690
+    ]
+   ]
+  },
+  {
+   "brand": "Sunlight",
+   "name": "Sunlight Dishwashing Liquid",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "sunlight liquid",
+     "dishwashing liquid",
+     "sunlight"
+    ],
+    "af": [
+     "skottelgoedseep",
+     "sunlight"
+    ],
+    "zu": [
+     "isunlight",
+     "insipho yezitsha"
+    ]
+   },
+   "variants": [
+    [
+     "750ml",
+     "single",
+     2690
+    ],
+    [
+     "5L",
+     "single",
+     13990
+    ]
+   ]
+  },
+  {
+   "brand": "Sunlight",
+   "name": "Sunlight Laundry Bar Soap",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "sunlight bar",
+     "green bar",
+     "bar soap"
+    ],
+    "af": [
+     "seepstafie",
+     "sunlight seep"
+    ],
+    "zu": [
+     "insipho yokuwasha",
+     "isunlight bar"
+    ]
+   },
+   "variants": [
+    [
+     "500g",
+     "single",
+     1990
+    ],
+    [
+     "box",
+     "20 x 500g",
+     36990
+    ]
+   ]
+  },
+  {
+   "brand": "OMO",
+   "name": "OMO Auto Washing Powder",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "omo",
+     "washing powder"
+    ],
+    "af": [
+     "waspoeier",
+     "omo"
+    ],
+    "zu": [
+     "iomo",
+     "insipho yempuphu"
+    ]
+   },
+   "variants": [
+    [
+     "1kg",
+     "single",
+     5990
+    ],
+    [
+     "2kg",
+     "single",
+     10990
+    ],
+    [
+     "5kg",
+     "single",
+     24990
+    ]
+   ]
+  },
+  {
+   "brand": "Jik",
+   "name": "Jik Regular Bleach",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "jik",
+     "bleach"
+    ],
+    "af": [
+     "bleikmiddel",
+     "jik"
+    ],
+    "zu": [
+     "ijik"
+    ]
+   },
+   "variants": [
+    [
+     "750ml",
+     "single",
+     2490
+    ],
+    [
+     "1.5L",
+     "single",
+     3990
+    ],
+    [
+     "5L",
+     "single",
+     10990
+    ]
+   ]
+  },
+  {
+   "brand": "Doom",
+   "name": "Doom Super Multi Insect Spray",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "doom",
+     "insect spray"
+    ],
+    "af": [
+     "doom",
+     "insekgif"
+    ],
+    "zu": [
+     "idoom"
+    ]
+   },
+   "variants": [
+    [
+     "300ml",
+     "single",
+     4290
+    ],
+    [
+     "box",
+     "12 x 300ml",
+     47990
+    ]
+   ]
+  },
+  {
+   "brand": "Twinsaver",
+   "name": "Twinsaver 2-Ply Toilet Paper",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "toilet paper",
+     "twinsaver",
+     "toilet rolls"
+    ],
+    "af": [
+     "toiletpapier"
+    ],
+    "zu": [
+     "iphepha lasethoyilethi",
+     "itwinsaver"
+    ]
+   },
+   "variants": [
+    [
+     "pack",
+     "9 rolls",
+     5490
+    ],
+    [
+     "box",
+     "48 rolls",
+     26990
+    ]
+   ]
+  },
+  {
+   "brand": "PPC",
+   "name": "PPC Surebuild Cement 42.5N",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "forty-two five cement",
+     "surebuild",
+     "ppc cement",
+     "cement"
+    ],
+    "af": [
+     "sement",
+     "twee-en-veertig vyf sement"
+    ],
+    "zu": [
+     "usimende",
+     "isimende se-ppc"
+    ]
+   },
+   "variants": [
+    [
+     "50kg",
+     "single",
+     10990
+    ]
+   ]
+  },
+  {
+   "brand": "PPC",
+   "name": "PPC Plaster Cement 32.5R",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "thirty-two five",
+     "plaster cement"
+    ],
+    "af": [
+     "pleistersement"
+    ],
+    "zu": [
+     "usimende wokunameka"
+    ]
+   },
+   "variants": [
+    [
+     "50kg",
+     "single",
+     9890
+    ]
+   ]
+  },
+  {
+   "brand": "Afrisam",
+   "name": "AfriSam All Purpose Cement",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "afrisam",
+     "all purpose cement"
+    ],
+    "af": [
+     "afrisam sement"
+    ],
+    "zu": [
+     "usimende we-afrisam"
+    ]
+   },
+   "variants": [
+    [
+     "50kg",
+     "single",
+     10490
+    ],
+    [
+     "25kg",
+     "single",
+     5990
+    ]
+   ]
+  },
+  {
+   "brand": "Generic",
+   "name": "Building Sand",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "building sand",
+     "sand"
+    ],
+    "af": [
+     "bousand",
+     "sand"
+    ],
+    "zu": [
+     "isihlabathi"
+    ]
+   },
+   "variants": [
+    [
+     "50kg",
+     "bag",
+     4500
+    ]
+   ]
+  },
+  {
+   "brand": "Dulux",
+   "name": "Dulux Weatherguard White",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "dulux",
+     "white paint",
+     "weatherguard"
+    ],
+    "af": [
+     "wit verf",
+     "dulux"
+    ],
+    "zu": [
+     "upende omhlophe",
+     "idulux"
+    ]
+   },
+   "variants": [
+    [
+     "5L",
+     "single",
+     59900
+    ],
+    [
+     "20L",
+     "single",
+     199900
+    ]
+   ]
+  },
+  {
+   "brand": "Lemon Lite",
+   "name": "Lemon Lite Hair Food",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "hair food",
+     "lemon lite"
+    ],
+    "af": [
+     "haarkos"
+    ],
+    "zu": [
+     "ukudla kwezinwele"
+    ]
+   },
+   "variants": [
+    [
+     "single",
+     "125ml",
+     2490
+    ],
+    [
+     "box",
+     "12 x 125ml",
+     26990
+    ]
+   ]
+  },
+  {
+   "brand": "Dark and Lovely",
+   "name": "Dark and Lovely Relaxer Kit",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "dark and lovely",
+     "relaxer"
+    ],
+    "af": [
+     "dark and lovely"
+    ],
+    "zu": [
+     "irelaxer"
+    ]
+   },
+   "variants": [
+    [
+     "single",
+     "kit",
+     8990
+    ],
+    [
+     "box",
+     "6 kits",
+     49990
+    ]
+   ]
+  },
+  {
+   "brand": "Vaseline",
+   "name": "Vaseline Original Petroleum Jelly",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "vaseline",
+     "petroleum jelly"
+    ],
+    "af": [
+     "vaseline"
+    ],
+    "zu": [
+     "ivaseline"
+    ]
+   },
+   "variants": [
+    [
+     "100g",
+     "single",
+     2990
+    ],
+    [
+     "250g",
+     "single",
+     5490
+    ],
+    [
+     "500g",
+     "single",
+     8990
+    ]
+   ]
+  },
+  {
+   "brand": "Lux",
+   "name": "Lux Soft Touch Bath Soap",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "lux",
+     "bath soap"
+    ],
+    "af": [
+     "lux seep"
+    ],
+    "zu": [
+     "insipho yokugeza",
+     "ilux"
+    ]
+   },
+   "variants": [
+    [
+     "single",
+     "175g",
+     1490
+    ],
+    [
+     "box",
+     "24 x 175g",
+     32990
+    ]
+   ]
+  },
+  {
+   "brand": "Colgate",
+   "name": "Colgate Regular Toothpaste",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "colgate",
+     "toothpaste"
+    ],
+    "af": [
+     "tandepasta"
+    ],
+    "zu": [
+     "umuthi wamazinyo",
+     "icolgate"
+    ]
+   },
+   "variants": [
+    [
+     "100ml",
+     "single",
+     2390
+    ],
+    [
+     "box",
+     "12 x 100ml",
+     25990
+    ]
+   ]
+  },
+  {
+   "brand": "Generic",
+   "name": "Plastic Carry Bags Large",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "plastic bags",
+     "carry bags",
+     "packets"
+    ],
+    "af": [
+     "plastieksakke"
+    ],
+    "zu": [
+     "amaplastiki",
+     "amaphakethe"
+    ]
+   },
+   "variants": [
+    [
+     "pack",
+     "100 bags",
+     6990
+    ],
+    [
+     "box",
+     "1000 bags",
+     59900
+    ]
+   ]
+  },
+  {
+   "brand": "Mrs Ball's",
+   "name": "Mrs Ball's Original Chutney",
+   "vat": true,
+   "spoken": {
+    "en": [
+     "mrs balls",
+     "chutney"
+    ],
+    "af": [
+     "blatjang",
+     "mrs balls"
+    ],
+    "zu": [
+     "ichutney"
+    ]
+   },
+   "variants": [
+    [
+     "500g",
+     "single",
+     3490
+    ],
+    [
+     "1kg",
+     "single",
+     5990
+    ]
+   ]
+  }
+ ]
+}
