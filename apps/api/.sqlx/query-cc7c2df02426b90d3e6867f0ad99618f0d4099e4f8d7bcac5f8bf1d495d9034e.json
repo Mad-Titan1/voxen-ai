@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update calls set customer_account_id = $2 where id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "cc7c2df02426b90d3e6867f0ad99618f0d4099e4f8d7bcac5f8bf1d495d9034e"
+}

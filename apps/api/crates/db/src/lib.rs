@@ -11,6 +11,7 @@ use sqlx::{Postgres, Transaction};
 use thiserror::Error;
 use uuid::Uuid;
 
+pub mod agent;
 pub mod seed;
 
 /// All SQL migrations, embedded at compile time.

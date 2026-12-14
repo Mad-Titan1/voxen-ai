@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "delete from order_lines where id = $1 and order_id = $2",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "849572f1c8ab03e814cdc7d000b3bd1bb2dc9db104946cd7233e7e1d75520d43"
+}

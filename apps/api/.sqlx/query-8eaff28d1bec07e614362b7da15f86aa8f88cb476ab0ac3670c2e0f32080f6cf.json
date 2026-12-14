@@ -1,0 +1,53 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select discount_type, value, pitch_text from specials where product_id = $1 and starts_at <= $2 and ends_at > $2 order by created_at desc limit 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "discount_type",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "specials",
+            "name": "discount_type"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "value",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "specials",
+            "name": "value"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "pitch_text",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "specials",
+            "name": "pitch_text"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "8eaff28d1bec07e614362b7da15f86aa8f88cb476ab0ac3670c2e0f32080f6cf"
+}

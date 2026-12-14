@@ -1,0 +1,36 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into call_turns (supplier_id, call_id, speaker, text_original, text_english, language, started_ms, latency_ms, tool_name, tool_payload)\n         values ($1, $2, $3, $4, case when coalesce($5, 'en-ZA') = 'en-ZA' then $4 end, $5, $6, $7, $8, $9) returning id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "call_turns",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Int4",
+        "Int4",
+        "Text",
+        "Jsonb"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "57c8ec07fc2e739c731e0182c703bf65bc04205840c395f016d3998b6cc2db2d"
+}

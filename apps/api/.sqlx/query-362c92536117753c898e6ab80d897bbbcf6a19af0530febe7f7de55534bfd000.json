@@ -1,0 +1,112 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select l.id, l.product_id, p.sku, p.description, l.qty, l.unit_price_excl_vat_cents, l.vat_rate_bp, l.line_total_cents\n           from order_lines l join products p on p.id = l.product_id where l.order_id = $1 order by l.created_at, l.id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "order_lines",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "product_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "order_lines",
+            "name": "product_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "sku",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "products",
+            "name": "sku"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "description",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "products",
+            "name": "description"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "qty",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "order_lines",
+            "name": "qty"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "unit_price_excl_vat_cents",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "order_lines",
+            "name": "unit_price_excl_vat_cents"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "vat_rate_bp",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "order_lines",
+            "name": "vat_rate_bp"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "line_total_cents",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "order_lines",
+            "name": "line_total_cents"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "362c92536117753c898e6ab80d897bbbcf6a19af0530febe7f7de55534bfd000"
+}

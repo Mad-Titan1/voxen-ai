@@ -1,0 +1,80 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "with q as (select lower(trim($1)) as q),\n           candidates as (\n             select n.product_id, n.phrase as matched,\n                    greatest(similarity(lower(n.phrase), q.q), word_similarity(q.q, lower(n.phrase)) * 0.9) as score\n             from product_spoken_names n, q where n.approved\n             union all\n             select p.id, p.description, greatest(similarity(lower(p.description), q.q), word_similarity(q.q, lower(p.description)) * 0.85)\n             from products p, q\n             union all\n             select p.id, p.sku, 1.0 from products p, q where lower(p.sku) = replace(q.q, ' ', '')\n           ),\n           best as (\n             select distinct on (product_id) product_id, matched, score from candidates order by product_id, score desc\n           ),\n           history as (\n             select distinct l.product_id from order_lines l join orders o on o.id = l.order_id\n             where o.customer_account_id = $2 and o.created_at > now() - interval '90 days'\n           )\n           select p.id as \"product_id!\", p.sku as \"sku!\", p.description as \"description!\", p.pack_size,\n                  b.matched as \"matched_phrase!\",\n                  least(1.0, b.score + case when h.product_id is not null then 0.08 else 0 end)::real as \"confidence!\"\n           from best b join products p on p.id = b.product_id\n           left join history h on h.product_id = p.id\n           where p.active and b.score > 0.2\n           order by 6 desc, p.sku limit $3",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "product_id!",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "products",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "sku!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "products",
+            "name": "sku"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "description!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "products",
+            "name": "description"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "pack_size",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "products",
+            "name": "pack_size"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "matched_phrase!",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 5,
+        "name": "confidence!",
+        "type_info": "Float4",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Uuid",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      null,
+      null
+    ]
+  },
+  "hash": "7a286e0471874893a7597d2487cd1edfe849f695707c36ce2bead6812e965820"
+}

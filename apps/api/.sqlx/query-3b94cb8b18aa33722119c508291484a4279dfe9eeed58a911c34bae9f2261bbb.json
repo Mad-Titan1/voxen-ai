@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update order_lines set qty = $2, unit_price_excl_vat_cents = $3, line_total_cents = $4 where id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Int4",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "3b94cb8b18aa33722119c508291484a4279dfe9eeed58a911c34bae9f2261bbb"
+}

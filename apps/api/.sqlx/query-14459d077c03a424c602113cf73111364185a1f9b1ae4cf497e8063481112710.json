@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update orders set status = $2, hold_reason = $3, delivery_date = coalesce($4, delivery_date), delivery_type = coalesce(delivery_type, 'delivery') where id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Date"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "14459d077c03a424c602113cf73111364185a1f9b1ae4cf497e8063481112710"
+}

@@ -1,0 +1,104 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select a.id as customer_account_id, null::uuid as \"contact_id?\", a.account_code, a.business_name,\n                  null::text as \"contact_name?\", null::text as \"preferred_language?\", null::bool as \"can_order?\",\n                  a.status as account_status, a.payment_type\n           from customer_accounts a\n           where upper(a.account_code) = upper(replace($1, ' ', '')) and a.status <> 'closed'",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "customer_account_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "contact_id?",
+        "type_info": "Uuid",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "account_code",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "account_code"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "business_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "business_name"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "contact_name?",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 5,
+        "name": "preferred_language?",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 6,
+        "name": "can_order?",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 7,
+        "name": "account_status",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "status"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "payment_type",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "payment_type"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      null,
+      false,
+      false,
+      null,
+      null,
+      null,
+      false,
+      false
+    ]
+  },
+  "hash": "9e22668a8d2ce852216b4fa987ca3490c0adb1ebbf68c1d46017f99f093729bf"
+}

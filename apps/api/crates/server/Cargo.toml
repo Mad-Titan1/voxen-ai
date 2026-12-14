@@ -11,6 +11,9 @@ path = "src/main.rs"
 
 [dependencies]
 anyhow.workspace = true
+chrono.workspace = true
+domain.workspace = true
+uuid.workspace = true
 axum.workspace = true
 db.workspace = true
 dotenvy.workspace = true

@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update calls set ended_at = now(), duration_s = extract(epoch from now() - started_at)::int, outcome = $2, summary = $3, language_detected = coalesce($4, language_detected)\n         where id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "681e67bc8fb175478e36527ce702ce0506dded9f7d173de6eb9c5cef50610733"
+}

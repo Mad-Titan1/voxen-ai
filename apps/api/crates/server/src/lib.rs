@@ -1,5 +1,6 @@
-//! Voxen HTTP API (axum). Phase 0: health route and OpenAPI document.
-//! Agent tool endpoints (`/agent/v1/*`) arrive in phase 2.
+//! Voxen HTTP API (axum): health, OpenAPI, and the voice agent's tools (`/agent/v1/*`).
+
+pub mod agent;
 
 use axum::extract::State;
 use axum::http::StatusCode;
@@ -13,6 +14,8 @@ use utoipa::{OpenApi, ToSchema};
 pub struct AppState {
     pub pool: PgPool,
     pub app_name: String,
+    /// Shared secret the voice agent sends. Empty means agent routes refuse everything.
+    pub agent_service_token: String,
 }
 
 #[derive(Debug, Serialize, ToSchema)]
@@ -25,7 +28,25 @@ pub struct Health {
 }
 
 #[derive(OpenApi)]
-#[openapi(paths(health), components(schemas(Health)), info(title = "Voxen API"))]
+#[openapi(
+    paths(
+        health,
+        agent::start_call,
+        agent::identify,
+        agent::search_products,
+        agent::usual_order,
+        agent::create_order,
+        agent::add_line,
+        agent::update_line,
+        agent::remove_line,
+        agent::order_summary,
+        agent::submit_order,
+        agent::log_turn,
+        agent::end_call
+    ),
+    components(schemas(Health)),
+    info(title = "Voxen API")
+)]
 pub struct ApiDoc;
 
 /// Liveness and database check.
@@ -56,6 +77,7 @@ pub fn router(state: AppState) -> Router {
     Router::new()
         .route("/health", get(health))
         .route("/openapi.json", get(openapi_json))
+        .merge(agent::routes())
         .layer(tower_http::trace::TraceLayer::new_for_http())
         .layer(tower_http::cors::CorsLayer::permissive())
         .with_state(state)

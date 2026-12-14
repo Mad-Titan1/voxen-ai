@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select c.phone_e164 from orders o join customer_contacts c on c.id = o.contact_id where o.id = $1 and c.whatsapp_opt_in",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "phone_e164",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_contacts",
+            "name": "phone_e164"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "5efddf4b1694a4b45229f11beb263373790f41535108e1c0d4e7b55d70000648"
+}

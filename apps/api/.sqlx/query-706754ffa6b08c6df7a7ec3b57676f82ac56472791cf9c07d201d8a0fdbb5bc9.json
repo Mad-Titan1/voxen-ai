@@ -1,0 +1,124 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select a.id as customer_account_id, c.id as \"contact_id?\", a.account_code, a.business_name,\n                  c.name as \"contact_name?\", c.preferred_language as \"preferred_language?\", c.can_order as \"can_order?\",\n                  a.status as account_status, a.payment_type\n           from customer_contacts c join customer_accounts a on a.id = c.customer_account_id\n           where c.phone_e164 = $1 and a.status <> 'closed'\n           order by c.can_order desc, c.created_at limit 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "customer_account_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "contact_id?",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "customer_contacts",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "account_code",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "account_code"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "business_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "business_name"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "contact_name?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_contacts",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "preferred_language?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_contacts",
+            "name": "preferred_language"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "can_order?",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "customer_contacts",
+            "name": "can_order"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "account_status",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "status"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "payment_type",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "payment_type"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "706754ffa6b08c6df7a7ec3b57676f82ac56472791cf9c07d201d8a0fdbb5bc9"
+}

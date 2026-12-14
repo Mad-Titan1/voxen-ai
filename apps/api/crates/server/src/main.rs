@@ -19,10 +19,20 @@ async fn main() -> anyhow::Result<()> {
         .and_then(|p| p.parse().ok())
         .unwrap_or(8080);
 
+    let agent_service_token = std::env::var("AGENT_SERVICE_TOKEN").unwrap_or_default();
+    if agent_service_token.is_empty() {
+        tracing::warn!(
+            "AGENT_SERVICE_TOKEN is not set: agent routes will refuse every request (run `make secrets`)"
+        );
+    }
     let pool = db::connect(&url, 10).await?;
     db::migrate(&pool).await?;
 
-    let app = server::router(server::AppState { pool, app_name });
+    let app = server::router(server::AppState {
+        pool,
+        app_name,
+        agent_service_token,
+    });
     let listener = tokio::net::TcpListener::bind(("0.0.0.0", port)).await?;
     tracing::info!("API listening on http://localhost:{port}");
     axum::serve(listener, app)

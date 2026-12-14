@@ -10,6 +10,7 @@ async fn health_reports_ok(pool: PgPool) {
     let app = server::router(server::AppState {
         pool,
         app_name: "Voxen".into(),
+        agent_service_token: String::new(),
     });
     let res = app
         .oneshot(Request::get("/health").body(Body::empty()).unwrap())
@@ -28,6 +29,7 @@ async fn openapi_lists_health(pool: PgPool) {
     let app = server::router(server::AppState {
         pool,
         app_name: "Voxen".into(),
+        agent_service_token: String::new(),
     });
     let res = app
         .oneshot(Request::get("/openapi.json").body(Body::empty()).unwrap())

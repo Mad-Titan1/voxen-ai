@@ -1,0 +1,41 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select min_qty, price_excl_vat_cents from price_list_items where price_list_id = $1 and product_id = $2",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "min_qty",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "price_list_items",
+            "name": "min_qty"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "price_excl_vat_cents",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "price_list_items",
+            "name": "price_excl_vat_cents"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false
+    ]
+  },
+  "hash": "4558be294c1422e2f28833b880d2d783dab7dd1fe6b95dab6e070c85cadf5a65"
+}
