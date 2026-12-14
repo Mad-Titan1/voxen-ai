@@ -1,0 +1,63 @@
+"""Worker entrypoint.
+
+`uv run voice-agent dev` starts a LiveKit worker in dev mode. If LiveKit keys are
+not set yet, it checks the API is reachable, prints what is missing, and stays
+idle instead of crashing, so `make dev` works before any accounts exist.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import logging
+import sys
+
+from livekit.agents import AgentServer, cli
+
+from voice_agent.agent import entrypoint
+from voice_agent.api_client import ApiClient
+from voice_agent.config import Settings
+
+logger = logging.getLogger("voxen")
+
+
+async def _idle_without_livekit(settings: Settings) -> None:
+    client = ApiClient(settings.api_base_url, settings.agent_service_token)
+    try:
+        health = await client.health()
+        logger.info("API reachable at %s: %s", settings.api_base_url, health.get("status"))
+    except Exception as exc:
+        logger.warning("API not reachable at %s yet (%s)", settings.api_base_url, exc)
+    finally:
+        await client.aclose()
+    logger.warning(
+        "Voice agent in dev mode without call keys. Missing: %s. See docs/SETUP.md.",
+        ", ".join(settings.missing_for_calls()),
+    )
+    while True:  # stay up so `make dev` keeps running; Ctrl+C to stop
+        await asyncio.sleep(3600)
+
+
+def build_server(settings: Settings) -> AgentServer:
+    server = AgentServer(
+        ws_url=settings.livekit_url,
+        api_key=settings.livekit_api_key,
+        api_secret=settings.livekit_api_secret,
+    )
+    server.rtc_session(entrypoint, agent_name=settings.app_name.lower())
+    return server
+
+
+def main() -> None:
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
+    settings = Settings()
+    if not settings.livekit_configured:
+        try:
+            asyncio.run(_idle_without_livekit(settings))
+        except KeyboardInterrupt:
+            sys.exit(0)
+        return
+    cli.run_app(build_server(settings))
+
+
+if __name__ == "__main__":
+    main()

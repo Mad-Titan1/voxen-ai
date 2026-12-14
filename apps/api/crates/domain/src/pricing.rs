@@ -52,11 +52,19 @@ pub enum PricingError {
 ///
 /// # Errors
 /// No tiers, quantity below every tier's minimum, bad quantity or bad special.
-pub fn unit_price_excl_vat(tiers: &[PriceTier], qty: i32, special: Option<Special>) -> Result<Cents, PricingError> {
+pub fn unit_price_excl_vat(
+    tiers: &[PriceTier],
+    qty: i32,
+    special: Option<Special>,
+) -> Result<Cents, PricingError> {
     if qty < 1 {
         return Err(PricingError::InvalidQuantity);
     }
-    let lowest_min = tiers.iter().map(|t| t.min_qty).min().ok_or(PricingError::NoPrice)?;
+    let lowest_min = tiers
+        .iter()
+        .map(|t| t.min_qty)
+        .min()
+        .ok_or(PricingError::NoPrice)?;
     let tier = tiers
         .iter()
         .filter(|t| t.min_qty <= qty)
@@ -75,7 +83,10 @@ pub fn unit_price_excl_vat(tiers: &[PriceTier], qty: i32, special: Option<Specia
             if special.value > BP_PER_UNIT {
                 return Err(PricingError::InvalidSpecial);
             }
-            let off = round_div(i128::from(base) * i128::from(special.value), i128::from(BP_PER_UNIT));
+            let off = round_div(
+                i128::from(base) * i128::from(special.value),
+                i128::from(BP_PER_UNIT),
+            );
             base - i64::try_from(off).map_err(|_| PricingError::InvalidSpecial)?
         }
         SpecialKind::AmountOffCents => base.saturating_sub(special.value),
@@ -89,9 +100,18 @@ mod tests {
     use super::*;
 
     const TIERS: [PriceTier; 3] = [
-        PriceTier { min_qty: 1, price_excl_vat_cents: 2_000 },
-        PriceTier { min_qty: 12, price_excl_vat_cents: 1_850 },
-        PriceTier { min_qty: 48, price_excl_vat_cents: 1_700 },
+        PriceTier {
+            min_qty: 1,
+            price_excl_vat_cents: 2_000,
+        },
+        PriceTier {
+            min_qty: 12,
+            price_excl_vat_cents: 1_850,
+        },
+        PriceTier {
+            min_qty: 48,
+            price_excl_vat_cents: 1_700,
+        },
     ];
 
     #[test]
@@ -112,37 +132,79 @@ mod tests {
 
     #[test]
     fn errors() {
-        assert_eq!(unit_price_excl_vat(&[], 1, None), Err(PricingError::NoPrice));
-        assert_eq!(unit_price_excl_vat(&TIERS, 0, None), Err(PricingError::InvalidQuantity));
-        let min_six = [PriceTier { min_qty: 6, price_excl_vat_cents: 500 }];
-        assert_eq!(unit_price_excl_vat(&min_six, 5, None), Err(PricingError::BelowMinimumQty(5, 6)));
+        assert_eq!(
+            unit_price_excl_vat(&[], 1, None),
+            Err(PricingError::NoPrice)
+        );
+        assert_eq!(
+            unit_price_excl_vat(&TIERS, 0, None),
+            Err(PricingError::InvalidQuantity)
+        );
+        let min_six = [PriceTier {
+            min_qty: 6,
+            price_excl_vat_cents: 500,
+        }];
+        assert_eq!(
+            unit_price_excl_vat(&min_six, 5, None),
+            Err(PricingError::BelowMinimumQty(5, 6))
+        );
     }
 
     #[test]
     fn specials() {
-        let pct = Special { kind: SpecialKind::PercentOffBp, value: 1_000 };
+        let pct = Special {
+            kind: SpecialKind::PercentOffBp,
+            value: 1_000,
+        };
         assert_eq!(unit_price_excl_vat(&TIERS, 1, Some(pct)), Ok(1_800));
-        let off = Special { kind: SpecialKind::AmountOffCents, value: 150 };
+        let off = Special {
+            kind: SpecialKind::AmountOffCents,
+            value: 150,
+        };
         assert_eq!(unit_price_excl_vat(&TIERS, 12, Some(off)), Ok(1_700));
-        let fixed = Special { kind: SpecialKind::FixedPriceCents, value: 1_599 };
+        let fixed = Special {
+            kind: SpecialKind::FixedPriceCents,
+            value: 1_599,
+        };
         assert_eq!(unit_price_excl_vat(&TIERS, 1, Some(fixed)), Ok(1_599));
     }
 
     #[test]
     fn special_never_raises_price_or_goes_negative() {
-        let fixed_higher = Special { kind: SpecialKind::FixedPriceCents, value: 9_999 };
-        assert_eq!(unit_price_excl_vat(&TIERS, 48, Some(fixed_higher)), Ok(1_700));
-        let huge_off = Special { kind: SpecialKind::AmountOffCents, value: 1_000_000 };
+        let fixed_higher = Special {
+            kind: SpecialKind::FixedPriceCents,
+            value: 9_999,
+        };
+        assert_eq!(
+            unit_price_excl_vat(&TIERS, 48, Some(fixed_higher)),
+            Ok(1_700)
+        );
+        let huge_off = Special {
+            kind: SpecialKind::AmountOffCents,
+            value: 1_000_000,
+        };
         assert_eq!(unit_price_excl_vat(&TIERS, 1, Some(huge_off)), Ok(0));
-        let bad = Special { kind: SpecialKind::PercentOffBp, value: 10_001 };
-        assert_eq!(unit_price_excl_vat(&TIERS, 1, Some(bad)), Err(PricingError::InvalidSpecial));
+        let bad = Special {
+            kind: SpecialKind::PercentOffBp,
+            value: 10_001,
+        };
+        assert_eq!(
+            unit_price_excl_vat(&TIERS, 1, Some(bad)),
+            Err(PricingError::InvalidSpecial)
+        );
     }
 
     #[test]
     fn percent_discount_rounds_half_up() {
         // 3% off 1 999c = 59.97c -> 60c off
-        let tiers = [PriceTier { min_qty: 1, price_excl_vat_cents: 1_999 }];
-        let pct = Special { kind: SpecialKind::PercentOffBp, value: 300 };
+        let tiers = [PriceTier {
+            min_qty: 1,
+            price_excl_vat_cents: 1_999,
+        }];
+        let pct = Special {
+            kind: SpecialKind::PercentOffBp,
+            value: 300,
+        };
         assert_eq!(unit_price_excl_vat(&tiers, 1, Some(pct)), Ok(1_939));
     }
 }

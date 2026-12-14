@@ -57,25 +57,45 @@ pub fn compute_totals(lines: &[LineInput]) -> Result<OrderTotals, TotalsError> {
 
     for (index, line) in lines.iter().enumerate() {
         if line.qty < 1 {
-            return Err(TotalsError::InvalidQuantity { index, qty: line.qty });
+            return Err(TotalsError::InvalidQuantity {
+                index,
+                qty: line.qty,
+            });
         }
         if line.unit_price_excl_vat_cents < 0 {
             return Err(TotalsError::NegativePrice { index });
         }
-        let line_total = line.unit_price_excl_vat_cents.checked_mul(i64::from(line.qty)).ok_or(TotalsError::Overflow)?;
-        subtotal = subtotal.checked_add(line_total).ok_or(TotalsError::Overflow)?;
+        let line_total = line
+            .unit_price_excl_vat_cents
+            .checked_mul(i64::from(line.qty))
+            .ok_or(TotalsError::Overflow)?;
+        subtotal = subtotal
+            .checked_add(line_total)
+            .ok_or(TotalsError::Overflow)?;
         let bucket = by_rate.entry(line.vat_rate_bp).or_insert(0);
-        *bucket = bucket.checked_add(line_total).ok_or(TotalsError::Overflow)?;
-        out.push(LineTotal { line_total_excl_vat_cents: line_total, vat_rate_bp: line.vat_rate_bp });
+        *bucket = bucket
+            .checked_add(line_total)
+            .ok_or(TotalsError::Overflow)?;
+        out.push(LineTotal {
+            line_total_excl_vat_cents: line_total,
+            vat_rate_bp: line.vat_rate_bp,
+        });
     }
 
     let mut vat: Cents = 0;
     for (rate, amount) in by_rate {
-        vat = vat.checked_add(vat_on_excl(amount, rate)).ok_or(TotalsError::Overflow)?;
+        vat = vat
+            .checked_add(vat_on_excl(amount, rate))
+            .ok_or(TotalsError::Overflow)?;
     }
     let total = subtotal.checked_add(vat).ok_or(TotalsError::Overflow)?;
 
-    Ok(OrderTotals { lines: out, subtotal_excl_vat_cents: subtotal, vat_cents: vat, total_incl_vat_cents: total })
+    Ok(OrderTotals {
+        lines: out,
+        subtotal_excl_vat_cents: subtotal,
+        vat_cents: vat,
+        total_incl_vat_cents: total,
+    })
 }
 
 #[cfg(test)]
@@ -83,7 +103,11 @@ mod tests {
     use super::*;
 
     fn line(qty: i32, price: Cents, rate: VatRateBp) -> LineInput {
-        LineInput { qty, unit_price_excl_vat_cents: price, vat_rate_bp: rate }
+        LineInput {
+            qty,
+            unit_price_excl_vat_cents: price,
+            vat_rate_bp: rate,
+        }
     }
 
     #[test]
@@ -121,12 +145,21 @@ mod tests {
 
     #[test]
     fn rejects_bad_quantity_and_price() {
-        assert_eq!(compute_totals(&[line(0, 100, 1500)]), Err(TotalsError::InvalidQuantity { index: 0, qty: 0 }));
-        assert_eq!(compute_totals(&[line(1, -1, 1500)]), Err(TotalsError::NegativePrice { index: 0 }));
+        assert_eq!(
+            compute_totals(&[line(0, 100, 1500)]),
+            Err(TotalsError::InvalidQuantity { index: 0, qty: 0 })
+        );
+        assert_eq!(
+            compute_totals(&[line(1, -1, 1500)]),
+            Err(TotalsError::NegativePrice { index: 0 })
+        );
     }
 
     #[test]
     fn rejects_overflow() {
-        assert_eq!(compute_totals(&[line(i32::MAX, i64::MAX / 2, 1500)]), Err(TotalsError::Overflow));
+        assert_eq!(
+            compute_totals(&[line(i32::MAX, i64::MAX / 2, 1500)]),
+            Err(TotalsError::Overflow)
+        );
     }
 }

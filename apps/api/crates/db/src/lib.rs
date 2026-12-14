@@ -29,7 +29,10 @@ pub enum DbError {
 /// # Errors
 /// The database is unreachable or the URL is invalid.
 pub async fn connect(database_url: &str, max_connections: u32) -> Result<PgPool, DbError> {
-    Ok(PgPoolOptions::new().max_connections(max_connections).connect(database_url).await?)
+    Ok(PgPoolOptions::new()
+        .max_connections(max_connections)
+        .connect(database_url)
+        .await?)
 }
 
 /// Runs all pending migrations.
@@ -46,10 +49,18 @@ pub async fn migrate(pool: &PgPool) -> Result<(), DbError> {
 ///
 /// # Errors
 /// The transaction could not be started or configured.
-pub async fn begin_tenant(pool: &PgPool, supplier_id: Uuid) -> Result<Transaction<'static, Postgres>, DbError> {
+pub async fn begin_tenant(
+    pool: &PgPool,
+    supplier_id: Uuid,
+) -> Result<Transaction<'static, Postgres>, DbError> {
     let mut tx = pool.begin().await?;
-    sqlx::query("set local role voxen_app").execute(&mut *tx).await?;
-    sqlx::query("select set_config('app.supplier_id', $1, true)").bind(supplier_id.to_string()).execute(&mut *tx).await?;
+    sqlx::query("set local role voxen_app")
+        .execute(&mut *tx)
+        .await?;
+    sqlx::query("select set_config('app.supplier_id', $1, true)")
+        .bind(supplier_id.to_string())
+        .execute(&mut *tx)
+        .await?;
     Ok(tx)
 }
 

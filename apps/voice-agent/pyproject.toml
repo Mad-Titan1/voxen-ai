@@ -1,0 +1,46 @@
+[project]
+name = "voice-agent"
+version = "0.1.0"
+description = "Voxen live call engine (LiveKit Agents). Conversation only; all business logic lives in the Rust API."
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    "httpx==0.28.1",
+    "livekit-agents[azure,silero,turn-detector]==1.9.2",
+    "pydantic-settings==2.16.4",
+]
+
+[project.scripts]
+voice-agent = "voice_agent.main:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/voice_agent"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N", "S", "ANN", "RUF"]
+ignore = ["S101"]
+
+[tool.pyright]
+include = ["src", "tests"]
+typeCheckingMode = "strict"
+pythonVersion = "3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[dependency-groups]
+dev = [
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
+    "ruff>=0.17.7",
+]

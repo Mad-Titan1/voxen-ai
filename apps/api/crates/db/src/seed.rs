@@ -12,7 +12,9 @@ use serde::Deserialize;
 use sqlx::PgPool;
 use uuid::Uuid;
 
-use domain::{LineInput, PriceTier, RouteDay, compute_totals, next_delivery_date, unit_price_excl_vat};
+use domain::{
+    LineInput, PriceTier, RouteDay, compute_totals, next_delivery_date, unit_price_excl_vat,
+};
 
 /// Fixed id so links and tests can find the demo supplier.
 pub const MZANSI_SUPPLIER_ID: Uuid = Uuid::from_u128(0x0000_0000_0000_4000_8000_0000_0000_0001);
@@ -87,10 +89,26 @@ pub struct SeedSummary {
 impl fmt::Display for SeedSummary {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         writeln!(f, "Seeded Mzansi Traders ({MZANSI_SUPPLIER_ID}):")?;
-        writeln!(f, "  {} products, {} spoken names (en/af/zu)", self.products, self.spoken_names)?;
-        writeln!(f, "  {} customers, {} contacts", self.customers, self.contacts)?;
-        writeln!(f, "  {} routes, {} price lists, {} specials, {} substitutions", self.routes, self.price_lists, self.specials, self.substitutions)?;
-        write!(f, "  {} past orders, {} order lines (6 months)", self.orders, self.order_lines)
+        writeln!(
+            f,
+            "  {} products, {} spoken names (en/af/zu)",
+            self.products, self.spoken_names
+        )?;
+        writeln!(
+            f,
+            "  {} customers, {} contacts",
+            self.customers, self.contacts
+        )?;
+        writeln!(
+            f,
+            "  {} routes, {} price lists, {} specials, {} substitutions",
+            self.routes, self.price_lists, self.specials, self.substitutions
+        )?;
+        write!(
+            f,
+            "  {} past orders, {} order lines (6 months)",
+            self.orders, self.order_lines
+        )
     }
 }
 
@@ -134,7 +152,11 @@ impl Rng {
 /// # Errors
 /// The catalogue is invalid or a database write failed.
 #[allow(clippy::too_many_lines)]
-pub async fn seed_mzansi(pool: &PgPool, catalogue_json: &str, now: DateTime<Utc>) -> anyhow::Result<SeedSummary> {
+pub async fn seed_mzansi(
+    pool: &PgPool,
+    catalogue_json: &str,
+    now: DateTime<Utc>,
+) -> anyhow::Result<SeedSummary> {
     let catalogue: Catalogue = serde_json::from_str(catalogue_json)?;
     let mut rng = Rng(0x5EED_2026);
     let mut summary = SeedSummary::default();
@@ -142,8 +164,13 @@ pub async fn seed_mzansi(pool: &PgPool, catalogue_json: &str, now: DateTime<Utc>
     let sast = FixedOffset::east_opt(SAST_SECONDS).ok_or_else(|| anyhow::anyhow!("bad offset"))?;
     let mut tx = pool.begin().await?;
 
-    sqlx::query("delete from suppliers where id = $1").bind(s).execute(&mut *tx).await?;
-    sqlx::query("delete from users where email in ('owner@mzansi.test', 'founder@voxen.test')").execute(&mut *tx).await?;
+    sqlx::query("delete from suppliers where id = $1")
+        .bind(s)
+        .execute(&mut *tx)
+        .await?;
+    sqlx::query("delete from users where email in ('owner@mzansi.test', 'founder@voxen.test')")
+        .execute(&mut *tx)
+        .await?;
 
     let settings = serde_json::json!({
         "hours": {"mon_fri": ["07:00", "17:00"], "sat": ["08:00", "13:00"], "sun": null},
@@ -168,8 +195,15 @@ pub async fn seed_mzansi(pool: &PgPool, catalogue_json: &str, now: DateTime<Utc>
         .bind(founder_id)
         .execute(&mut *tx)
         .await?;
-    sqlx::query("insert into memberships (supplier_id, user_id, role) values ($1, $2, 'owner')").bind(s).bind(owner_id).execute(&mut *tx).await?;
-    sqlx::query("insert into platform_admins (user_id) values ($1) on conflict do nothing").bind(founder_id).execute(&mut *tx).await?;
+    sqlx::query("insert into memberships (supplier_id, user_id, role) values ($1, $2, 'owner')")
+        .bind(s)
+        .bind(owner_id)
+        .execute(&mut *tx)
+        .await?;
+    sqlx::query("insert into platform_admins (user_id) values ($1) on conflict do nothing")
+        .bind(founder_id)
+        .execute(&mut *tx)
+        .await?;
     sqlx::query("insert into phone_numbers (supplier_id, e164, provider, active) values ($1, '+27100000001', 'livekit-test', true) on conflict (e164) do update set supplier_id = excluded.supplier_id")
         .bind(s)
         .execute(&mut *tx)
@@ -185,12 +219,20 @@ pub async fn seed_mzansi(pool: &PgPool, catalogue_json: &str, now: DateTime<Utc>
     let mut routes: Vec<(Uuid, Vec<RouteDay>)> = Vec::new();
     for (name, days) in route_defs {
         let id = rng.uuid();
-        sqlx::query("insert into routes (id, supplier_id, name) values ($1, $2, $3)").bind(id).bind(s).bind(name).execute(&mut *tx).await?;
+        sqlx::query("insert into routes (id, supplier_id, name) values ($1, $2, $3)")
+            .bind(id)
+            .bind(s)
+            .bind(name)
+            .execute(&mut *tx)
+            .await?;
         let mut rds = Vec::new();
         for wd in days {
             let iso = i16::try_from(wd.number_from_monday()).unwrap_or(1);
             sqlx::query("insert into route_days (supplier_id, route_id, weekday, cut_off_time) values ($1, $2, $3, $4)").bind(s).bind(id).bind(iso).bind(cut_off).execute(&mut *tx).await?;
-            rds.push(RouteDay { weekday: *wd, cut_off });
+            rds.push(RouteDay {
+                weekday: *wd,
+                cut_off,
+            });
         }
         routes.push((id, rds));
     }
@@ -213,7 +255,10 @@ pub async fn seed_mzansi(pool: &PgPool, catalogue_json: &str, now: DateTime<Utc>
     let mut cases: Vec<ProductRow> = Vec::new();
     for (fi, fam) in catalogue.families.iter().enumerate() {
         for (size_key, pack, price) in &fam.variants {
-            let size = catalogue.sizes.get(size_key).cloned().ok_or_else(|| anyhow::anyhow!("size {size_key} missing from catalogue sizes"))?;
+            let size =
+                catalogue.sizes.get(size_key).cloned().ok_or_else(|| {
+                    anyhow::anyhow!("size {size_key} missing from catalogue sizes")
+                })?;
             let spoken = spoken_names(fam, &size, None);
             singles.push(ProductRow {
                 id: Uuid::nil(),
@@ -249,7 +294,10 @@ pub async fn seed_mzansi(pool: &PgPool, catalogue_json: &str, now: DateTime<Utc>
     products.extend(cases);
     products.truncate(PRODUCT_COUNT);
     if products.len() < PRODUCT_COUNT {
-        anyhow::bail!("catalogue only produced {} products, need {PRODUCT_COUNT}", products.len());
+        anyhow::bail!(
+            "catalogue only produced {} products, need {PRODUCT_COUNT}",
+            products.len()
+        );
     }
 
     for (i, p) in products.iter_mut().enumerate() {
@@ -299,7 +347,11 @@ pub async fn seed_mzansi(pool: &PgPool, catalogue_json: &str, now: DateTime<Utc>
             .execute(&mut *tx)
             .await?;
 
-        let on_hand = if rng.chance(6) { 0 } else { i32::try_from(rng.range(5, 600)).unwrap_or(100) };
+        let on_hand = if rng.chance(6) {
+            0
+        } else {
+            i32::try_from(rng.range(5, 600)).unwrap_or(100)
+        };
         sqlx::query("insert into stock_levels (supplier_id, product_id, warehouse, on_hand, reserved, synced_at) values ($1, $2, 'main', $3, 0, $4)")
             .bind(s)
             .bind(p.id)
@@ -317,14 +369,27 @@ pub async fn seed_mzansi(pool: &PgPool, catalogue_json: &str, now: DateTime<Utc>
         ("Fanta Orange", "Sprite"),
         ("Joko Tagless Tea Bags", "Five Roses Tea Bags"),
         ("PPC Surebuild Cement 42.5N", "AfriSam All Purpose Cement"),
-        ("Handy Andy Cream Cleaner Lemon Fresh", "Handy Andy Cream Cleaner Ammonia"),
+        (
+            "Handy Andy Cream Cleaner Lemon Fresh",
+            "Handy Andy Cream Cleaner Ammonia",
+        ),
         ("Iron Brew", "Stoney Ginger Beer"),
     ];
-    let fam_index: HashMap<&str, usize> = catalogue.families.iter().enumerate().map(|(i, f)| (f.name.as_str(), i)).collect();
+    let fam_index: HashMap<&str, usize> = catalogue
+        .families
+        .iter()
+        .enumerate()
+        .map(|(i, f)| (f.name.as_str(), i))
+        .collect();
     for (a, b) in swap_pairs {
-        let (Some(&fa), Some(&fb)) = (fam_index.get(a), fam_index.get(b)) else { continue };
+        let (Some(&fa), Some(&fb)) = (fam_index.get(a), fam_index.get(b)) else {
+            continue;
+        };
         for pa in products.iter().filter(|p| p.family == fa) {
-            for pb in products.iter().filter(|p| p.family == fb && p.size_key == pa.size_key && p.unit == pa.unit) {
+            for pb in products
+                .iter()
+                .filter(|p| p.family == fb && p.size_key == pa.size_key && p.unit == pa.unit)
+            {
                 for (x, y) in [(pa.id, pb.id), (pb.id, pa.id)] {
                     let r = sqlx::query("insert into substitutions (supplier_id, product_id, substitute_product_id, rank) values ($1, $2, $3, 1) on conflict do nothing")
                         .bind(s)
@@ -340,9 +405,24 @@ pub async fn seed_mzansi(pool: &PgPool, catalogue_json: &str, now: DateTime<Utc>
 
     // Specials running this week.
     let special_defs = [
-        (0usize, "percent_off_bp", 1_000_i64, "Coke 2 litres are 10% off this week"),
-        (40, "amount_off_cents", 500, "Iwisa is R5 off a bag this week"),
-        (70, "percent_off_bp", 1_500, "Sunfoil oil is 15% off until next Friday"),
+        (
+            0usize,
+            "percent_off_bp",
+            1_000_i64,
+            "Coke 2 litres are 10% off this week",
+        ),
+        (
+            40,
+            "amount_off_cents",
+            500,
+            "Iwisa is R5 off a bag this week",
+        ),
+        (
+            70,
+            "percent_off_bp",
+            1_500,
+            "Sunfoil oil is 15% off until next Friday",
+        ),
         (120, "percent_off_bp", 500, "Handy Andy is 5% off this week"),
         (150, "amount_off_cents", 1_000, "Joko tea is R10 off a box"),
     ];
@@ -361,17 +441,51 @@ pub async fn seed_mzansi(pool: &PgPool, catalogue_json: &str, now: DateTime<Utc>
         summary.specials += 1;
     }
     for (kind, cfg) in [
-        ("usual", serde_json::json!({"lookback_orders": 6, "min_share": 0.5})),
-        ("frequently_bought_with", serde_json::json!({"min_support": 0.2})),
+        (
+            "usual",
+            serde_json::json!({"lookback_orders": 6, "min_share": 0.5}),
+        ),
+        (
+            "frequently_bought_with",
+            serde_json::json!({"min_support": 0.2}),
+        ),
         ("special", serde_json::json!({"max_per_call": 1})),
     ] {
-        sqlx::query("insert into suggestion_rules (supplier_id, type, config) values ($1, $2, $3)").bind(s).bind(kind).bind(cfg).execute(&mut *tx).await?;
+        sqlx::query("insert into suggestion_rules (supplier_id, type, config) values ($1, $2, $3)")
+            .bind(s)
+            .bind(kind)
+            .bind(cfg)
+            .execute(&mut *tx)
+            .await?;
     }
 
     // Customers.
     let owners = [
-        "Thabo", "Lerato", "Sipho", "Naledi", "Bongani", "Zanele", "Pieter", "Annelie", "Mandla", "Nomsa", "Kagiso", "Ayanda", "Johan", "Precious", "Themba", "Fatima",
-        "Ravi", "Busi", "Sello", "Marietjie", "Lungi", "Tshepo", "Mpho", "Gift", "Karabo",
+        "Thabo",
+        "Lerato",
+        "Sipho",
+        "Naledi",
+        "Bongani",
+        "Zanele",
+        "Pieter",
+        "Annelie",
+        "Mandla",
+        "Nomsa",
+        "Kagiso",
+        "Ayanda",
+        "Johan",
+        "Precious",
+        "Themba",
+        "Fatima",
+        "Ravi",
+        "Busi",
+        "Sello",
+        "Marietjie",
+        "Lungi",
+        "Tshepo",
+        "Mpho",
+        "Gift",
+        "Karabo",
     ];
     let kinds = [
         ("Spaza", "spaza"),
@@ -385,7 +499,18 @@ pub async fn seed_mzansi(pool: &PgPool, catalogue_json: &str, now: DateTime<Utc>
         ("Shisanyama", "restaurant"),
         ("Takeaways", "restaurant"),
     ];
-    let areas = ["Soweto", "Tembisa", "Alexandra", "Germiston", "Benoni", "Soshanguve", "Mamelodi", "Boksburg", "Diepsloot", "Akasia"];
+    let areas = [
+        "Soweto",
+        "Tembisa",
+        "Alexandra",
+        "Germiston",
+        "Benoni",
+        "Soshanguve",
+        "Mamelodi",
+        "Boksburg",
+        "Diepsloot",
+        "Akasia",
+    ];
     let mut customers: Vec<(Uuid, usize, Uuid, Vec<Uuid>)> = Vec::new(); // (id, route idx, price list, usual basket)
     for c in 0..CUSTOMER_COUNT {
         let id = rng.uuid();
@@ -394,17 +519,33 @@ pub async fn seed_mzansi(pool: &PgPool, catalogue_json: &str, now: DateTime<Utc>
         let area = *rng.pick(&areas);
         let name = format!("{owner}'s {kind} {area}");
         let route_idx = c % routes.len();
-        let price_list = if rng.chance(40) { trade_id } else { standard_id };
+        let price_list = if rng.chance(40) {
+            trade_id
+        } else {
+            standard_id
+        };
         let cod = rng.chance(20);
         let limit = if cod { 0 } else { rng.range(5, 60) * 100_000 };
-        let balance = if cod { 0 } else { limit * rng.range(0, 90) / 100 };
-        let overdue = if !cod && rng.chance(10) { balance / 3 } else { 0 };
-        let vat_no = if rng.chance(30) { Some(format!("4{:09}", rng.range(0, 999_999_999))) } else { None };
+        let balance = if cod {
+            0
+        } else {
+            limit * rng.range(0, 90) / 100
+        };
+        let overdue = if !cod && rng.chance(10) {
+            balance / 3
+        } else {
+            0
+        };
+        let vat_no = if rng.chance(30) {
+            Some(format!("4{:09}", rng.range(0, 999_999_999)))
+        } else {
+            None
+        };
         let address = format!("{} {} Street, {area}", rng.range(1, 999), owner);
         sqlx::query("insert into customer_accounts (id, supplier_id, account_code, business_name, vat_number, billing_address, delivery_address, route_id, price_list_id, credit_limit_cents, balance_cents, overdue_cents, terms, payment_type) values ($1, $2, $3, $4, $5, $6, $6, $7, $8, $9, $10, $11, $12, $13)")
             .bind(id)
             .bind(s)
-            .bind(format!("{}{:03}", &segment[..3].to_uppercase(), c + 1))
+            .bind(format!("{}{:03}", segment[..3].to_uppercase(), c + 1))
             .bind(&name)
             .bind(vat_no)
             .bind(&address)
@@ -459,8 +600,26 @@ pub async fn seed_mzansi(pool: &PgPool, catalogue_json: &str, now: DateTime<Utc>
         .flat_map(|p| {
             let trade = p.standard_price * 94 / 100;
             [
-                ((standard_id, p.id), vec![PriceTier { min_qty: 1, price_excl_vat_cents: p.standard_price }]),
-                ((trade_id, p.id), vec![PriceTier { min_qty: 1, price_excl_vat_cents: trade }, PriceTier { min_qty: 10, price_excl_vat_cents: trade * 97 / 100 }]),
+                (
+                    (standard_id, p.id),
+                    vec![PriceTier {
+                        min_qty: 1,
+                        price_excl_vat_cents: p.standard_price,
+                    }],
+                ),
+                (
+                    (trade_id, p.id),
+                    vec![
+                        PriceTier {
+                            min_qty: 1,
+                            price_excl_vat_cents: trade,
+                        },
+                        PriceTier {
+                            min_qty: 10,
+                            price_excl_vat_cents: trade * 97 / 100,
+                        },
+                    ],
+                ),
             ]
         })
         .collect();
@@ -491,10 +650,21 @@ pub async fn seed_mzansi(pool: &PgPool, catalogue_json: &str, now: DateTime<Utc>
 
             let mut priced = Vec::with_capacity(lines.len());
             for (pid, qty) in &lines {
-                let tier = tiers.get(&(*price_list, *pid)).map(Vec::as_slice).unwrap_or_default();
+                let tier = tiers
+                    .get(&(*price_list, *pid))
+                    .map(Vec::as_slice)
+                    .unwrap_or_default();
                 let unit = unit_price_excl_vat(tier, *qty, None)?;
-                let rate = if vat_of.get(pid).copied().unwrap_or(true) { VAT_BP } else { 0 };
-                priced.push(LineInput { qty: *qty, unit_price_excl_vat_cents: unit, vat_rate_bp: u32::try_from(rate).unwrap_or(0) });
+                let rate = if vat_of.get(pid).copied().unwrap_or(true) {
+                    VAT_BP
+                } else {
+                    0
+                };
+                priced.push(LineInput {
+                    qty: *qty,
+                    unit_price_excl_vat_cents: unit,
+                    vat_rate_bp: u32::try_from(rate).unwrap_or(0),
+                });
             }
             let totals = compute_totals(&priced)?;
             let local = sast.from_utc_datetime(&t.naive_utc()).naive_local();
@@ -536,21 +706,47 @@ pub async fn seed_mzansi(pool: &PgPool, catalogue_json: &str, now: DateTime<Utc>
 }
 
 fn case_words() -> Phrases {
-    Phrases { en: "case of".into(), af: "kis".into(), zu: "ibhokisi le".into() }
+    Phrases {
+        en: "case of".into(),
+        af: "kis".into(),
+        zu: "ibhokisi le".into(),
+    }
 }
 
 /// Spoken names for one product: each family phrase combined with the size phrase,
 /// plus the bare brand phrase, in all three languages.
-fn spoken_names(fam: &Family, size: &Phrases, case: Option<&Phrases>) -> Vec<(String, &'static str)> {
+fn spoken_names(
+    fam: &Family,
+    size: &Phrases,
+    case: Option<&Phrases>,
+) -> Vec<(String, &'static str)> {
     let mut out = Vec::new();
     for (list, size_phrase, case_word, lang) in [
-        (&fam.spoken.en, &size.en, case.map(|c| c.en.as_str()), "en-ZA"),
-        (&fam.spoken.af, &size.af, case.map(|c| c.af.as_str()), "af-ZA"),
-        (&fam.spoken.zu, &size.zu, case.map(|c| c.zu.as_str()), "zu-ZA"),
+        (
+            &fam.spoken.en,
+            &size.en,
+            case.map(|c| c.en.as_str()),
+            "en-ZA",
+        ),
+        (
+            &fam.spoken.af,
+            &size.af,
+            case.map(|c| c.af.as_str()),
+            "af-ZA",
+        ),
+        (
+            &fam.spoken.zu,
+            &size.zu,
+            case.map(|c| c.zu.as_str()),
+            "zu-ZA",
+        ),
     ] {
         for phrase in list.iter().take(2) {
             let base = format!("{phrase} {size_phrase}");
-            out.push((case_word.map_or_else(|| base.clone(), |w| format!("{w} {base}")), lang));
+            out.push((
+                case_word.map_or_else(|| base.clone(), |w| format!("{w} {base}")),
+                lang,
+            ));
         }
     }
     out
@@ -559,7 +755,9 @@ fn spoken_names(fam: &Family, size: &Phrases, case: Option<&Phrases>) -> Vec<(St
 fn segment_fits(segment: &str, family_name: &str) -> bool {
     let n = family_name.to_lowercase();
     let building = ["cement", "sand", "dulux"].iter().any(|w| n.contains(w));
-    let beauty = ["hair", "relaxer", "vaseline", "soap", "toothpaste"].iter().any(|w| n.contains(w));
+    let beauty = ["hair", "relaxer", "vaseline", "soap", "toothpaste"]
+        .iter()
+        .any(|w| n.contains(w));
     match segment {
         "contractor" => building || n.contains("coca") || n.contains("water"),
         "salon" => beauty || n.contains("tea") || n.contains("twinsaver") || n.contains("handy"),
@@ -601,10 +799,18 @@ mod tests {
             brand: "Coca-Cola".into(),
             name: "Coke".into(),
             vat: true,
-            spoken: SpokenLists { en: vec!["coke".into()], af: vec!["coke".into()], zu: vec!["ikhoki".into()] },
+            spoken: SpokenLists {
+                en: vec!["coke".into()],
+                af: vec!["coke".into()],
+                zu: vec!["ikhoki".into()],
+            },
             variants: vec![],
         };
-        let size = Phrases { en: "two litre".into(), af: "twee liter".into(), zu: "amalitha amabili".into() };
+        let size = Phrases {
+            en: "two litre".into(),
+            af: "twee liter".into(),
+            zu: "amalitha amabili".into(),
+        };
         let names = spoken_names(&fam, &size, None);
         assert!(names.contains(&("coke two litre".into(), "en-ZA")));
         assert!(names.contains(&("ikhoki amalitha amabili".into(), "zu-ZA")));

@@ -17,13 +17,20 @@ pub const BP_PER_UNIT: i64 = 10_000;
 pub fn round_div(numerator: i128, denominator: i128) -> i128 {
     debug_assert!(denominator > 0, "denominator must be positive");
     let half = denominator / 2;
-    if numerator >= 0 { (numerator + half) / denominator } else { -((-numerator + half) / denominator) }
+    if numerator >= 0 {
+        (numerator + half) / denominator
+    } else {
+        -((-numerator + half) / denominator)
+    }
 }
 
 /// VAT on an amount that excludes VAT, rounded to the nearest cent.
 #[must_use]
 pub fn vat_on_excl(amount_excl: Cents, rate_bp: VatRateBp) -> Cents {
-    let vat = round_div(i128::from(amount_excl) * i128::from(rate_bp), i128::from(BP_PER_UNIT));
+    let vat = round_div(
+        i128::from(amount_excl) * i128::from(rate_bp),
+        i128::from(BP_PER_UNIT),
+    );
     // Clamp defensively instead of panicking on absurd inputs.
     i64::try_from(vat).unwrap_or(if vat > 0 { i64::MAX } else { i64::MIN })
 }
@@ -41,7 +48,7 @@ pub fn format_rand(amount: Cents) -> String {
     let digits = rands.to_string();
     let mut grouped = String::with_capacity(digits.len() + digits.len() / 3);
     for (i, ch) in digits.chars().enumerate() {
-        if i > 0 && (digits.len() - i) % 3 == 0 {
+        if i > 0 && (digits.len() - i).is_multiple_of(3) {
             grouped.push(' ');
         }
         grouped.push(ch);

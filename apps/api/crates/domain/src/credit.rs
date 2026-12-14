@@ -34,7 +34,10 @@ pub enum CreditHoldReason {
 #[serde(tag = "decision", rename_all = "snake_case")]
 pub enum CreditDecision {
     Approved,
-    Hold { reason: CreditHoldReason, available_cents: Cents },
+    Hold {
+        reason: CreditHoldReason,
+        available_cents: Cents,
+    },
 }
 
 /// Decides whether an order can go straight through. Overdue is checked first.
@@ -43,12 +46,20 @@ pub fn check_credit(position: CreditPosition, order_total_incl_vat_cents: Cents)
     if position.payment_type == PaymentType::Cod {
         return CreditDecision::Approved;
     }
-    let available = position.credit_limit_cents.saturating_sub(position.balance_cents);
+    let available = position
+        .credit_limit_cents
+        .saturating_sub(position.balance_cents);
     if position.overdue_cents > 0 {
-        return CreditDecision::Hold { reason: CreditHoldReason::Overdue, available_cents: available };
+        return CreditDecision::Hold {
+            reason: CreditHoldReason::Overdue,
+            available_cents: available,
+        };
     }
     if order_total_incl_vat_cents > available {
-        return CreditDecision::Hold { reason: CreditHoldReason::OverLimit, available_cents: available };
+        return CreditDecision::Hold {
+            reason: CreditHoldReason::OverLimit,
+            available_cents: available,
+        };
     }
     CreditDecision::Approved
 }
@@ -58,19 +69,30 @@ mod tests {
     use super::*;
 
     fn account(limit: Cents, balance: Cents, overdue: Cents) -> CreditPosition {
-        CreditPosition { payment_type: PaymentType::Account, credit_limit_cents: limit, balance_cents: balance, overdue_cents: overdue }
+        CreditPosition {
+            payment_type: PaymentType::Account,
+            credit_limit_cents: limit,
+            balance_cents: balance,
+            overdue_cents: overdue,
+        }
     }
 
     #[test]
     fn within_limit_is_approved() {
-        assert_eq!(check_credit(account(1_000_000, 400_000, 0), 600_000), CreditDecision::Approved);
+        assert_eq!(
+            check_credit(account(1_000_000, 400_000, 0), 600_000),
+            CreditDecision::Approved
+        );
     }
 
     #[test]
     fn over_limit_is_held() {
         assert_eq!(
             check_credit(account(1_000_000, 400_000, 0), 600_001),
-            CreditDecision::Hold { reason: CreditHoldReason::OverLimit, available_cents: 600_000 }
+            CreditDecision::Hold {
+                reason: CreditHoldReason::OverLimit,
+                available_cents: 600_000
+            }
         );
     }
 
@@ -78,13 +100,21 @@ mod tests {
     fn overdue_is_held_even_if_order_is_small() {
         assert_eq!(
             check_credit(account(1_000_000, 100_000, 1), 100),
-            CreditDecision::Hold { reason: CreditHoldReason::Overdue, available_cents: 900_000 }
+            CreditDecision::Hold {
+                reason: CreditHoldReason::Overdue,
+                available_cents: 900_000
+            }
         );
     }
 
     #[test]
     fn cod_is_always_approved() {
-        let cod = CreditPosition { payment_type: PaymentType::Cod, credit_limit_cents: 0, balance_cents: 0, overdue_cents: 500 };
+        let cod = CreditPosition {
+            payment_type: PaymentType::Cod,
+            credit_limit_cents: 0,
+            balance_cents: 0,
+            overdue_cents: 500,
+        };
         assert_eq!(check_credit(cod, 99_999_999), CreditDecision::Approved);
     }
 }
