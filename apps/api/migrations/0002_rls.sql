@@ -11,9 +11,17 @@ begin
   if not exists (select 1 from pg_roles where rolname = 'voxen_app') then
     create role voxen_app nologin;
   end if;
+exception
+  -- Roles are cluster-wide: parallel test databases can race to create it.
+  when duplicate_object or unique_violation then null;
 end $$;
 
-grant voxen_app to current_user;
+do $$
+begin
+  execute format('grant voxen_app to %I', current_user);
+exception
+  when unique_violation or internal_error or object_in_use then null; -- parallel test databases
+end $$;
 grant usage on schema public to voxen_app;
 
 create or replace function current_supplier_id() returns uuid language sql stable as $$
