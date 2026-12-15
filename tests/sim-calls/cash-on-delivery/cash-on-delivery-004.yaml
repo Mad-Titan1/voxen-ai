@@ -1,0 +1,19 @@
+id: cash-on-delivery-004
+category: cash-on-delivery
+caller: '+27710000062'
+language: zu-ZA
+steps:
+- say: dulux five litre
+  qty: 6
+  want: MZ1110
+- say: case of curry powder five hundred gram
+  qty: 6
+  want: MZ1154
+description: Cash-on-delivery customer orders
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1110
+    qty: 6
+  - sku: MZ1154
+    qty: 6

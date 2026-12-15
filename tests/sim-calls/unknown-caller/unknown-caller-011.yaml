@@ -1,0 +1,21 @@
+id: unknown-caller-011
+category: unknown-caller
+caller: '+27829000010'
+language: en-ZA
+steps:
+- say: case of tastic five kilo
+  qty: 4
+  want: MZ1137
+- say: sprite two litre
+  qty: 10
+  want: MZ1013
+description: Number not on the account; caller gives the account code
+account_code: RES005
+expect:
+  outcome: on_hold
+  hold_reason: unverified
+  lines:
+  - sku: MZ1137
+    qty: 4
+  - sku: MZ1013
+    qty: 10

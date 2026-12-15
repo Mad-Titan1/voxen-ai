@@ -1,0 +1,11 @@
+id: price-check-007
+category: price-check
+description: Caller only asks what something costs
+caller: '+27710000002'
+language: en-ZA
+steps:
+- ask_price: case of all purpose cement twenty five kilo
+  want: MZ1191
+end: hang_up
+expect:
+  outcome: no_order

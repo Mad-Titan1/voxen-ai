@@ -1,0 +1,29 @@
+id: afrikaans-003
+category: afrikaans
+caller: '+27710000038'
+language: af-ZA
+steps:
+- say: bruinbrood enkel
+  qty: 4
+  want: MZ1075
+- say: coke twee liter
+  qty: 6
+  want: MZ1005
+- say: meel tien kilo
+  qty: 2
+  want: MZ1046
+- say: kis twee-en-veertig vyf sement vyftig kilo
+  qty: 5
+  want: MZ1188
+description: 4 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1075
+    qty: 4
+  - sku: MZ1005
+    qty: 6
+  - sku: MZ1046
+    qty: 2
+  - sku: MZ1188
+    qty: 5

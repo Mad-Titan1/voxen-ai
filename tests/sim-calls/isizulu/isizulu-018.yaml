@@ -1,0 +1,14 @@
+id: isizulu-018
+category: isizulu
+caller: '+27710000051'
+language: zu-ZA
+steps:
+- say: ihandy andy eluhlaza amamililitha angamakhulu ayisikhombisa namashumi amahlanu
+  qty: 4
+  want: MZ1090
+description: 1 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1090
+    qty: 4

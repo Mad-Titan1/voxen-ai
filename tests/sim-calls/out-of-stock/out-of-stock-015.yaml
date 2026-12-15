@@ -1,0 +1,17 @@
+id: out-of-stock-015
+category: out-of-stock
+description: Not enough stock; caller hears it's out and carries on
+caller: '+27710000098'
+language: en-ZA
+steps:
+- say: case of tomato sauce five litre
+  qty: 1
+  want: MZ1152
+- say: petroleum jelly two fifty gram
+  qty: 2
+  want: MZ1117
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1117
+    qty: 2

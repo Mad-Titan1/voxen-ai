@@ -1,0 +1,20 @@
+id: out-of-stock-004
+category: out-of-stock
+description: Not enough stock; caller takes the substitute
+caller: '+27710000024'
+language: en-ZA
+steps:
+- say: iron brew two litre
+  qty: 129
+  want: MZ1017
+  accept_substitute: true
+- say: case of sunfoil five litre
+  qty: 6
+  want: MZ1146
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1146
+    qty: 6
+  - sku: MZ1015
+    qty: 129

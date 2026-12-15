@@ -1,0 +1,23 @@
+id: changes-015
+category: changes
+caller: '+27710000098'
+language: en-ZA
+steps:
+- say: case of salt five hundred gram
+  qty: 10
+  want: MZ1158
+- say: case of white paint twenty litre
+  qty: 2
+  want: MZ1194
+- say: tennis biscuits single
+  qty: 4
+  want: MZ1084
+- remove_line: 2
+description: Caller takes line 2 off the order
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1158
+    qty: 10
+  - sku: MZ1084
+    qty: 4

@@ -1,0 +1,19 @@
+id: mixed-language-005
+category: mixed-language
+caller: '+27710000038'
+language: af-ZA
+steps:
+- say: ibhokisi le usimende we-afrisam amakhilo angamashumi amahlanu
+  qty: 1
+  want: MZ1190
+- say: ilux ibhokisi
+  qty: 1
+  want: MZ1120
+description: 2 products, mixed names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1190
+    qty: 1
+  - sku: MZ1120
+    qty: 1

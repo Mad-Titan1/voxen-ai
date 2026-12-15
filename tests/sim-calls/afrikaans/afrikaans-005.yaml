@@ -1,0 +1,19 @@
+id: afrikaans-005
+category: afrikaans
+caller: '+27710000038'
+language: af-ZA
+steps:
+- say: bousand vyftig kilo
+  qty: 2
+  want: MZ1109
+- say: plastieksakke pak
+  qty: 5
+  want: MZ1123
+description: 2 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1109
+    qty: 2
+  - sku: MZ1123
+    qty: 5

@@ -1,0 +1,25 @@
+id: unknown-caller-002
+category: unknown-caller
+caller: '+27829000001'
+language: en-ZA
+steps:
+- say: coke no sugar three thirty can
+  qty: 12
+  want: MZ1006
+- say: five roses box
+  qty: 1
+  want: MZ1068
+- say: doom three hundred ml
+  qty: 10
+  want: MZ1101
+description: Number not on any account
+expect:
+  outcome: on_hold
+  hold_reason: unverified
+  lines:
+  - sku: MZ1006
+    qty: 12
+  - sku: MZ1068
+    qty: 1
+  - sku: MZ1101
+    qty: 10

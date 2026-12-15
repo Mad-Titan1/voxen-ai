@@ -1,0 +1,24 @@
+id: mixed-language-014
+category: mixed-language
+caller: '+27710000051'
+language: zu-ZA
+steps:
+- say: maize meal two and a half kilo
+  qty: 10
+  want: MZ1028
+- say: ubisi ilitha elilodwa
+  qty: 2
+  want: MZ1073
+- say: cake flour two and a half kilo
+  qty: 10
+  want: MZ1045
+description: 3 products, mixed names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1028
+    qty: 10
+  - sku: MZ1073
+    qty: 2
+  - sku: MZ1045
+    qty: 10

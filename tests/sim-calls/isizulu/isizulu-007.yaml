@@ -1,0 +1,24 @@
+id: isizulu-007
+category: isizulu
+caller: '+27710000051'
+language: zu-ZA
+steps:
+- say: ibhokisi le ihandy andy eluhlaza amamililitha angamakhulu amahlanu
+  qty: 1
+  want: MZ1176
+- say: ifanta ikani elincane
+  qty: 4
+  want: MZ1009
+- say: irama amagremu angamakhulu amahlanu
+  qty: 4
+  want: MZ1076
+description: 3 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1176
+    qty: 1
+  - sku: MZ1009
+    qty: 4
+  - sku: MZ1076
+    qty: 4

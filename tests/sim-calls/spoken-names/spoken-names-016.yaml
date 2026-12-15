@@ -1,0 +1,14 @@
+id: spoken-names-016
+category: spoken-names
+caller: '+27710000024'
+language: en-ZA
+steps:
+- say: case of maize meal two and a half kilo
+  qty: 10
+  want: MZ1128
+description: 1 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1128
+    qty: 10

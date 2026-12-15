@@ -1,0 +1,25 @@
+id: unknown-caller-010
+category: unknown-caller
+caller: null
+language: en-ZA
+steps:
+- say: case of white star twelve and a half kilo
+  qty: 6
+  want: MZ1135
+- say: dark and lovely box
+  qty: 4
+  want: MZ1115
+- say: lux box
+  qty: 6
+  want: MZ1120
+description: Number not on any account
+expect:
+  outcome: on_hold
+  hold_reason: unverified
+  lines:
+  - sku: MZ1135
+    qty: 6
+  - sku: MZ1115
+    qty: 4
+  - sku: MZ1120
+    qty: 6

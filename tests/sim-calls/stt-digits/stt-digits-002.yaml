@@ -1,0 +1,29 @@
+id: stt-digits-002
+category: stt-digits
+caller: '+27710000020'
+language: en-ZA
+steps:
+- say: case of ina paarman 2 50g
+  qty: 6
+  want: MZ1157
+- say: vaseline 5 hundred gram
+  qty: 10
+  want: MZ1118
+- say: cerebos 5 hundred gram
+  qty: 1
+  want: MZ1063
+- say: cerebos 10kg
+  qty: 5
+  want: MZ1065
+description: 4 products, stt names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1157
+    qty: 6
+  - sku: MZ1118
+    qty: 10
+  - sku: MZ1063
+    qty: 1
+  - sku: MZ1065
+    qty: 5

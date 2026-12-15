@@ -1,0 +1,29 @@
+id: isizulu-017
+category: isizulu
+caller: '+27710000050'
+language: zu-ZA
+steps:
+- say: irelaxer ibhokisi
+  qty: 2
+  want: MZ1115
+- say: ibhokisi le impuphu amakhilo amabili nengxenye
+  qty: 3
+  want: MZ1128
+- say: ibhokisi le amabhisikidi e-tennis eyodwa
+  qty: 2
+  want: MZ1172
+- say: ibhokisi le ivaseline amagremu ayikhulu
+  qty: 6
+  want: MZ1197
+description: 4 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1115
+    qty: 2
+  - sku: MZ1128
+    qty: 3
+  - sku: MZ1172
+    qty: 2
+  - sku: MZ1197
+    qty: 6

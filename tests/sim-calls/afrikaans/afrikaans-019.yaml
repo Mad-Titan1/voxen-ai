@@ -1,0 +1,19 @@
+id: afrikaans-019
+category: afrikaans
+caller: '+27710000038'
+language: af-ZA
+steps:
+- say: wit suiker vyftig kilo
+  qty: 2
+  want: MZ1043
+- say: kis bleikmiddel vyf liter
+  qty: 2
+  want: MZ1186
+description: 2 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1043
+    qty: 2
+  - sku: MZ1186
+    qty: 2

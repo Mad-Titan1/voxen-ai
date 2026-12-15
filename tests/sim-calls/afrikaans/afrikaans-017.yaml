@@ -1,0 +1,19 @@
+id: afrikaans-017
+category: afrikaans
+caller: '+27710000038'
+language: af-ZA
+steps:
+- say: kis bleikmiddel sewe-vyftig
+  qty: 5
+  want: MZ1184
+- say: omo een kilo
+  qty: 6
+  want: MZ1095
+description: 2 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1184
+    qty: 5
+  - sku: MZ1095
+    qty: 6

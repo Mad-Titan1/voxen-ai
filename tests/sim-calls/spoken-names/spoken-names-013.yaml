@@ -1,0 +1,14 @@
+id: spoken-names-013
+category: spoken-names
+caller: '+27710000042'
+language: en-ZA
+steps:
+- say: still water five litre
+  qty: 2
+  want: MZ1023
+description: 1 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1023
+    qty: 2

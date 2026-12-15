@@ -1,0 +1,24 @@
+id: isizulu-002
+category: isizulu
+caller: '+27710000050'
+language: zu-ZA
+steps:
+- say: coke amamililitha angamakhulu amahlanu
+  qty: 1
+  want: MZ1002
+- say: iniknaks eyodwa
+  qty: 2
+  want: MZ1082
+- say: ikhoki amalitha amabili
+  qty: 1
+  want: MZ1005
+description: 3 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1002
+    qty: 1
+  - sku: MZ1082
+    qty: 2
+  - sku: MZ1005
+    qty: 1

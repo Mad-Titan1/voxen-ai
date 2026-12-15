@@ -1,0 +1,14 @@
+id: spoken-names-022
+category: spoken-names
+caller: '+27710000002'
+language: en-ZA
+steps:
+- say: white star ten kilo
+  qty: 10
+  want: MZ1034
+description: 1 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1034
+    qty: 10

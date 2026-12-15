@@ -1,0 +1,14 @@
+id: spoken-names-011
+category: spoken-names
+caller: '+27710000024'
+language: en-ZA
+steps:
+- say: case of dulux twenty litre
+  qty: 3
+  want: MZ1194
+description: 1 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1194
+    qty: 3

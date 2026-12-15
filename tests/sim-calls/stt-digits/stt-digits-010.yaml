@@ -1,0 +1,29 @@
+id: stt-digits-010
+category: stt-digits
+caller: '+27710000003'
+language: en-ZA
+steps:
+- say: case of ina paarman 2 50g
+  qty: 1
+  want: MZ1157
+- say: case of handy andy 5l
+  qty: 1
+  want: MZ1175
+- say: case of iwisa 2 and a half kilo
+  qty: 12
+  want: MZ1128
+- say: case of dishwashing liquid 5l
+  qty: 12
+  want: MZ1179
+description: 4 products, stt names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1157
+    qty: 1
+  - sku: MZ1175
+    qty: 1
+  - sku: MZ1128
+    qty: 12
+  - sku: MZ1179
+    qty: 12

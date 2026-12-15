@@ -1,0 +1,29 @@
+id: isizulu-001
+category: isizulu
+caller: '+27710000050'
+language: zu-ZA
+steps:
+- say: iniknaks ibhokisi
+  qty: 4
+  want: MZ1083
+- say: iwisa amakhilo amabili nengxenye
+  qty: 3
+  want: MZ1028
+- say: ikhoki engenashukela amamililitha angamakhulu amahlanu
+  qty: 2
+  want: MZ1007
+- say: ijik ilitha nengxenye
+  qty: 6
+  want: MZ1099
+description: 4 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1083
+    qty: 4
+  - sku: MZ1028
+    qty: 3
+  - sku: MZ1007
+    qty: 2
+  - sku: MZ1099
+    qty: 6

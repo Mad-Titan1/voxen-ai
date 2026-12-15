@@ -1,0 +1,24 @@
+id: spoken-names-038
+category: spoken-names
+caller: '+27710000024'
+language: en-ZA
+steps:
+- say: case of tennis single
+  qty: 5
+  want: MZ1172
+- say: ricoffy seven fifty gram
+  qty: 3
+  want: MZ1071
+- say: case of dulux five litre
+  qty: 6
+  want: MZ1193
+description: 3 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1172
+    qty: 5
+  - sku: MZ1071
+    qty: 3
+  - sku: MZ1193
+    qty: 6

@@ -1,0 +1,16 @@
+id: misunderstood-002
+category: misunderstood
+description: 'Agent can''t work out the product twice: hands the call to a person'
+caller: '+27710000042'
+language: en-ZA
+steps:
+- say: nik naks box
+  qty: 2
+  want: MZ1083
+- say: you know, the stuff from last time
+  qty: 1
+  want: null
+  alt_say: the other thing
+expect:
+  outcome: handoff
+  handoff_reason: misunderstood

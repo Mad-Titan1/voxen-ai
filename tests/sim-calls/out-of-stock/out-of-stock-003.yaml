@@ -1,0 +1,20 @@
+id: out-of-stock-003
+category: out-of-stock
+description: Not enough stock; caller takes the substitute
+caller: '+27710000032'
+language: en-ZA
+steps:
+- say: ginger beer three thirty can
+  qty: 15
+  want: MZ1014
+  accept_substitute: true
+- say: case of bath soap single
+  qty: 5
+  want: MZ1200
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1200
+    qty: 5
+  - sku: MZ1016
+    qty: 15

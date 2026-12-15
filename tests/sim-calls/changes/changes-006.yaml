@@ -1,0 +1,26 @@
+id: changes-006
+category: changes
+caller: '+27710000098'
+language: en-ZA
+steps:
+- say: jik seven fifty
+  qty: 12
+  want: MZ1098
+- say: building sand fifty kilo
+  qty: 6
+  want: MZ1109
+- say: carry bags pack
+  qty: 10
+  want: MZ1123
+- change_line: 1
+  qty: 3
+description: Caller changes the quantity on line 1
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1098
+    qty: 3
+  - sku: MZ1109
+    qty: 6
+  - sku: MZ1123
+    qty: 10

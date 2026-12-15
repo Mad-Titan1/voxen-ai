@@ -1,0 +1,26 @@
+id: changes-004
+category: changes
+caller: '+27710000098'
+language: en-ZA
+steps:
+- say: cremora seven fifty gram
+  qty: 6
+  want: MZ1072
+- say: bleach seven fifty
+  qty: 12
+  want: MZ1098
+- say: the yellow handy andy seven fifty
+  qty: 2
+  want: MZ1087
+- change_line: 2
+  qty: 1
+description: Caller changes the quantity on line 2
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1072
+    qty: 6
+  - sku: MZ1098
+    qty: 1
+  - sku: MZ1087
+    qty: 2

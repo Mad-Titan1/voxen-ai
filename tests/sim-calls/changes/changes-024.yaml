@@ -1,0 +1,26 @@
+id: changes-024
+category: changes
+caller: '+27710000032'
+language: en-ZA
+steps:
+- say: iron brew three thirty can
+  qty: 1
+  want: MZ1016
+- say: coffee seven fifty gram
+  qty: 4
+  want: MZ1071
+- say: case of building sand fifty kilo
+  qty: 2
+  want: MZ1192
+- change_line: 3
+  qty: 7
+description: Caller changes the quantity on line 3
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1016
+    qty: 1
+  - sku: MZ1071
+    qty: 4
+  - sku: MZ1192
+    qty: 7

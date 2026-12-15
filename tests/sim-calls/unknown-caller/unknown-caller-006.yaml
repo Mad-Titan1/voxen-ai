@@ -1,0 +1,15 @@
+id: unknown-caller-006
+category: unknown-caller
+caller: '+27829000005'
+language: en-ZA
+steps:
+- say: sprite three thirty can
+  qty: 3
+  want: MZ1012
+description: Number not on any account
+expect:
+  outcome: on_hold
+  hold_reason: unverified
+  lines:
+  - sku: MZ1012
+    qty: 3

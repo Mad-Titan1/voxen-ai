@@ -1,0 +1,24 @@
+id: isizulu-019
+category: isizulu
+caller: '+27710000050'
+language: zu-ZA
+steps:
+- say: ibhokisi le impuphu amakhilo ayishumi
+  qty: 1
+  want: MZ1130
+- say: ibhokisi le irayisi amakhilo amabili
+  qty: 3
+  want: MZ1136
+- say: ibhokisi le isnowflake amakhilo ayishumi
+  qty: 12
+  want: MZ1143
+description: 3 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1130
+    qty: 1
+  - sku: MZ1136
+    qty: 3
+  - sku: MZ1143
+    qty: 12

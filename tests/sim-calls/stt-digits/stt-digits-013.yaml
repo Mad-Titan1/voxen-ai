@@ -1,0 +1,14 @@
+id: stt-digits-013
+category: stt-digits
+caller: '+27710000002'
+language: en-ZA
+steps:
+- say: cerebos 1kg
+  qty: 6
+  want: MZ1064
+description: 1 products, stt names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1064
+    qty: 6

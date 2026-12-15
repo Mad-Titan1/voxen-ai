@@ -1,0 +1,20 @@
+id: usual-order-004
+category: usual-order
+description: Regular customer asks for 'the usual'
+caller: '+27710000052'
+language: en-ZA
+steps:
+- usual: true
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1001
+    qty: 8
+  - sku: MZ1050
+    qty: 17
+  - sku: MZ1077
+    qty: 12
+  - sku: MZ1120
+    qty: 7
+  - sku: MZ1184
+    qty: 16

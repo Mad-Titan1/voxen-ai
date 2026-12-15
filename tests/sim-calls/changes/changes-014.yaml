@@ -1,0 +1,26 @@
+id: changes-014
+category: changes
+caller: '+27710000020'
+language: en-ZA
+steps:
+- say: simba chips single
+  qty: 2
+  want: MZ1080
+- say: case of cake flour ten kilo
+  qty: 1
+  want: MZ1143
+- say: hair food box
+  qty: 4
+  want: MZ1113
+- change_line: 1
+  qty: 3
+description: Caller changes the quantity on line 1
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1080
+    qty: 3
+  - sku: MZ1143
+    qty: 1
+  - sku: MZ1113
+    qty: 4

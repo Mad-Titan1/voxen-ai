@@ -3,7 +3,7 @@ SHELL := /bin/bash
 DATABASE_URL ?= postgres://voxen:voxen@localhost:5432/voxen
 export DATABASE_URL
 
-.PHONY: help setup up down dev seed text-call test test-api test-agent test-dashboard lint fmt secrets
+.PHONY: help setup up down dev seed text-call sim sim-generate test test-api test-agent test-dashboard lint fmt secrets
 
 help: ## List commands
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-16s %s\n", $$1, $$2}'
@@ -28,6 +28,12 @@ seed: ## Load the fake supplier "Mzansi Traders" (safe to run again)
 
 text-call: ## Scripted 3-product English order through the agent tools (API must be running)
 	cd apps/voice-agent && uv run python -m voice_agent.text_call
+
+sim: ## Run 200+ simulated callers on a fresh copy of the test data and print the report
+	./scripts/sim.sh
+
+sim-generate: ## Rewrite the simulated caller scripts from the seed data
+	./scripts/sim.sh generate
 
 test: test-api test-agent test-dashboard ## Run every test
 

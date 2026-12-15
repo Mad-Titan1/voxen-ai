@@ -1,0 +1,24 @@
+id: spoken-names-006
+category: spoken-names
+caller: '+27710000003'
+language: en-ZA
+steps:
+- say: still water one and a half litre
+  qty: 2
+  want: MZ1022
+- say: plastic bags box
+  qty: 2
+  want: MZ1124
+- say: case of selati two and a half kilo
+  qty: 5
+  want: MZ1139
+description: 3 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1022
+    qty: 2
+  - sku: MZ1124
+    qty: 2
+  - sku: MZ1139
+    qty: 5

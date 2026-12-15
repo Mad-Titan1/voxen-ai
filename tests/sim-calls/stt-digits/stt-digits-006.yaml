@@ -1,0 +1,14 @@
+id: stt-digits-006
+category: stt-digits
+caller: '+27710000003'
+language: en-ZA
+steps:
+- say: relaxer single
+  qty: 5
+  want: MZ1114
+description: 1 products, stt names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1114
+    qty: 5

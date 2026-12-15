@@ -1,0 +1,23 @@
+id: changes-019
+category: changes
+caller: '+27710000024'
+language: en-ZA
+steps:
+- say: plastic bags pack
+  qty: 3
+  want: MZ1123
+- say: case of tomato sauce five hundred ml
+  qty: 1
+  want: MZ1150
+- say: fanta orange five hundred ml
+  qty: 2
+  want: MZ1010
+- remove_line: 3
+description: Caller takes line 3 off the order
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1123
+    qty: 3
+  - sku: MZ1150
+    qty: 1

@@ -1,0 +1,11 @@
+id: price-check-010
+category: price-check
+description: Caller only asks what something costs
+caller: '+27710000003'
+language: en-ZA
+steps:
+- ask_price: ina paarman two fifty gram
+  want: MZ1062
+end: hang_up
+expect:
+  outcome: no_order

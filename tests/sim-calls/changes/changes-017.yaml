@@ -1,0 +1,23 @@
+id: changes-017
+category: changes
+caller: '+27710000098'
+language: en-ZA
+steps:
+- say: tennis single
+  qty: 4
+  want: MZ1084
+- say: case of rice ten kilo
+  qty: 4
+  want: MZ1138
+- say: hair food box
+  qty: 1
+  want: MZ1113
+- remove_line: 2
+description: Caller takes line 2 off the order
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1084
+    qty: 4
+  - sku: MZ1113
+    qty: 1

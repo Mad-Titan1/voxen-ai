@@ -1,0 +1,29 @@
+id: stt-digits-014
+category: stt-digits
+caller: '+27710000020'
+language: en-ZA
+steps:
+- say: case of ricoffy 2 50g
+  qty: 5
+  want: MZ1161
+- say: stoney 3 thirty can
+  qty: 2
+  want: MZ1014
+- say: case of washing powder 1kg
+  qty: 12
+  want: MZ1181
+- say: 5 roses tea pack
+  qty: 2
+  want: MZ1069
+description: 4 products, stt names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1161
+    qty: 5
+  - sku: MZ1014
+    qty: 2
+  - sku: MZ1181
+    qty: 12
+  - sku: MZ1069
+    qty: 2

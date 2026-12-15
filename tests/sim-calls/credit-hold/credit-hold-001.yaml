@@ -1,0 +1,20 @@
+id: credit-hold-001
+category: credit-hold
+caller: '+27710000000'
+language: en-ZA
+steps:
+- say: case of salt ten kilo
+  qty: 10
+  want: MZ1160
+- say: white star pap five kilo
+  qty: 2
+  want: MZ1033
+description: 'Account has overdue invoices: order is held for staff'
+expect:
+  outcome: on_hold
+  hold_reason: overdue
+  lines:
+  - sku: MZ1160
+    qty: 10
+  - sku: MZ1033
+    qty: 2

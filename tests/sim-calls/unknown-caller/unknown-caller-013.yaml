@@ -1,0 +1,16 @@
+id: unknown-caller-013
+category: unknown-caller
+caller: null
+language: en-ZA
+steps:
+- say: case of building sand fifty kilo
+  qty: 4
+  want: MZ1192
+description: Number not on the account; caller gives the account code
+account_code: RES017
+expect:
+  outcome: on_hold
+  hold_reason: unverified
+  lines:
+  - sku: MZ1192
+    qty: 4

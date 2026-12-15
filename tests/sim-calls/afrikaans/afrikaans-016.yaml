@@ -1,0 +1,14 @@
+id: afrikaans-016
+category: afrikaans
+caller: '+27710000038'
+language: af-ZA
+steps:
+- say: kis bruinbrood enkel
+  qty: 3
+  want: MZ1165
+description: 1 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1165
+    qty: 3

@@ -1,0 +1,20 @@
+id: out-of-stock-002
+category: out-of-stock
+description: Not enough stock; caller takes the substitute
+caller: '+27710000020'
+language: en-ZA
+steps:
+- say: sprite three thirty can
+  qty: 66
+  want: MZ1012
+  accept_substitute: true
+- say: case of oros five litre
+  qty: 10
+  want: MZ1127
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1127
+    qty: 10
+  - sku: MZ1009
+    qty: 66

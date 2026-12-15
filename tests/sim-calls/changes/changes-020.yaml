@@ -1,0 +1,26 @@
+id: changes-020
+category: changes
+caller: '+27710000003'
+language: en-ZA
+steps:
+- say: case of jik seven fifty
+  qty: 3
+  want: MZ1184
+- say: sprite two litre
+  qty: 4
+  want: MZ1013
+- say: doom three hundred ml
+  qty: 2
+  want: MZ1101
+- change_line: 3
+  qty: 7
+description: Caller changes the quantity on line 3
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1184
+    qty: 3
+  - sku: MZ1013
+    qty: 4
+  - sku: MZ1101
+    qty: 7

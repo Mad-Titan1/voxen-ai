@@ -1,0 +1,24 @@
+id: spoken-names-034
+category: spoken-names
+caller: '+27710000098'
+language: en-ZA
+steps:
+- say: stoney two litre
+  qty: 12
+  want: MZ1015
+- say: selati two and a half kilo
+  qty: 5
+  want: MZ1041
+- say: iron brew three thirty can
+  qty: 2
+  want: MZ1016
+description: 3 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1015
+    qty: 12
+  - sku: MZ1041
+    qty: 5
+  - sku: MZ1016
+    qty: 2

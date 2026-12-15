@@ -1,0 +1,29 @@
+id: stt-digits-004
+category: stt-digits
+caller: '+27710000032'
+language: en-ZA
+steps:
+- say: white star pap 10kg
+  qty: 12
+  want: MZ1034
+- say: lemon lite single
+  qty: 5
+  want: MZ1112
+- say: afrisam 20 5kg
+  qty: 12
+  want: MZ1108
+- say: coke 3 thirty can
+  qty: 3
+  want: MZ1001
+description: 4 products, stt names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1034
+    qty: 12
+  - sku: MZ1112
+    qty: 5
+  - sku: MZ1108
+    qty: 12
+  - sku: MZ1001
+    qty: 3

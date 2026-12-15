@@ -1,0 +1,14 @@
+id: stt-digits-003
+category: stt-digits
+caller: '+27710000042'
+language: en-ZA
+steps:
+- say: iron brew 3 thirty can
+  qty: 1
+  want: MZ1016
+description: 1 products, stt names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1016
+    qty: 1

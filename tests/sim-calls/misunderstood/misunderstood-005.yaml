@@ -1,0 +1,13 @@
+id: misunderstood-005
+category: misunderstood
+description: 'Agent can''t work out the product twice: hands the call to a person'
+caller: '+27710000003'
+language: en-ZA
+steps:
+- say: zzz qqq
+  qty: 1
+  want: null
+  alt_say: the other thing
+expect:
+  outcome: handoff
+  handoff_reason: misunderstood

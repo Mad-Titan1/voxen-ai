@@ -1,0 +1,16 @@
+id: misunderstood-006
+category: misunderstood
+description: 'Agent can''t work out the product twice: hands the call to a person'
+caller: '+27710000020'
+language: en-ZA
+steps:
+- say: ceres one litre
+  qty: 2
+  want: MZ1025
+- say: the special box
+  qty: 1
+  want: null
+  alt_say: the other thing
+expect:
+  outcome: handoff
+  handoff_reason: misunderstood

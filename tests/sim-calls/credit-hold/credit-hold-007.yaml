@@ -1,0 +1,20 @@
+id: credit-hold-007
+category: credit-hold
+caller: '+27710000054'
+language: zu-ZA
+steps:
+- say: toothpaste box
+  qty: 12
+  want: MZ1122
+- say: nik naks box
+  qty: 2
+  want: MZ1083
+description: 'Account has overdue invoices: order is held for staff'
+expect:
+  outcome: on_hold
+  hold_reason: overdue
+  lines:
+  - sku: MZ1122
+    qty: 12
+  - sku: MZ1083
+    qty: 2

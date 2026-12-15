@@ -1,0 +1,29 @@
+id: spoken-names-039
+category: spoken-names
+caller: '+27710000042'
+language: en-ZA
+steps:
+- say: case of building sand fifty kilo
+  qty: 1
+  want: MZ1192
+- say: case of rama one kilo
+  qty: 3
+  want: MZ1167
+- say: five roses tea box
+  qty: 2
+  want: MZ1068
+- say: case of snowflake two and a half kilo
+  qty: 6
+  want: MZ1142
+description: 4 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1192
+    qty: 1
+  - sku: MZ1167
+    qty: 3
+  - sku: MZ1068
+    qty: 2
+  - sku: MZ1142
+    qty: 6

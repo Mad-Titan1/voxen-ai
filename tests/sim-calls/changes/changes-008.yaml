@@ -1,0 +1,26 @@
+id: changes-008
+category: changes
+caller: '+27710000042'
+language: en-ZA
+steps:
+- say: margarine five hundred gram
+  qty: 6
+  want: MZ1076
+- say: case of sugar ten kilo
+  qty: 3
+  want: MZ1140
+- say: case of simba single
+  qty: 10
+  want: MZ1170
+- change_line: 1
+  qty: 3
+description: Caller changes the quantity on line 1
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1076
+    qty: 3
+  - sku: MZ1140
+    qty: 3
+  - sku: MZ1170
+    qty: 10

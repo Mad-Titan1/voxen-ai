@@ -1,0 +1,23 @@
+id: changes-023
+category: changes
+caller: '+27710000003'
+language: en-ZA
+steps:
+- say: plastic bags pack
+  qty: 3
+  want: MZ1123
+- say: case of sunlight bar five hundred gram
+  qty: 12
+  want: MZ1180
+- say: sunfoil twenty litre
+  qty: 2
+  want: MZ1050
+- remove_line: 2
+description: Caller takes line 2 off the order
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1123
+    qty: 3
+  - sku: MZ1050
+    qty: 2

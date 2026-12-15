@@ -1,0 +1,29 @@
+id: spoken-names-040
+category: spoken-names
+caller: '+27710000002'
+language: en-ZA
+steps:
+- say: case of cooking oil seven fifty
+  qty: 2
+  want: MZ1144
+- say: case of maize meal twelve and a half kilo
+  qty: 10
+  want: MZ1131
+- say: handy andy seven fifty
+  qty: 3
+  want: MZ1087
+- say: coffee seven fifty gram
+  qty: 6
+  want: MZ1071
+description: 4 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1144
+    qty: 2
+  - sku: MZ1131
+    qty: 10
+  - sku: MZ1087
+    qty: 3
+  - sku: MZ1071
+    qty: 6

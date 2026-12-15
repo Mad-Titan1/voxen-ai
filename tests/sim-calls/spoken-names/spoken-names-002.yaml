@@ -1,0 +1,24 @@
+id: spoken-names-002
+category: spoken-names
+caller: '+27710000032'
+language: en-ZA
+steps:
+- say: case of curry powder hundred gram
+  qty: 2
+  want: MZ1153
+- say: case of jik seven fifty
+  qty: 2
+  want: MZ1184
+- say: tastic one kilo
+  qty: 1
+  want: MZ1036
+description: 3 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1153
+    qty: 2
+  - sku: MZ1184
+    qty: 2
+  - sku: MZ1036
+    qty: 1

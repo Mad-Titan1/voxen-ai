@@ -1,0 +1,20 @@
+id: credit-hold-008
+category: credit-hold
+caller: '+27710000066'
+language: af-ZA
+steps:
+- say: dishwashing liquid five litre
+  qty: 6
+  want: MZ1092
+- say: omo five kilo
+  qty: 3
+  want: MZ1097
+description: 'Account has overdue invoices: order is held for staff'
+expect:
+  outcome: on_hold
+  hold_reason: overdue
+  lines:
+  - sku: MZ1092
+    qty: 6
+  - sku: MZ1097
+    qty: 3

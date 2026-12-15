@@ -1,0 +1,19 @@
+id: isizulu-003
+category: isizulu
+caller: '+27710000050'
+language: zu-ZA
+steps:
+- say: iredbull amagremu angamakhulu amabili namashumi amahlanu
+  qty: 6
+  want: MZ1024
+- say: amaphakethe iphakethe
+  qty: 4
+  want: MZ1123
+description: 2 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1024
+    qty: 6
+  - sku: MZ1123
+    qty: 4

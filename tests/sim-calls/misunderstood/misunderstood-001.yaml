@@ -1,0 +1,13 @@
+id: misunderstood-001
+category: misunderstood
+description: 'Agent can''t work out the product twice: hands the call to a person'
+caller: '+27710000024'
+language: en-ZA
+steps:
+- say: the blue thing for the floor
+  qty: 1
+  want: null
+  alt_say: the other thing
+expect:
+  outcome: handoff
+  handoff_reason: misunderstood

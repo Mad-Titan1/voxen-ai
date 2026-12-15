@@ -1,0 +1,16 @@
+id: misunderstood-004
+category: misunderstood
+description: 'Agent can''t work out the product twice: hands the call to a person'
+caller: '+27710000042'
+language: en-ZA
+steps:
+- say: white star pap five kilo
+  qty: 2
+  want: MZ1033
+- say: that one the boss likes
+  qty: 1
+  want: null
+  alt_say: the other thing
+expect:
+  outcome: handoff
+  handoff_reason: misunderstood

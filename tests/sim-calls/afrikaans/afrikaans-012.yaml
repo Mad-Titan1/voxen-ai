@@ -1,0 +1,14 @@
+id: afrikaans-012
+category: afrikaans
+caller: '+27710000038'
+language: af-ZA
+steps:
+- say: kis oros vyf liter
+  qty: 2
+  want: MZ1127
+description: 1 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1127
+    qty: 2

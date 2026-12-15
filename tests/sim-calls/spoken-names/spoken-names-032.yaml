@@ -1,0 +1,19 @@
+id: spoken-names-032
+category: spoken-names
+caller: '+27710000002'
+language: en-ZA
+steps:
+- say: selati fifty kilo
+  qty: 10
+  want: MZ1043
+- say: ina paarman two fifty gram
+  qty: 5
+  want: MZ1062
+description: 2 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1043
+    qty: 10
+  - sku: MZ1062
+    qty: 5

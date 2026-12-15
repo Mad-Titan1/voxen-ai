@@ -1,0 +1,23 @@
+id: changes-021
+category: changes
+caller: '+27710000002'
+language: en-ZA
+steps:
+- say: ceres one litre
+  qty: 2
+  want: MZ1025
+- say: case of oros five litre
+  qty: 4
+  want: MZ1127
+- say: case of albany white single
+  qty: 2
+  want: MZ1164
+- remove_line: 3
+description: Caller takes line 3 off the order
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1025
+    qty: 2
+  - sku: MZ1127
+    qty: 4

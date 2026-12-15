@@ -1,0 +1,20 @@
+id: credit-hold-003
+category: credit-hold
+caller: '+27710000066'
+language: af-ZA
+steps:
+- say: case of dulux five litre
+  qty: 10
+  want: MZ1193
+- say: tomato sauce five hundred ml
+  qty: 6
+  want: MZ1053
+description: 'Account has overdue invoices: order is held for staff'
+expect:
+  outcome: on_hold
+  hold_reason: overdue
+  lines:
+  - sku: MZ1193
+    qty: 10
+  - sku: MZ1053
+    qty: 6

@@ -1,0 +1,19 @@
+id: afrikaans-007
+category: afrikaans
+caller: '+27710000038'
+language: af-ZA
+steps:
+- say: kis haarkos enkel
+  qty: 10
+  want: MZ1195
+- say: water vyf liter
+  qty: 5
+  want: MZ1023
+description: 2 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1195
+    qty: 10
+  - sku: MZ1023
+    qty: 5

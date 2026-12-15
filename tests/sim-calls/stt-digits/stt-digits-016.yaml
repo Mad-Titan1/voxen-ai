@@ -1,0 +1,19 @@
+id: stt-digits-016
+category: stt-digits
+caller: '+27710000042'
+language: en-ZA
+steps:
+- say: 5 roses tea box
+  qty: 2
+  want: MZ1068
+- say: the green handy andy 7 50
+  qty: 12
+  want: MZ1090
+description: 2 products, stt names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1068
+    qty: 2
+  - sku: MZ1090
+    qty: 12

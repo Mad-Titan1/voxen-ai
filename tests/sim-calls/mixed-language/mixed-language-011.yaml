@@ -1,0 +1,29 @@
+id: mixed-language-011
+category: mixed-language
+caller: '+27710000003'
+language: en-ZA
+steps:
+- say: fanta lemoen vyfhonderd ml
+  qty: 10
+  want: MZ1010
+- say: ibhokisi le impuphu ye-white star amakhilo ayishumi nambili nengxenye
+  qty: 2
+  want: MZ1135
+- say: kis sand vyftig kilo
+  qty: 12
+  want: MZ1192
+- say: fanta orange amalitha amabili
+  qty: 1
+  want: MZ1011
+description: 4 products, mixed names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1010
+    qty: 10
+  - sku: MZ1135
+    qty: 2
+  - sku: MZ1192
+    qty: 12
+  - sku: MZ1011
+    qty: 1

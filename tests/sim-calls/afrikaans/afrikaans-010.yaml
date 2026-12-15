@@ -1,0 +1,29 @@
+id: afrikaans-010
+category: afrikaans
+caller: '+27710000038'
+language: af-ZA
+steps:
+- say: groen handy andy vyfhonderd ml
+  qty: 12
+  want: MZ1089
+- say: omo een kilo
+  qty: 2
+  want: MZ1095
+- say: kis lux seep enkel
+  qty: 2
+  want: MZ1200
+- say: ceres sap een liter
+  qty: 2
+  want: MZ1025
+description: 4 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1089
+    qty: 12
+  - sku: MZ1095
+    qty: 2
+  - sku: MZ1200
+    qty: 2
+  - sku: MZ1025
+    qty: 2

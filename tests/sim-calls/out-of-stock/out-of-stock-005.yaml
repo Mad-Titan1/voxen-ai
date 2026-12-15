@@ -1,0 +1,20 @@
+id: out-of-stock-005
+category: out-of-stock
+description: Not enough stock; caller takes the substitute
+caller: '+27710000020'
+language: en-ZA
+steps:
+- say: white star pap five kilo
+  qty: 55
+  want: MZ1033
+  accept_substitute: true
+- say: case of sunlight liquid five litre
+  qty: 4
+  want: MZ1179
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1179
+    qty: 4
+  - sku: MZ1029
+    qty: 55

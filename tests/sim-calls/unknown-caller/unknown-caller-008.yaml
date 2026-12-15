@@ -1,0 +1,15 @@
+id: unknown-caller-008
+category: unknown-caller
+caller: '+27829000007'
+language: en-ZA
+steps:
+- say: case of dishwashing liquid five litre
+  qty: 2
+  want: MZ1179
+description: Number not on any account
+expect:
+  outcome: on_hold
+  hold_reason: unverified
+  lines:
+  - sku: MZ1179
+    qty: 2

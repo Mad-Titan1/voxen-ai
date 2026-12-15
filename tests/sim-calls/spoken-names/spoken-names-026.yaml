@@ -1,0 +1,29 @@
+id: spoken-names-026
+category: spoken-names
+caller: '+27710000042'
+language: en-ZA
+steps:
+- say: case of peanut butter eight hundred gram
+  qty: 2
+  want: MZ1169
+- say: handy andy five litre
+  qty: 1
+  want: MZ1088
+- say: lemon lite single
+  qty: 2
+  want: MZ1112
+- say: case of all gold seven fifty
+  qty: 4
+  want: MZ1151
+description: 4 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1169
+    qty: 2
+  - sku: MZ1088
+    qty: 1
+  - sku: MZ1112
+    qty: 2
+  - sku: MZ1151
+    qty: 4

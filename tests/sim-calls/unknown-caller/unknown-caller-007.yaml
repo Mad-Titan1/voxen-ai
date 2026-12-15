@@ -1,0 +1,16 @@
+id: unknown-caller-007
+category: unknown-caller
+caller: null
+language: en-ZA
+steps:
+- say: case of sugar ten kilo
+  qty: 4
+  want: MZ1140
+description: Number not on the account; caller gives the account code
+account_code: CON033
+expect:
+  outcome: on_hold
+  hold_reason: unverified
+  lines:
+  - sku: MZ1140
+    qty: 4

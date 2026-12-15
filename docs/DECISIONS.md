@@ -98,3 +98,13 @@ Where the build brief was open, this is what we chose and why. Newest at the bot
     from the API is a follow-up once native speakers review wording.
 30. **A/B**: `AB_PERCENT` of calls use `AB_LLM_PROVIDER` / `AB_LLM_MODEL` /
     `AB_SPEECH_PROVIDER`; the variant is stored on `calls.variant`.
+31. **Simulated calls (phase 4)**: the sim drives the agent's real tool code
+    (`CallTools`) with a scripted policy that follows the prompt's rules, instead of
+    a live LLM. That keeps `make sim` free, fast (about 10 s for 240 calls) and
+    repeatable in CI. An LLM-driven mode and TTS-audio mode can be added later; they
+    need keys and cost money per run.
+32. **Price oracle**: the sim checks every price and total against a separate
+    Python implementation of the pricing and VAT rules that reads the price list
+    straight from Postgres. Any mismatch fails the run.
+33. **Spoken product codes**: "M Z one double oh five" and "mz 1005" now match
+    product code MZ1005 (`domain::spoken_code`).

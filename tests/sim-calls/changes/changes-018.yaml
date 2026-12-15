@@ -1,0 +1,26 @@
+id: changes-018
+category: changes
+caller: '+27710000032'
+language: en-ZA
+steps:
+- say: case of insect spray three hundred ml
+  qty: 6
+  want: MZ1187
+- say: peanut butter eight hundred gram
+  qty: 4
+  want: MZ1079
+- say: coca cola five hundred ml
+  qty: 1
+  want: MZ1002
+- change_line: 2
+  qty: 7
+description: Caller changes the quantity on line 2
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1187
+    qty: 6
+  - sku: MZ1079
+    qty: 7
+  - sku: MZ1002
+    qty: 1

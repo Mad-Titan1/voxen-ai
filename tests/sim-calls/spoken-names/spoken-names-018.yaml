@@ -1,0 +1,14 @@
+id: spoken-names-018
+category: spoken-names
+caller: '+27710000020'
+language: en-ZA
+steps:
+- say: case of curry powder hundred gram
+  qty: 2
+  want: MZ1153
+description: 1 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1153
+    qty: 2

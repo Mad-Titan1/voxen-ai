@@ -1,0 +1,17 @@
+id: out-of-stock-008
+category: out-of-stock
+description: Not enough stock; caller hears it's out and carries on
+caller: '+27710000003'
+language: en-ZA
+steps:
+- say: oros one litre
+  qty: 1
+  want: MZ1018
+- say: washing powder five kilo
+  qty: 2
+  want: MZ1097
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1097
+    qty: 2

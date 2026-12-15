@@ -1,0 +1,23 @@
+id: changes-011
+category: changes
+caller: '+27710000003'
+language: en-ZA
+steps:
+- say: fanta five hundred ml
+  qty: 1
+  want: MZ1010
+- say: case of dulux twenty litre
+  qty: 2
+  want: MZ1194
+- say: carry bags pack
+  qty: 4
+  want: MZ1123
+- remove_line: 3
+description: Caller takes line 3 off the order
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1010
+    qty: 1
+  - sku: MZ1194
+    qty: 2

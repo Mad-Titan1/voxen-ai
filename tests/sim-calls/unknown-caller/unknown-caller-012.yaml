@@ -1,0 +1,25 @@
+id: unknown-caller-012
+category: unknown-caller
+caller: '+27829000011'
+language: en-ZA
+steps:
+- say: five roses box
+  qty: 4
+  want: MZ1068
+- say: forty-two five cement fifty kilo
+  qty: 5
+  want: MZ1105
+- say: the yellow handy andy five hundred ml
+  qty: 3
+  want: MZ1086
+description: Number not on any account
+expect:
+  outcome: on_hold
+  hold_reason: unverified
+  lines:
+  - sku: MZ1068
+    qty: 4
+  - sku: MZ1105
+    qty: 5
+  - sku: MZ1086
+    qty: 3

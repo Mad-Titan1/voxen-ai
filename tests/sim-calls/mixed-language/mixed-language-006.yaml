@@ -1,0 +1,24 @@
+id: mixed-language-006
+category: mixed-language
+caller: '+27710000098'
+language: en-ZA
+steps:
+- say: ibhokisi le icremora amagremu angamakhulu ayisikhombisa namashumi amahlanu
+  qty: 5
+  want: MZ1163
+- say: iron brew twee liter
+  qty: 12
+  want: MZ1017
+- say: plastieksakke pak
+  qty: 12
+  want: MZ1123
+description: 3 products, mixed names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1163
+    qty: 5
+  - sku: MZ1017
+    qty: 12
+  - sku: MZ1123
+    qty: 12

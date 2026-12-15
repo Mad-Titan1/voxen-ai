@@ -1,0 +1,29 @@
+id: spoken-names-020
+category: spoken-names
+caller: '+27710000020'
+language: en-ZA
+steps:
+- say: handy andy five litre
+  qty: 10
+  want: MZ1088
+- say: omo one kilo
+  qty: 3
+  want: MZ1095
+- say: building sand fifty kilo
+  qty: 12
+  want: MZ1109
+- say: case of snowflake two and a half kilo
+  qty: 2
+  want: MZ1142
+description: 4 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1088
+    qty: 10
+  - sku: MZ1095
+    qty: 3
+  - sku: MZ1109
+    qty: 12
+  - sku: MZ1142
+    qty: 2

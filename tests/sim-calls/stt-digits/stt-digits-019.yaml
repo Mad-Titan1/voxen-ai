@@ -1,0 +1,29 @@
+id: stt-digits-019
+category: stt-digits
+caller: '+27710000024'
+language: en-ZA
+steps:
+- say: lemon lite single
+  qty: 6
+  want: MZ1112
+- say: doom box
+  qty: 4
+  want: MZ1102
+- say: white star 12 and a half kilo
+  qty: 2
+  want: MZ1035
+- say: cooking oil 5l
+  qty: 2
+  want: MZ1049
+description: 4 products, stt names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1112
+    qty: 6
+  - sku: MZ1102
+    qty: 4
+  - sku: MZ1035
+    qty: 2
+  - sku: MZ1049
+    qty: 2

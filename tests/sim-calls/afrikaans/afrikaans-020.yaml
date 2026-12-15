@@ -1,0 +1,14 @@
+id: afrikaans-020
+category: afrikaans
+caller: '+27710000038'
+language: af-ZA
+steps:
+- say: kis pleistersement vyftig kilo
+  qty: 4
+  want: MZ1189
+description: 1 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1189
+    qty: 4

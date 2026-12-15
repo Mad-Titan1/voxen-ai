@@ -1,0 +1,23 @@
+id: changes-025
+category: changes
+caller: '+27710000024'
+language: en-ZA
+steps:
+- say: ginger beer two litre
+  qty: 2
+  want: MZ1015
+- say: case of salt one kilo
+  qty: 12
+  want: MZ1159
+- say: case of oros five litre
+  qty: 4
+  want: MZ1127
+- remove_line: 3
+description: Caller takes line 3 off the order
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1015
+    qty: 2
+  - sku: MZ1159
+    qty: 12

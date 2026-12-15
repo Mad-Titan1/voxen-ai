@@ -1,0 +1,29 @@
+id: spoken-names-033
+category: spoken-names
+caller: '+27710000032'
+language: en-ZA
+steps:
+- say: red bull two fifty gram
+  qty: 4
+  want: MZ1024
+- say: salt one kilo
+  qty: 4
+  want: MZ1064
+- say: simba single
+  qty: 4
+  want: MZ1080
+- say: fanta five hundred ml
+  qty: 5
+  want: MZ1010
+description: 4 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1024
+    qty: 4
+  - sku: MZ1064
+    qty: 4
+  - sku: MZ1080
+    qty: 4
+  - sku: MZ1010
+    qty: 5

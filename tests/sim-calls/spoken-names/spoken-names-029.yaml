@@ -1,0 +1,14 @@
+id: spoken-names-029
+category: spoken-names
+caller: '+27710000003'
+language: en-ZA
+steps:
+- say: case of white star two and a half kilo
+  qty: 2
+  want: MZ1132
+description: 1 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1132
+    qty: 2

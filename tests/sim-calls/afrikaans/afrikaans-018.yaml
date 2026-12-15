@@ -1,0 +1,24 @@
+id: afrikaans-018
+category: afrikaans
+caller: '+27710000038'
+language: af-ZA
+steps:
+- say: kis margarien vyfhonderd gram
+  qty: 3
+  want: MZ1166
+- say: kis cremora sewehonderd-en-vyftig gram
+  qty: 1
+  want: MZ1163
+- say: kis pleistersement vyftig kilo
+  qty: 10
+  want: MZ1189
+description: 3 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1166
+    qty: 3
+  - sku: MZ1163
+    qty: 1
+  - sku: MZ1189
+    qty: 10

@@ -1,0 +1,29 @@
+id: stt-digits-005
+category: stt-digits
+caller: '+27710000042'
+language: en-ZA
+steps:
+- say: sprite 3 thirty can
+  qty: 1
+  want: MZ1012
+- say: case of sunlight bar 5 hundred gram
+  qty: 5
+  want: MZ1180
+- say: peanut butter 8 hundred gram
+  qty: 2
+  want: MZ1079
+- say: peanut butter 4 hundred gram
+  qty: 4
+  want: MZ1078
+description: 4 products, stt names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1012
+    qty: 1
+  - sku: MZ1180
+    qty: 5
+  - sku: MZ1079
+    qty: 2
+  - sku: MZ1078
+    qty: 4

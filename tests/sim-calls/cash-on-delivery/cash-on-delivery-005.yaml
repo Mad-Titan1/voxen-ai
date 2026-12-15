@@ -1,0 +1,19 @@
+id: cash-on-delivery-005
+category: cash-on-delivery
+caller: '+27710000068'
+language: zu-ZA
+steps:
+- say: building sand fifty kilo
+  qty: 3
+  want: MZ1109
+- say: all purpose cement fifty kilo
+  qty: 3
+  want: MZ1107
+description: Cash-on-delivery customer orders
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1109
+    qty: 3
+  - sku: MZ1107
+    qty: 3

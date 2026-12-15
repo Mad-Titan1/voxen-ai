@@ -1,0 +1,19 @@
+id: cash-on-delivery-002
+category: cash-on-delivery
+caller: '+27710000018'
+language: zu-ZA
+steps:
+- say: long life milk one litre
+  qty: 5
+  want: MZ1073
+- say: coke no sugar two litre
+  qty: 1
+  want: MZ1008
+description: Cash-on-delivery customer orders
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1073
+    qty: 5
+  - sku: MZ1008
+    qty: 1

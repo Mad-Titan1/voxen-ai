@@ -1,0 +1,20 @@
+id: out-of-stock-001
+category: out-of-stock
+description: Not enough stock; caller takes the substitute
+caller: '+27710000042'
+language: en-ZA
+steps:
+- say: coke zero two litre
+  qty: 109
+  want: MZ1008
+  accept_substitute: true
+- say: case of cooking oil seven fifty
+  qty: 4
+  want: MZ1144
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1144
+    qty: 4
+  - sku: MZ1005
+    qty: 109

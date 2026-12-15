@@ -1,0 +1,23 @@
+id: changes-007
+category: changes
+caller: '+27710000002'
+language: en-ZA
+steps:
+- say: sprite three thirty can
+  qty: 2
+  want: MZ1012
+- say: case of margarine five hundred gram
+  qty: 1
+  want: MZ1166
+- say: peanut butter eight hundred gram
+  qty: 12
+  want: MZ1079
+- remove_line: 3
+description: Caller takes line 3 off the order
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1012
+    qty: 2
+  - sku: MZ1166
+    qty: 1

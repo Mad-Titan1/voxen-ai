@@ -1,0 +1,11 @@
+id: price-check-005
+category: price-check
+description: Caller only asks what something costs
+caller: '+27710000032'
+language: en-ZA
+steps:
+- ask_price: clover milk one litre
+  want: MZ1073
+end: hang_up
+expect:
+  outcome: no_order

@@ -1,0 +1,23 @@
+id: changes-003
+category: changes
+caller: '+27710000032'
+language: en-ZA
+steps:
+- say: tastic one kilo
+  qty: 2
+  want: MZ1036
+- say: case of vaseline two fifty gram
+  qty: 5
+  want: MZ1198
+- say: case of rice five kilo
+  qty: 2
+  want: MZ1137
+- remove_line: 3
+description: Caller takes line 3 off the order
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1036
+    qty: 2
+  - sku: MZ1198
+    qty: 5

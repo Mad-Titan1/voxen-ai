@@ -1,0 +1,17 @@
+id: out-of-stock-009
+category: out-of-stock
+description: Not enough stock; caller hears it's out and carries on
+caller: '+27710000042'
+language: en-ZA
+steps:
+- say: sugar one kilo
+  qty: 2
+  want: MZ1040
+- say: all purpose cement twenty five kilo
+  qty: 12
+  want: MZ1108
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1108
+    qty: 12

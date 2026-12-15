@@ -1,0 +1,14 @@
+id: spoken-names-019
+category: spoken-names
+caller: '+27710000020'
+language: en-ZA
+steps:
+- say: margarine five hundred gram
+  qty: 5
+  want: MZ1076
+description: 1 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1076
+    qty: 5

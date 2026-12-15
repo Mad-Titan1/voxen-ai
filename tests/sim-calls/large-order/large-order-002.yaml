@@ -1,0 +1,12 @@
+id: large-order-002
+category: large-order
+caller: '+27710000003'
+language: en-ZA
+steps:
+- say: MZ 1141
+  qty: 16
+  want: MZ1141
+description: 'Very large order: hand off for a quote'
+expect:
+  outcome: handoff
+  handoff_reason: large_order

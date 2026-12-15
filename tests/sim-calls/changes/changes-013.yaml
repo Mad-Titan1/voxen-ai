@@ -1,0 +1,23 @@
+id: changes-013
+category: changes
+caller: '+27710000020'
+language: en-ZA
+steps:
+- say: case of tennis biscuits single
+  qty: 10
+  want: MZ1172
+- say: case of peanut butter four hundred gram
+  qty: 2
+  want: MZ1168
+- say: cooking oil twenty litre
+  qty: 2
+  want: MZ1050
+- remove_line: 2
+description: Caller takes line 2 off the order
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1172
+    qty: 10
+  - sku: MZ1050
+    qty: 2

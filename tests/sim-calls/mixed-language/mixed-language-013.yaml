@@ -1,0 +1,19 @@
+id: mixed-language-013
+category: mixed-language
+caller: '+27710000003'
+language: en-ZA
+steps:
+- say: jik sewe-vyftig
+  qty: 2
+  want: MZ1098
+- say: icolgate ibhokisi
+  qty: 2
+  want: MZ1122
+description: 2 products, mixed names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1098
+    qty: 2
+  - sku: MZ1122
+    qty: 2

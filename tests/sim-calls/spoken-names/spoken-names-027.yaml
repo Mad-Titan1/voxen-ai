@@ -1,0 +1,29 @@
+id: spoken-names-027
+category: spoken-names
+caller: '+27710000020'
+language: en-ZA
+steps:
+- say: five roses tea pack
+  qty: 5
+  want: MZ1069
+- say: salt ten kilo
+  qty: 2
+  want: MZ1065
+- say: bonaqua five litre
+  qty: 5
+  want: MZ1023
+- say: petroleum jelly two fifty gram
+  qty: 12
+  want: MZ1117
+description: 4 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1069
+    qty: 5
+  - sku: MZ1065
+    qty: 2
+  - sku: MZ1023
+    qty: 5
+  - sku: MZ1117
+    qty: 12

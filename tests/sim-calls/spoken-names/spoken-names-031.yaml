@@ -1,0 +1,19 @@
+id: spoken-names-031
+category: spoken-names
+caller: '+27710000032'
+language: en-ZA
+steps:
+- say: ricoffy seven fifty gram
+  qty: 2
+  want: MZ1071
+- say: case of cooking oil twenty litre
+  qty: 5
+  want: MZ1147
+description: 2 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1071
+    qty: 2
+  - sku: MZ1147
+    qty: 5

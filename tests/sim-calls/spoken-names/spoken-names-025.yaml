@@ -1,0 +1,19 @@
+id: spoken-names-025
+category: spoken-names
+caller: '+27710000098'
+language: en-ZA
+steps:
+- say: sunlight liquid seven fifty
+  qty: 10
+  want: MZ1091
+- say: coca cola one and a half litre
+  qty: 1
+  want: MZ1004
+description: 2 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1091
+    qty: 10
+  - sku: MZ1004
+    qty: 1

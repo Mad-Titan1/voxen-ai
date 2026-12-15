@@ -1,0 +1,29 @@
+id: spoken-names-009
+category: spoken-names
+caller: '+27710000003'
+language: en-ZA
+steps:
+- say: nik naks single
+  qty: 10
+  want: MZ1082
+- say: doom box
+  qty: 4
+  want: MZ1102
+- say: curry powder five hundred gram
+  qty: 12
+  want: MZ1059
+- say: the yellow handy andy five litre
+  qty: 6
+  want: MZ1088
+description: 4 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1082
+    qty: 10
+  - sku: MZ1102
+    qty: 4
+  - sku: MZ1059
+    qty: 12
+  - sku: MZ1088
+    qty: 6

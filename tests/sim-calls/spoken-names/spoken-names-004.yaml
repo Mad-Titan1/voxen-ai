@@ -1,0 +1,19 @@
+id: spoken-names-004
+category: spoken-names
+caller: '+27710000032'
+language: en-ZA
+steps:
+- say: case of oros five litre
+  qty: 2
+  want: MZ1127
+- say: green bar box
+  qty: 3
+  want: MZ1094
+description: 2 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1127
+    qty: 2
+  - sku: MZ1094
+    qty: 3

@@ -1,0 +1,26 @@
+id: changes-002
+category: changes
+caller: '+27710000042'
+language: en-ZA
+steps:
+- say: case of sand fifty kilo
+  qty: 4
+  want: MZ1192
+- say: case of omo two kilo
+  qty: 4
+  want: MZ1182
+- say: coke one and a half litre
+  qty: 10
+  want: MZ1004
+- change_line: 2
+  qty: 3
+description: Caller changes the quantity on line 2
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1192
+    qty: 4
+  - sku: MZ1182
+    qty: 3
+  - sku: MZ1004
+    qty: 10

@@ -397,8 +397,15 @@ pub async fn search_products(
     }
     let mut tx = db::begin_tenant(&st.pool, sid).await?;
     let normalized = domain::normalize_query(&req.query);
-    let hits =
-        q::search_products(&mut tx, &req.query, &normalized, req.customer_account_id, 3).await?;
+    let hits = q::search_products(
+        &mut tx,
+        &req.query,
+        &normalized,
+        domain::spoken_code(&req.query).as_deref(),
+        req.customer_account_id,
+        3,
+    )
+    .await?;
     let top = hits.first().map_or(0.0, |h| h.confidence);
     let second = hits.get(1).map_or(0.0, |h| h.confidence);
     // Confident only if the best is above the threshold and clearly ahead of the next.

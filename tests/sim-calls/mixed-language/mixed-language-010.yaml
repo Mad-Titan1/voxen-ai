@@ -1,0 +1,24 @@
+id: mixed-language-010
+category: mixed-language
+caller: '+27710000038'
+language: af-ZA
+steps:
+- say: itiye ibhokisi
+  qty: 1
+  want: MZ1066
+- say: ikhoki engenashukela amamililitha angamakhulu amahlanu
+  qty: 12
+  want: MZ1007
+- say: iniknaks ibhokisi
+  qty: 2
+  want: MZ1083
+description: 3 products, mixed names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1066
+    qty: 1
+  - sku: MZ1007
+    qty: 12
+  - sku: MZ1083
+    qty: 2

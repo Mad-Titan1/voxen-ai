@@ -1,0 +1,14 @@
+id: afrikaans-009
+category: afrikaans
+caller: '+27710000038'
+language: af-ZA
+steps:
+- say: dark and lovely boks
+  qty: 4
+  want: MZ1115
+description: 1 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1115
+    qty: 4

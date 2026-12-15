@@ -1,0 +1,24 @@
+id: stt-digits-020
+category: stt-digits
+caller: '+27710000098'
+language: en-ZA
+steps:
+- say: case of maize meal 10kg
+  qty: 12
+  want: MZ1130
+- say: salt 1kg
+  qty: 3
+  want: MZ1064
+- say: bonaqua 5 hundred ml
+  qty: 10
+  want: MZ1021
+description: 3 products, stt names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1130
+    qty: 12
+  - sku: MZ1064
+    qty: 3
+  - sku: MZ1021
+    qty: 10

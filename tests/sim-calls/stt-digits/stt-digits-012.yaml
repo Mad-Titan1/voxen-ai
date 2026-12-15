@@ -1,0 +1,19 @@
+id: stt-digits-012
+category: stt-digits
+caller: '+27710000020'
+language: en-ZA
+steps:
+- say: the green handy andy 7 50
+  qty: 4
+  want: MZ1090
+- say: case of salt 5 hundred gram
+  qty: 6
+  want: MZ1158
+description: 2 products, stt names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1090
+    qty: 4
+  - sku: MZ1158
+    qty: 6

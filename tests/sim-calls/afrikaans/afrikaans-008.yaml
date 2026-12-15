@@ -1,0 +1,19 @@
+id: afrikaans-008
+category: afrikaans
+caller: '+27710000038'
+language: af-ZA
+steps:
+- say: kis white star mieliemeel vyf kilo
+  qty: 12
+  want: MZ1133
+- say: rajah vyfhonderd gram
+  qty: 2
+  want: MZ1059
+description: 2 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1133
+    qty: 12
+  - sku: MZ1059
+    qty: 2

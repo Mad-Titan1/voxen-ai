@@ -1,0 +1,14 @@
+id: stt-digits-017
+category: stt-digits
+caller: '+27710000003'
+language: en-ZA
+steps:
+- say: surebuild 50kg
+  qty: 6
+  want: MZ1105
+description: 1 products, stt names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1105
+    qty: 6

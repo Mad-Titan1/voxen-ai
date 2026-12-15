@@ -1,0 +1,17 @@
+id: out-of-stock-011
+category: out-of-stock
+description: Not enough stock; caller hears it's out and carries on
+caller: '+27710000032'
+language: en-ZA
+steps:
+- say: ricoffy two fifty gram
+  qty: 2
+  want: MZ1070
+- say: still water five hundred ml
+  qty: 1
+  want: MZ1021
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1021
+    qty: 1

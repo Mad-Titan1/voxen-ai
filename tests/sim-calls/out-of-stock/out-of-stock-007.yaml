@@ -1,0 +1,20 @@
+id: out-of-stock-007
+category: out-of-stock
+description: Not enough stock; caller takes the substitute
+caller: '+27710000032'
+language: en-ZA
+steps:
+- say: all purpose cement fifty kilo
+  qty: 177
+  want: MZ1107
+  accept_substitute: true
+- say: washing powder two kilo
+  qty: 6
+  want: MZ1096
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1096
+    qty: 6
+  - sku: MZ1105
+    qty: 177

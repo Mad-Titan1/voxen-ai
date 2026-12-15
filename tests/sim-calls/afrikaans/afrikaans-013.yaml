@@ -1,0 +1,24 @@
+id: afrikaans-013
+category: afrikaans
+caller: '+27710000038'
+language: af-ZA
+steps:
+- say: bruinbrood enkel
+  qty: 2
+  want: MZ1075
+- say: kis kerrie vyfhonderd gram
+  qty: 2
+  want: MZ1154
+- say: kis handy andy suurlemoen vyf liter
+  qty: 2
+  want: MZ1175
+description: 3 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1075
+    qty: 2
+  - sku: MZ1154
+    qty: 2
+  - sku: MZ1175
+    qty: 2

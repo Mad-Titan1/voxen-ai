@@ -1,0 +1,24 @@
+id: isizulu-010
+category: isizulu
+caller: '+27710000051'
+language: zu-ZA
+steps:
+- say: itiye le-five roses ibhokisi
+  qty: 12
+  want: MZ1068
+- say: isprite ikani elincane
+  qty: 10
+  want: MZ1012
+- say: ichutney amagremu angamakhulu amahlanu
+  qty: 3
+  want: MZ1125
+description: 3 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1068
+    qty: 12
+  - sku: MZ1012
+    qty: 10
+  - sku: MZ1125
+    qty: 3

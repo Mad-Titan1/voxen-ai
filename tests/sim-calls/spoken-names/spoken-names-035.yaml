@@ -1,0 +1,14 @@
+id: spoken-names-035
+category: spoken-names
+caller: '+27710000032'
+language: en-ZA
+steps:
+- say: lux box
+  qty: 1
+  want: MZ1120
+description: 1 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1120
+    qty: 1

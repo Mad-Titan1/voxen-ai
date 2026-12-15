@@ -1,0 +1,16 @@
+id: unknown-caller-001
+category: unknown-caller
+caller: null
+language: en-ZA
+steps:
+- say: coke three thirty can
+  qty: 3
+  want: MZ1001
+description: Number not on the account; caller gives the account code
+account_code: CON003
+expect:
+  outcome: on_hold
+  hold_reason: unverified
+  lines:
+  - sku: MZ1001
+    qty: 3

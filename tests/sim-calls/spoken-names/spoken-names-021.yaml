@@ -1,0 +1,14 @@
+id: spoken-names-021
+category: spoken-names
+caller: '+27710000002'
+language: en-ZA
+steps:
+- say: case of cooking oil twenty litre
+  qty: 2
+  want: MZ1147
+description: 1 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1147
+    qty: 2

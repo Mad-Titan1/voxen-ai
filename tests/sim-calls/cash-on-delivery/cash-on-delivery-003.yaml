@@ -1,0 +1,19 @@
+id: cash-on-delivery-003
+category: cash-on-delivery
+caller: '+27710000019'
+language: zu-ZA
+steps:
+- say: iron brew three thirty can
+  qty: 10
+  want: MZ1016
+- say: toilet paper pack
+  qty: 3
+  want: MZ1103
+description: Cash-on-delivery customer orders
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1016
+    qty: 10
+  - sku: MZ1103
+    qty: 3

@@ -1,0 +1,20 @@
+id: credit-hold-004
+category: credit-hold
+caller: '+27710000067'
+language: af-ZA
+steps:
+- say: sunfoil twenty litre
+  qty: 2
+  want: MZ1050
+- say: case of margarine five hundred gram
+  qty: 2
+  want: MZ1166
+description: 'Account has overdue invoices: order is held for staff'
+expect:
+  outcome: on_hold
+  hold_reason: overdue
+  lines:
+  - sku: MZ1050
+    qty: 2
+  - sku: MZ1166
+    qty: 2

@@ -7,3 +7,4 @@ __pycache__/
 *.pyc
 .recordings/
 .fallback-orders/
+apps/voice-agent/sim-report.json

@@ -1,0 +1,26 @@
+id: changes-022
+category: changes
+caller: '+27710000098'
+language: en-ZA
+steps:
+- say: case of handy andy ammonia five hundred ml
+  qty: 5
+  want: MZ1176
+- say: case of rajah hundred gram
+  qty: 3
+  want: MZ1153
+- say: black cat eight hundred gram
+  qty: 4
+  want: MZ1079
+- change_line: 3
+  qty: 1
+description: Caller changes the quantity on line 3
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1176
+    qty: 5
+  - sku: MZ1153
+    qty: 3
+  - sku: MZ1079
+    qty: 1

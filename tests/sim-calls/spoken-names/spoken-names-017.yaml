@@ -1,0 +1,14 @@
+id: spoken-names-017
+category: spoken-names
+caller: '+27710000098'
+language: en-ZA
+steps:
+- say: albany brown single
+  qty: 12
+  want: MZ1075
+description: 1 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1075
+    qty: 12

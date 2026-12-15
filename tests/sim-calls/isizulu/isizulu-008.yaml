@@ -1,0 +1,19 @@
+id: isizulu-008
+category: isizulu
+caller: '+27710000050'
+language: zu-ZA
+steps:
+- say: ijoko iphakethe
+  qty: 3
+  want: MZ1067
+- say: impuphu ye-white star amakhilo ayishumi
+  qty: 12
+  want: MZ1034
+description: 2 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1067
+    qty: 3
+  - sku: MZ1034
+    qty: 12

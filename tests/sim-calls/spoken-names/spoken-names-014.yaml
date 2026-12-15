@@ -1,0 +1,24 @@
+id: spoken-names-014
+category: spoken-names
+caller: '+27710000098'
+language: en-ZA
+steps:
+- say: coke no sugar five hundred ml
+  qty: 6
+  want: MZ1007
+- say: white bread single
+  qty: 10
+  want: MZ1074
+- say: rama one kilo
+  qty: 3
+  want: MZ1077
+description: 3 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1007
+    qty: 6
+  - sku: MZ1074
+    qty: 10
+  - sku: MZ1077
+    qty: 3

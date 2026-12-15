@@ -1,0 +1,29 @@
+id: mixed-language-007
+category: mixed-language
+caller: '+27710000020'
+language: en-ZA
+steps:
+- say: case of salt five hundred gram
+  qty: 10
+  want: MZ1158
+- say: fanta orange three thirty can
+  qty: 2
+  want: MZ1009
+- say: usimende we-afrisam amakhilo angamashumi amabili nanhlanu
+  qty: 1
+  want: MZ1108
+- say: botter een kilo
+  qty: 6
+  want: MZ1077
+description: 4 products, mixed names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1158
+    qty: 10
+  - sku: MZ1009
+    qty: 2
+  - sku: MZ1108
+    qty: 1
+  - sku: MZ1077
+    qty: 6

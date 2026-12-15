@@ -1,0 +1,14 @@
+id: stt-digits-009
+category: stt-digits
+caller: '+27710000024'
+language: en-ZA
+steps:
+- say: iwisa 12 and a half kilo
+  qty: 2
+  want: MZ1031
+description: 1 products, stt names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1031
+    qty: 2

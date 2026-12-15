@@ -1,0 +1,21 @@
+id: unknown-caller-005
+category: unknown-caller
+caller: '+27829000004'
+language: en-ZA
+steps:
+- say: case of cooking oil twenty litre
+  qty: 10
+  want: MZ1147
+- say: case of white star two and a half kilo
+  qty: 12
+  want: MZ1132
+description: Number not on the account; caller gives the account code
+account_code: CON022
+expect:
+  outcome: on_hold
+  hold_reason: unverified
+  lines:
+  - sku: MZ1147
+    qty: 10
+  - sku: MZ1132
+    qty: 12

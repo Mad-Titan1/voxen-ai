@@ -1,0 +1,19 @@
+id: afrikaans-001
+category: afrikaans
+caller: '+27710000038'
+language: af-ZA
+steps:
+- say: rys tien kilo
+  qty: 6
+  want: MZ1039
+- say: olie vyf liter
+  qty: 2
+  want: MZ1049
+description: 2 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1039
+    qty: 6
+  - sku: MZ1049
+    qty: 2

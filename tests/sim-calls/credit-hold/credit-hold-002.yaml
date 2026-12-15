@@ -1,0 +1,20 @@
+id: credit-hold-002
+category: credit-hold
+caller: '+27710000054'
+language: zu-ZA
+steps:
+- say: fanta orange two litre
+  qty: 2
+  want: MZ1011
+- say: green bar box
+  qty: 1
+  want: MZ1094
+description: 'Account has overdue invoices: order is held for staff'
+expect:
+  outcome: on_hold
+  hold_reason: overdue
+  lines:
+  - sku: MZ1011
+    qty: 2
+  - sku: MZ1094
+    qty: 1

@@ -1,0 +1,14 @@
+id: isizulu-009
+category: isizulu
+caller: '+27710000051'
+language: zu-ZA
+steps:
+- say: itwinsaver iphakethe
+  qty: 2
+  want: MZ1103
+description: 1 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1103
+    qty: 2

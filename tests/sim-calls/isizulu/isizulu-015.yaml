@@ -1,0 +1,19 @@
+id: isizulu-015
+category: isizulu
+caller: '+27710000051'
+language: zu-ZA
+steps:
+- say: itamatisi sauce amamililitha angamakhulu ayisikhombisa namashumi amahlanu
+  qty: 2
+  want: MZ1054
+- say: impuphu ikhilo elilodwa
+  qty: 1
+  want: MZ1027
+description: 2 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1054
+    qty: 2
+  - sku: MZ1027
+    qty: 1

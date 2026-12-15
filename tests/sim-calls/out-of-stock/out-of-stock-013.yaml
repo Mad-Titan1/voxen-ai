@@ -1,0 +1,17 @@
+id: out-of-stock-013
+category: out-of-stock
+description: Not enough stock; caller hears it's out and carries on
+caller: '+27710000003'
+language: en-ZA
+steps:
+- say: lux single
+  qty: 1
+  want: MZ1119
+- say: iron brew two litre
+  qty: 1
+  want: MZ1017
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1017
+    qty: 1

@@ -1,0 +1,29 @@
+id: afrikaans-014
+category: afrikaans
+caller: '+27710000038'
+language: af-ZA
+steps:
+- say: koekmeel tien kilo
+  qty: 12
+  want: MZ1046
+- say: sprite twee liter
+  qty: 5
+  want: MZ1013
+- say: vaseline tweehonderd-en-vyftig gram
+  qty: 3
+  want: MZ1117
+- say: dark and lovely boks
+  qty: 6
+  want: MZ1115
+description: 4 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1046
+    qty: 12
+  - sku: MZ1013
+    qty: 5
+  - sku: MZ1117
+    qty: 3
+  - sku: MZ1115
+    qty: 6

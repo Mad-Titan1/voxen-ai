@@ -1,0 +1,17 @@
+id: out-of-stock-012
+category: out-of-stock
+description: Not enough stock; caller hears it's out and carries on
+caller: '+27710000002'
+language: en-ZA
+steps:
+- say: petroleum jelly hundred gram
+  qty: 2
+  want: MZ1116
+- say: maize meal five kilo
+  qty: 2
+  want: MZ1029
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1029
+    qty: 2

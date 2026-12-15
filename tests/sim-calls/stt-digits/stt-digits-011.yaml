@@ -1,0 +1,14 @@
+id: stt-digits-011
+category: stt-digits
+caller: '+27710000020'
+language: en-ZA
+steps:
+- say: case of curry powder 5 hundred gram
+  qty: 5
+  want: MZ1154
+description: 1 products, stt names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1154
+    qty: 5

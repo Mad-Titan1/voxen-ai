@@ -1,0 +1,29 @@
+id: stt-digits-007
+category: stt-digits
+caller: '+27710000042'
+language: en-ZA
+steps:
+- say: afrisam 50kg
+  qty: 1
+  want: MZ1107
+- say: plaster cement 50kg
+  qty: 2
+  want: MZ1106
+- say: sunlight bar 5 hundred gram
+  qty: 4
+  want: MZ1093
+- say: case of vaseline 5 hundred gram
+  qty: 3
+  want: MZ1199
+description: 4 products, stt names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1107
+    qty: 1
+  - sku: MZ1106
+    qty: 2
+  - sku: MZ1093
+    qty: 4
+  - sku: MZ1199
+    qty: 3

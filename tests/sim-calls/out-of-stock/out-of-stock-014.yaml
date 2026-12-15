@@ -1,0 +1,17 @@
+id: out-of-stock-014
+category: out-of-stock
+description: Not enough stock; caller hears it's out and carries on
+caller: '+27710000020'
+language: en-ZA
+steps:
+- say: case of cooking oil two litre
+  qty: 5
+  want: MZ1145
+- say: dulux five litre
+  qty: 12
+  want: MZ1110
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1110
+    qty: 12

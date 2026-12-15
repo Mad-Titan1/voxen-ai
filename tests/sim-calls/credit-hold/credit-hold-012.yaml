@@ -1,0 +1,15 @@
+id: credit-hold-012
+category: credit-hold
+caller: '+27710000046'
+language: en-ZA
+steps:
+- say: case of white paint twenty litre
+  qty: 1
+  want: MZ1194
+description: Order goes over the credit limit
+expect:
+  outcome: on_hold
+  hold_reason: credit
+  lines:
+  - sku: MZ1194
+    qty: 1

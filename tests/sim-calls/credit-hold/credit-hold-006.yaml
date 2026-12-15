@@ -1,0 +1,20 @@
+id: credit-hold-006
+category: credit-hold
+caller: '+27710000000'
+language: en-ZA
+steps:
+- say: the green handy andy seven fifty
+  qty: 5
+  want: MZ1090
+- say: case of omo one kilo
+  qty: 1
+  want: MZ1181
+description: 'Account has overdue invoices: order is held for staff'
+expect:
+  outcome: on_hold
+  hold_reason: overdue
+  lines:
+  - sku: MZ1090
+    qty: 5
+  - sku: MZ1181
+    qty: 1

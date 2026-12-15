@@ -1,0 +1,14 @@
+id: mixed-language-003
+category: mixed-language
+caller: '+27710000024'
+language: en-ZA
+steps:
+- say: kis afrisam sement vyf-en-twintig kilo
+  qty: 6
+  want: MZ1191
+description: 1 products, mixed names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1191
+    qty: 6

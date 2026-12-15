@@ -1,0 +1,29 @@
+id: spoken-names-005
+category: spoken-names
+caller: '+27710000020'
+language: en-ZA
+steps:
+- say: white paint five litre
+  qty: 5
+  want: MZ1110
+- say: case of petroleum jelly hundred gram
+  qty: 6
+  want: MZ1197
+- say: selati two and a half kilo
+  qty: 12
+  want: MZ1041
+- say: case of margarine five hundred gram
+  qty: 3
+  want: MZ1166
+description: 4 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1110
+    qty: 5
+  - sku: MZ1197
+    qty: 6
+  - sku: MZ1041
+    qty: 12
+  - sku: MZ1166
+    qty: 3

@@ -1,0 +1,14 @@
+id: mixed-language-001
+category: mixed-language
+caller: '+27710000050'
+language: zu-ZA
+steps:
+- say: isoso amamililitha angamakhulu ayisikhombisa namashumi amahlanu
+  qty: 4
+  want: MZ1054
+description: 1 products, mixed names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1054
+    qty: 4

@@ -1,0 +1,16 @@
+id: unknown-caller-009
+category: unknown-caller
+caller: '+27829000008'
+language: en-ZA
+steps:
+- say: case of oros five litre
+  qty: 1
+  want: MZ1127
+description: Number not on the account; caller gives the account code
+account_code: CON041
+expect:
+  outcome: on_hold
+  hold_reason: unverified
+  lines:
+  - sku: MZ1127
+    qty: 1

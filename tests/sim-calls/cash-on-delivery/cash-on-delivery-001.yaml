@@ -1,0 +1,19 @@
+id: cash-on-delivery-001
+category: cash-on-delivery
+caller: '+27710000004'
+language: en-ZA
+steps:
+- say: white paint twenty litre
+  qty: 2
+  want: MZ1111
+- say: case of handy andy five litre
+  qty: 10
+  want: MZ1175
+description: Cash-on-delivery customer orders
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1111
+    qty: 2
+  - sku: MZ1175
+    qty: 10

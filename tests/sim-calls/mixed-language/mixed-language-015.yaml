@@ -1,0 +1,29 @@
+id: mixed-language-015
+category: mixed-language
+caller: '+27710000024'
+language: en-ZA
+steps:
+- say: ibhokisi le oyela amalitha amahlanu
+  qty: 4
+  want: MZ1146
+- say: kis mieliemeel vyf kilo
+  qty: 1
+  want: MZ1129
+- say: white star mieliemeel tien kilo
+  qty: 6
+  want: MZ1034
+- say: kis rys twee kilo
+  qty: 6
+  want: MZ1136
+description: 4 products, mixed names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1146
+    qty: 4
+  - sku: MZ1129
+    qty: 1
+  - sku: MZ1034
+    qty: 6
+  - sku: MZ1136
+    qty: 6

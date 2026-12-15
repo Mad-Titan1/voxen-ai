@@ -1,0 +1,14 @@
+id: afrikaans-002
+category: afrikaans
+caller: '+27710000038'
+language: af-ZA
+steps:
+- say: grondboontjiebotter vierhonderd gram
+  qty: 12
+  want: MZ1078
+description: 1 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1078
+    qty: 12

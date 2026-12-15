@@ -1,0 +1,29 @@
+id: spoken-names-028
+category: spoken-names
+caller: '+27710000098'
+language: en-ZA
+steps:
+- say: selati ten kilo
+  qty: 12
+  want: MZ1042
+- say: case of bleach five litre
+  qty: 12
+  want: MZ1186
+- say: snowflake one kilo
+  qty: 1
+  want: MZ1044
+- say: simba box
+  qty: 3
+  want: MZ1081
+description: 4 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1042
+    qty: 12
+  - sku: MZ1186
+    qty: 12
+  - sku: MZ1044
+    qty: 1
+  - sku: MZ1081
+    qty: 3

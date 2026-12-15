@@ -186,6 +186,7 @@ pub async fn search_products(
     conn: &mut PgConnection,
     raw: &str,
     normalized: &str,
+    code: Option<&str>,
     customer_account_id: Option<Uuid>,
     limit: i64,
 ) -> Result<Vec<ProductHit>, sqlx::Error> {
@@ -209,7 +210,7 @@ pub async fn search_products(
                     )
              from products p, q
              union all
-             select p.id, p.sku, 1.0 from products p, q where lower(p.sku) = replace(q.raw, ' ', '')
+             select p.id, p.sku, 1.0 from products p, q where lower(p.sku) = replace(q.raw, ' ', '') or lower(p.sku) = $5
            ),
            best as (
              select distinct on (product_id) product_id, matched, score from candidates order by product_id, score desc
@@ -228,7 +229,8 @@ pub async fn search_products(
         raw,
         normalized,
         customer_account_id,
-        limit
+        limit,
+        code
     )
     .fetch_all(conn)
     .await

@@ -1,0 +1,14 @@
+id: spoken-names-001
+category: spoken-names
+caller: '+27710000020'
+language: en-ZA
+steps:
+- say: case of tastic five kilo
+  qty: 12
+  want: MZ1137
+description: 1 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1137
+    qty: 12

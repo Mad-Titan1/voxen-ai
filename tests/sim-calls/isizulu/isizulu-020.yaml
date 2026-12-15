@@ -1,0 +1,29 @@
+id: isizulu-020
+category: isizulu
+caller: '+27710000051'
+language: zu-ZA
+steps:
+- say: usimende wokunameka amakhilo angamashumi amahlanu
+  qty: 6
+  want: MZ1106
+- say: itiye le-five roses iphakethe
+  qty: 2
+  want: MZ1069
+- say: ikhoki engenashukela amalitha amabili
+  qty: 6
+  want: MZ1008
+- say: ijik amamililitha angamakhulu ayisikhombisa namashumi amahlanu
+  qty: 10
+  want: MZ1098
+description: 4 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1106
+    qty: 6
+  - sku: MZ1069
+    qty: 2
+  - sku: MZ1008
+    qty: 6
+  - sku: MZ1098
+    qty: 10

@@ -1,0 +1,26 @@
+id: changes-016
+category: changes
+caller: '+27710000003'
+language: en-ZA
+steps:
+- say: black cat eight hundred gram
+  qty: 10
+  want: MZ1079
+- say: fanta orange five hundred ml
+  qty: 3
+  want: MZ1010
+- say: ceres one litre
+  qty: 1
+  want: MZ1025
+- change_line: 1
+  qty: 11
+description: Caller changes the quantity on line 1
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1079
+    qty: 11
+  - sku: MZ1010
+    qty: 3
+  - sku: MZ1025
+    qty: 1

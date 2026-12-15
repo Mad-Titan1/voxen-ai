@@ -1,0 +1,14 @@
+id: isizulu-014
+category: isizulu
+caller: '+27710000051'
+language: zu-ZA
+steps:
+- say: isunlight amalitha amahlanu
+  qty: 2
+  want: MZ1092
+description: 1 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1092
+    qty: 2

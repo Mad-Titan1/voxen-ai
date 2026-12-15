@@ -1,0 +1,14 @@
+id: isizulu-004
+category: isizulu
+caller: '+27710000051'
+language: zu-ZA
+steps:
+- say: irama amagremu angamakhulu amahlanu
+  qty: 2
+  want: MZ1076
+description: 1 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1076
+    qty: 2

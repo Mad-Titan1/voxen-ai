@@ -1,0 +1,11 @@
+id: price-check-008
+category: price-check
+description: Caller only asks what something costs
+caller: '+27710000098'
+language: en-ZA
+steps:
+- ask_price: case of surebuild fifty kilo
+  want: MZ1188
+end: hang_up
+expect:
+  outcome: no_order

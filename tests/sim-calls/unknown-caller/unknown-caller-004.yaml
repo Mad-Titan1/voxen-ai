@@ -1,0 +1,20 @@
+id: unknown-caller-004
+category: unknown-caller
+caller: null
+language: en-ZA
+steps:
+- say: case of coffee two fifty gram
+  qty: 2
+  want: MZ1161
+- say: sprite two litre
+  qty: 6
+  want: MZ1013
+description: Number not on any account
+expect:
+  outcome: on_hold
+  hold_reason: unverified
+  lines:
+  - sku: MZ1161
+    qty: 2
+  - sku: MZ1013
+    qty: 6

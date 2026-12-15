@@ -1,0 +1,24 @@
+id: afrikaans-004
+category: afrikaans
+caller: '+27710000038'
+language: af-ZA
+steps:
+- say: sout een kilo
+  qty: 12
+  want: MZ1064
+- say: plastieksakke pak
+  qty: 12
+  want: MZ1123
+- say: kis kookolie sewe-vyftig
+  qty: 3
+  want: MZ1144
+description: 3 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1064
+    qty: 12
+  - sku: MZ1123
+    qty: 12
+  - sku: MZ1144
+    qty: 3

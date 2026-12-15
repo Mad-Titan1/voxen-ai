@@ -1,0 +1,19 @@
+id: cash-on-delivery-006
+category: cash-on-delivery
+caller: '+27710000082'
+language: en-ZA
+steps:
+- say: case of tastic two kilo
+  qty: 12
+  want: MZ1136
+- say: ginger beer two litre
+  qty: 3
+  want: MZ1015
+description: Cash-on-delivery customer orders
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1136
+    qty: 12
+  - sku: MZ1015
+    qty: 3

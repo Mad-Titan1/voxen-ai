@@ -1,0 +1,19 @@
+id: afrikaans-015
+category: afrikaans
+caller: '+27710000038'
+language: af-ZA
+steps:
+- say: bousand vyftig kilo
+  qty: 10
+  want: MZ1109
+- say: jik een en 'n half liter
+  qty: 1
+  want: MZ1099
+description: 2 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1109
+    qty: 10
+  - sku: MZ1099
+    qty: 1

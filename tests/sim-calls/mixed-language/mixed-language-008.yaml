@@ -1,0 +1,19 @@
+id: mixed-language-008
+category: mixed-language
+caller: '+27710000032'
+language: en-ZA
+steps:
+- say: kis witbrood enkel
+  qty: 3
+  want: MZ1164
+- say: doom driehonderd ml
+  qty: 1
+  want: MZ1101
+description: 2 products, mixed names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1164
+    qty: 3
+  - sku: MZ1101
+    qty: 1

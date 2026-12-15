@@ -1,0 +1,19 @@
+id: mixed-language-004
+category: mixed-language
+caller: '+27710000051'
+language: zu-ZA
+steps:
+- say: case of rama five hundred gram
+  qty: 1
+  want: MZ1166
+- say: tastic twee kilo
+  qty: 12
+  want: MZ1037
+description: 2 products, mixed names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1166
+    qty: 1
+  - sku: MZ1037
+    qty: 12

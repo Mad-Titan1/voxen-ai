@@ -1,0 +1,26 @@
+id: changes-012
+category: changes
+caller: '+27710000002'
+language: en-ZA
+steps:
+- say: selati ten kilo
+  qty: 1
+  want: MZ1042
+- say: maize meal one kilo
+  qty: 1
+  want: MZ1027
+- say: case of iwisa two and a half kilo
+  qty: 1
+  want: MZ1128
+- change_line: 1
+  qty: 7
+description: Caller changes the quantity on line 1
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1042
+    qty: 7
+  - sku: MZ1027
+    qty: 1
+  - sku: MZ1128
+    qty: 1

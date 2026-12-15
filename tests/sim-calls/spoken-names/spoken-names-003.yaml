@@ -1,0 +1,14 @@
+id: spoken-names-003
+category: spoken-names
+caller: '+27710000003'
+language: en-ZA
+steps:
+- say: case of all purpose cement fifty kilo
+  qty: 10
+  want: MZ1190
+description: 1 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1190
+    qty: 10

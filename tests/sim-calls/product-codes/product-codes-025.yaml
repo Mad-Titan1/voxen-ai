@@ -1,0 +1,14 @@
+id: product-codes-025
+category: product-codes
+caller: '+27710000020'
+language: en-ZA
+steps:
+- say: MZ 1162
+  qty: 10
+  want: MZ1162
+description: Caller reads product codes off their stock sheet
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1162
+    qty: 10

@@ -1,0 +1,20 @@
+id: credit-hold-005
+category: credit-hold
+caller: '+27710000074'
+language: zu-ZA
+steps:
+- say: case of white star five kilo
+  qty: 2
+  want: MZ1133
+- say: five roses pack
+  qty: 2
+  want: MZ1069
+description: 'Account has overdue invoices: order is held for staff'
+expect:
+  outcome: on_hold
+  hold_reason: overdue
+  lines:
+  - sku: MZ1133
+    qty: 2
+  - sku: MZ1069
+    qty: 2

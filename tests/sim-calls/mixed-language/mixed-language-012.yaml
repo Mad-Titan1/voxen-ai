@@ -1,0 +1,29 @@
+id: mixed-language-012
+category: mixed-language
+caller: '+27710000051'
+language: zu-ZA
+steps:
+- say: icremora amagremu angamakhulu ayisikhombisa namashumi amahlanu
+  qty: 1
+  want: MZ1072
+- say: suiker vyftig kilo
+  qty: 2
+  want: MZ1043
+- say: iniknaks ibhokisi
+  qty: 1
+  want: MZ1083
+- say: ibhokisi le usawoti amagremu angamakhulu amahlanu
+  qty: 2
+  want: MZ1158
+description: 4 products, mixed names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1072
+    qty: 1
+  - sku: MZ1043
+    qty: 2
+  - sku: MZ1083
+    qty: 1
+  - sku: MZ1158
+    qty: 2

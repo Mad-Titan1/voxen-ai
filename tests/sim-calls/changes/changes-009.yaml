@@ -1,0 +1,23 @@
+id: changes-009
+category: changes
+caller: '+27710000002'
+language: en-ZA
+steps:
+- say: vaseline five hundred gram
+  qty: 3
+  want: MZ1118
+- say: fanta five hundred ml
+  qty: 2
+  want: MZ1010
+- say: case of tennis single
+  qty: 5
+  want: MZ1172
+- remove_line: 3
+description: Caller takes line 3 off the order
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1118
+    qty: 3
+  - sku: MZ1010
+    qty: 2

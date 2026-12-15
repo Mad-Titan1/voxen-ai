@@ -1,0 +1,14 @@
+id: stt-digits-015
+category: stt-digits
+caller: '+27710000098'
+language: en-ZA
+steps:
+- say: the green handy andy 5 hundred ml
+  qty: 6
+  want: MZ1089
+description: 1 products, stt names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1089
+    qty: 6

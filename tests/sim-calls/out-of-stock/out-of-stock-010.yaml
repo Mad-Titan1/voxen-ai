@@ -1,0 +1,17 @@
+id: out-of-stock-010
+category: out-of-stock
+description: Not enough stock; caller hears it's out and carries on
+caller: '+27710000002'
+language: en-ZA
+steps:
+- say: sunfoil seven fifty
+  qty: 2
+  want: MZ1047
+- say: case of oros five litre
+  qty: 6
+  want: MZ1127
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1127
+    qty: 6

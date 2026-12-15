@@ -1,0 +1,24 @@
+id: afrikaans-011
+category: afrikaans
+caller: '+27710000038'
+language: af-ZA
+steps:
+- say: jik een en 'n half liter
+  qty: 10
+  want: MZ1099
+- say: suiker tien kilo
+  qty: 10
+  want: MZ1042
+- say: witbrood enkel
+  qty: 6
+  want: MZ1074
+description: 3 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1099
+    qty: 10
+  - sku: MZ1042
+    qty: 10
+  - sku: MZ1074
+    qty: 6

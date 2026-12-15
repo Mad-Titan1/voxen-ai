@@ -1,0 +1,11 @@
+id: price-check-002
+category: price-check
+description: Caller only asks what something costs
+caller: '+27710000024'
+language: en-ZA
+steps:
+- ask_price: twinsaver box
+  want: MZ1104
+end: hang_up
+expect:
+  outcome: no_order

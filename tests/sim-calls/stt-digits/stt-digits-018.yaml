@@ -1,0 +1,14 @@
+id: stt-digits-018
+category: stt-digits
+caller: '+27710000002'
+language: en-ZA
+steps:
+- say: brown bread single
+  qty: 3
+  want: MZ1075
+description: 1 products, stt names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1075
+    qty: 3

@@ -1,0 +1,24 @@
+id: spoken-names-008
+category: spoken-names
+caller: '+27710000098'
+language: en-ZA
+steps:
+- say: case of iwisa twelve and a half kilo
+  qty: 1
+  want: MZ1131
+- say: fanta three thirty can
+  qty: 12
+  want: MZ1009
+- say: vaseline two fifty gram
+  qty: 4
+  want: MZ1117
+description: 3 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1131
+    qty: 1
+  - sku: MZ1009
+    qty: 12
+  - sku: MZ1117
+    qty: 4

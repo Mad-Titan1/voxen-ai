@@ -53,3 +53,30 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm run build
+
+  sim:
+    # 200+ simulated callers against the real API. Fails on any wrong price.
+    runs-on: ubuntu-latest
+    needs: [api, voice-agent]
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: voxen, POSTGRES_PASSWORD: voxen, POSTGRES_DB: voxen }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U voxen" --health-interval 2s --health-retries 30
+    env:
+      DATABASE_URL: postgres://voxen:voxen@localhost:5432/voxen
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@master
+        with: { toolchain: "1.97.0" }
+      - uses: Swatinem/rust-cache@v2
+        with: { workspaces: apps/api }
+      - uses: astral-sh/setup-uv@v6
+      - run: sudo apt-get install -y postgresql-client
+      - run: cd apps/voice-agent && uv sync --locked
+      - run: ./scripts/sim.sh --json sim-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: sim-report, path: apps/voice-agent/sim-report.json }

@@ -1,0 +1,23 @@
+id: changes-005
+category: changes
+caller: '+27710000032'
+language: en-ZA
+steps:
+- say: case of curry powder five hundred gram
+  qty: 4
+  want: MZ1154
+- say: case of vaseline two fifty gram
+  qty: 12
+  want: MZ1198
+- say: cerebos one kilo
+  qty: 12
+  want: MZ1064
+- remove_line: 1
+description: Caller takes line 1 off the order
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1198
+    qty: 12
+  - sku: MZ1064
+    qty: 12

@@ -1,0 +1,25 @@
+id: unknown-caller-014
+category: unknown-caller
+caller: '+27829000013'
+language: en-ZA
+steps:
+- say: ina paarman two fifty gram
+  qty: 10
+  want: MZ1062
+- say: tastic one kilo
+  qty: 12
+  want: MZ1036
+- say: oros two litre
+  qty: 2
+  want: MZ1019
+description: Number not on any account
+expect:
+  outcome: on_hold
+  hold_reason: unverified
+  lines:
+  - sku: MZ1062
+    qty: 10
+  - sku: MZ1036
+    qty: 12
+  - sku: MZ1019
+    qty: 2

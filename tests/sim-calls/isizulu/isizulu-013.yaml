@@ -1,0 +1,24 @@
+id: isizulu-013
+category: isizulu
+caller: '+27710000051'
+language: zu-ZA
+steps:
+- say: istoney ikani elincane
+  qty: 10
+  want: MZ1014
+- say: ibhokisi le usawoti ikhilo elilodwa
+  qty: 2
+  want: MZ1159
+- say: ibhokisi le iwisa amakhilo amabili nengxenye
+  qty: 12
+  want: MZ1128
+description: 3 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1014
+    qty: 10
+  - sku: MZ1159
+    qty: 2
+  - sku: MZ1128
+    qty: 12

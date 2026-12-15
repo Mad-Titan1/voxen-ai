@@ -1,0 +1,29 @@
+id: afrikaans-006
+category: afrikaans
+caller: '+27710000038'
+language: af-ZA
+steps:
+- say: tamatiesous vyf liter
+  qty: 5
+  want: MZ1055
+- say: kis margarien vyfhonderd gram
+  qty: 12
+  want: MZ1166
+- say: kis sunlight seep vyfhonderd gram
+  qty: 1
+  want: MZ1180
+- say: coke vyfhonderd ml
+  qty: 1
+  want: MZ1002
+description: 4 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1055
+    qty: 5
+  - sku: MZ1166
+    qty: 12
+  - sku: MZ1180
+    qty: 1
+  - sku: MZ1002
+    qty: 1

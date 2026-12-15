@@ -1,0 +1,11 @@
+id: price-check-006
+category: price-check
+description: Caller only asks what something costs
+caller: '+27710000042'
+language: en-ZA
+steps:
+- ask_price: case of peanut butter four hundred gram
+  want: MZ1168
+end: hang_up
+expect:
+  outcome: no_order

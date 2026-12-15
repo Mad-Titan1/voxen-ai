@@ -1,0 +1,29 @@
+id: spoken-names-015
+category: spoken-names
+caller: '+27710000020'
+language: en-ZA
+steps:
+- say: coca cola one litre
+  qty: 2
+  want: MZ1003
+- say: bonaqua five litre
+  qty: 1
+  want: MZ1023
+- say: case of tomato sauce five hundred ml
+  qty: 10
+  want: MZ1150
+- say: case of the yellow handy andy five litre
+  qty: 2
+  want: MZ1175
+description: 4 products, slang names
+expect:
+  outcome: awaiting_confirmation
+  lines:
+  - sku: MZ1003
+    qty: 2
+  - sku: MZ1023
+    qty: 1
+  - sku: MZ1150
+    qty: 10
+  - sku: MZ1175
+    qty: 2
