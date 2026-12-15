@@ -156,6 +156,12 @@ pub fn routes() -> Router<AppState> {
         .route("/agent/v1/orders/{id}/submit", post(submit_order))
         .route("/agent/v1/calls/{id}/turns", post(log_turn))
         .route("/agent/v1/calls/{id}/end", post(end_call))
+        .route("/agent/v1/calls/{id}/handoff", post(handoff))
+        .route("/agent/v1/orders/{id}/suggestions", get(suggestions))
+        .route("/agent/v1/orders/{id}/credit", get(credit))
+        .route("/agent/v1/orders/{id}/delivery", get(delivery))
+        .route("/agent/v1/customers/{id}/orders/recent", get(recent_orders))
+        .route("/agent/v1/products/{id}/availability", post(availability))
 }
 
 // ---------- calls/start ----------
@@ -335,7 +341,9 @@ pub async fn search_products(
         return Err(ApiError::BadRequest("Which product would you like?".into()));
     }
     let mut tx = db::begin_tenant(&st.pool, sid).await?;
-    let hits = q::search_products(&mut tx, &req.query, req.customer_account_id, 3).await?;
+    let normalized = domain::normalize_query(&req.query);
+    let hits =
+        q::search_products(&mut tx, &req.query, &normalized, req.customer_account_id, 3).await?;
     let top = hits.first().map_or(0.0, |h| h.confidence);
     let second = hits.get(1).map_or(0.0, |h| h.confidence);
     // Confident only if the best is above the threshold and clearly ahead of the next.
@@ -667,6 +675,15 @@ pub async fn add_line(
     )
     .await?;
     let totals = recalc(&mut tx, order_id).await?;
+    // Learn new ways of saying products, for staff approval. Only when the match
+    // wasn't already an exact known phrase.
+    if let Some(spoken) = req
+        .spoken_text
+        .as_deref()
+        .filter(|_| req.match_confidence.is_none_or(|c| c < 0.95))
+    {
+        q::learn_spoken_name(&mut tx, sid, product.id, spoken, "en-ZA").await?;
+    }
     tx.commit().await.map_err(ApiError::from)?;
     let say = format!("Added {} {}.", req.qty, product.description);
     Ok(Json(LineRes {
@@ -768,6 +785,8 @@ pub struct SummaryRes {
     pub total_display: String,
     /// Full read-back to speak, ending with the VAT-inclusive total in words.
     pub say: String,
+    /// Above the supplier's large-order limit: hand off as a quote request.
+    pub large_order: bool,
 }
 
 async fn build_summary(conn: &mut PgConnection, order_id: Uuid) -> Result<SummaryRes, ApiError> {
@@ -775,6 +794,11 @@ async fn build_summary(conn: &mut PgConnection, order_id: Uuid) -> Result<Summar
         .await?
         .ok_or(ApiError::NotFound("order"))?;
     let lines = q::order_lines(conn, order_id).await?;
+    let settings = q::supplier_settings(conn)
+        .await?
+        .map(|s| s.settings)
+        .unwrap_or_default();
+    let large_order = order.total_cents > large_order_cents(&settings);
     let say = if lines.is_empty() {
         "There's nothing on the order yet.".to_string()
     } else {
@@ -807,6 +831,7 @@ async fn build_summary(conn: &mut PgConnection, order_id: Uuid) -> Result<Summar
         total_incl_vat_cents: order.total_cents,
         total_display: domain::format_rand(order.total_cents),
         say,
+        large_order,
     })
 }
 
@@ -1059,4 +1084,438 @@ pub async fn end_call(
     }
     tx.commit().await.map_err(ApiError::from)?;
     Ok(Json(OkRes { ok: true }))
+}
+
+// ---------- phase 3: sales brain ----------
+
+const MAX_SUGGESTIONS: usize = 2;
+/// Orders above this (incl. VAT) go to a person as a quote request, unless the
+/// supplier sets `large_order_cents`.
+const DEFAULT_LARGE_ORDER_CENTS: i64 = 5_000_000;
+
+fn sast_now() -> Result<chrono::NaiveDateTime, ApiError> {
+    let sast =
+        FixedOffset::east_opt(2 * 3600).ok_or_else(|| ApiError::Internal("timezone".into()))?;
+    Ok(Utc::now().with_timezone(&sast).naive_local())
+}
+
+fn closed_dates(settings: &serde_json::Value) -> Vec<chrono::NaiveDate> {
+    settings
+        .get("closed_dates")
+        .and_then(|v| v.as_array())
+        .map(|a| {
+            a.iter()
+                .filter_map(|d| d.as_str().and_then(|s| s.parse().ok()))
+                .collect()
+        })
+        .unwrap_or_default()
+}
+
+fn parse_window(v: Option<&serde_json::Value>) -> Option<(chrono::NaiveTime, chrono::NaiveTime)> {
+    let arr = v?.as_array()?;
+    let parse = |i: usize| {
+        arr.get(i)
+            .and_then(|x| x.as_str())
+            .and_then(|s| chrono::NaiveTime::parse_from_str(s, "%H:%M").ok())
+    };
+    Some((parse(0)?, parse(1)?))
+}
+
+/// Reads `settings.hours` ("HH:MM" strings) into domain business hours.
+pub fn business_hours(settings: &serde_json::Value) -> domain::BusinessHours {
+    let h = settings.get("hours");
+    domain::BusinessHours {
+        mon_fri: parse_window(h.and_then(|h| h.get("mon_fri"))),
+        sat: parse_window(h.and_then(|h| h.get("sat"))),
+        sun: parse_window(h.and_then(|h| h.get("sun"))),
+    }
+}
+
+fn large_order_cents(settings: &serde_json::Value) -> i64 {
+    settings
+        .get("large_order_cents")
+        .and_then(serde_json::Value::as_i64)
+        .unwrap_or(DEFAULT_LARGE_ORDER_CENTS)
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct Suggestion {
+    pub product_id: Uuid,
+    pub description: String,
+    /// usual | frequently_bought_with | special
+    pub kind: String,
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct SuggestionsRes {
+    pub suggestions: Vec<Suggestion>,
+    pub say: String,
+}
+
+/// At most two suggestions, from different sources where possible.
+#[utoipa::path(get, path = "/agent/v1/orders/{id}/suggestions", params(("id" = Uuid, Path)), responses((status = 200, body = SuggestionsRes)))]
+pub async fn suggestions(
+    Tenant(sid): Tenant,
+    State(st): State<AppState>,
+    Path(order_id): Path<Uuid>,
+) -> ApiResult<SuggestionsRes> {
+    let mut tx = db::begin_tenant(&st.pool, sid).await?;
+    let order = q::order_header(&mut tx, order_id)
+        .await?
+        .ok_or(ApiError::NotFound("order"))?;
+    let rows =
+        q::suggestion_candidates(&mut tx, order_id, order.customer_account_id, Utc::now()).await?;
+    let mut picked: Vec<q::SuggestionRow> = Vec::new();
+    for r in &rows {
+        if picked.len() == MAX_SUGGESTIONS {
+            break;
+        }
+        if !picked.iter().any(|p| p.kind == r.kind) {
+            picked.push(r.clone());
+        }
+    }
+    for r in rows {
+        if picked.len() == MAX_SUGGESTIONS {
+            break;
+        }
+        if !picked.iter().any(|p| p.product_id == r.product_id) {
+            picked.push(r);
+        }
+    }
+    let phrases: Vec<String> = picked
+        .iter()
+        .map(|p| match p.kind.as_str() {
+            "usual" => format!("you usually take {}", p.description),
+            "special" => p
+                .pitch
+                .clone()
+                .unwrap_or_else(|| format!("{} is on special", p.description)),
+            _ => format!("customers often add {}", p.description),
+        })
+        .collect();
+    let say = if phrases.is_empty() {
+        String::new()
+    } else {
+        format!(
+            "Before I read it back: {}. Would you like to add any of those?",
+            phrases.join(", and ")
+        )
+    };
+    Ok(Json(SuggestionsRes {
+        suggestions: picked
+            .into_iter()
+            .map(|p| Suggestion {
+                product_id: p.product_id,
+                description: p.description,
+                kind: p.kind,
+            })
+            .collect(),
+        say,
+    }))
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct CreditRes {
+    /// approved | hold
+    pub decision: String,
+    pub hold_reason: Option<String>,
+    pub say: String,
+}
+
+/// Credit check for the order as it stands. Never reveals balances to the caller.
+#[utoipa::path(get, path = "/agent/v1/orders/{id}/credit", params(("id" = Uuid, Path)), responses((status = 200, body = CreditRes)))]
+pub async fn credit(
+    Tenant(sid): Tenant,
+    State(st): State<AppState>,
+    Path(order_id): Path<Uuid>,
+) -> ApiResult<CreditRes> {
+    let mut tx = db::begin_tenant(&st.pool, sid).await?;
+    let order = q::order_header(&mut tx, order_id)
+        .await?
+        .ok_or(ApiError::NotFound("order"))?;
+    let customer = match order.customer_account_id {
+        Some(a) => q::customer_pricing(&mut tx, a).await?,
+        None => None,
+    };
+    let Some(c) = customer else {
+        return Ok(Json(CreditRes {
+            decision: "hold".into(),
+            hold_reason: Some("unverified".into()),
+            say: "The team will check the account before this goes out.".into(),
+        }));
+    };
+    let pos = CreditPosition {
+        payment_type: if c.payment_type == "cod" {
+            PaymentType::Cod
+        } else {
+            PaymentType::Account
+        },
+        credit_limit_cents: c.credit_limit_cents,
+        balance_cents: c.balance_cents,
+        overdue_cents: c.overdue_cents,
+    };
+    Ok(Json(match domain::check_credit(pos, order.total_cents) {
+        CreditDecision::Approved => CreditRes { decision: "approved".into(), hold_reason: None, say: String::new() },
+        CreditDecision::Hold { reason, .. } => CreditRes {
+            decision: "hold".into(),
+            hold_reason: Some(match reason {
+                CreditHoldReason::Overdue => "overdue".into(),
+                CreditHoldReason::OverLimit => "credit".into(),
+            }),
+            say: "I'll take the order, but our accounts team needs to check the account before it goes out. They'll contact you.".into(),
+        },
+    }))
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct DeliveryRes {
+    pub delivery_date: Option<chrono::NaiveDate>,
+    pub collection_available: bool,
+    pub say: String,
+}
+
+#[utoipa::path(get, path = "/agent/v1/orders/{id}/delivery", params(("id" = Uuid, Path)), responses((status = 200, body = DeliveryRes)))]
+pub async fn delivery(
+    Tenant(sid): Tenant,
+    State(st): State<AppState>,
+    Path(order_id): Path<Uuid>,
+) -> ApiResult<DeliveryRes> {
+    let mut tx = db::begin_tenant(&st.pool, sid).await?;
+    let order = q::order_header(&mut tx, order_id)
+        .await?
+        .ok_or(ApiError::NotFound("order"))?;
+    let settings = q::supplier_settings(&mut tx)
+        .await?
+        .map(|s| s.settings)
+        .unwrap_or_default();
+    let route = match order.customer_account_id {
+        Some(a) => q::customer_pricing(&mut tx, a)
+            .await?
+            .and_then(|c| c.route_id),
+        None => None,
+    };
+    let mut date = None;
+    if let Some(r) = route {
+        let days: Vec<RouteDay> = q::route_days(&mut tx, r)
+            .await?
+            .into_iter()
+            .filter_map(|d| {
+                weekday_from_iso(d.weekday).map(|w| RouteDay {
+                    weekday: w,
+                    cut_off: d.cut_off_time,
+                })
+            })
+            .collect();
+        date = domain::next_delivery_date(&days, sast_now()?, &closed_dates(&settings)).ok();
+    }
+    let say = match date {
+        Some(d) => format!(
+            "We can deliver on {}, or you can collect.",
+            d.format("%A %-d %B")
+        ),
+        None => "You can collect from the warehouse, or the team will arrange delivery.".into(),
+    };
+    Ok(Json(DeliveryRes {
+        delivery_date: date,
+        collection_available: true,
+        say,
+    }))
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct RecentOrderItem {
+    pub order_id: Uuid,
+    pub status: String,
+    pub delivery_date: Option<chrono::NaiveDate>,
+    pub total_incl_vat_cents: i64,
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct RecentOrdersRes {
+    pub orders: Vec<RecentOrderItem>,
+    pub say: String,
+}
+
+fn status_words(s: &str) -> &'static str {
+    match s {
+        "awaiting_confirmation" => "waiting for your WhatsApp confirmation",
+        "confirmed" | "sent_to_accounting" => "confirmed and being prepared",
+        "on_hold" => "with our team to check",
+        "picked" => "packed and ready to go",
+        "dispatched" => "out for delivery or delivered",
+        "cancelled" => "cancelled",
+        _ => "being processed",
+    }
+}
+
+/// "Where's my order?"
+#[utoipa::path(get, path = "/agent/v1/customers/{id}/orders/recent", params(("id" = Uuid, Path)), responses((status = 200, body = RecentOrdersRes)))]
+pub async fn recent_orders(
+    Tenant(sid): Tenant,
+    State(st): State<AppState>,
+    Path(id): Path<Uuid>,
+) -> ApiResult<RecentOrdersRes> {
+    let mut tx = db::begin_tenant(&st.pool, sid).await?;
+    let rows = q::recent_orders(&mut tx, id).await?;
+    let say = match rows.first() {
+        None => "I can't see any recent orders on your account.".into(),
+        Some(o) => {
+            let when = o
+                .delivery_date
+                .map(|d| format!(", for delivery on {}", d.format("%A %-d %B")))
+                .unwrap_or_default();
+            format!(
+                "Your last order, from {}, is {}{}.",
+                o.created_at.format("%-d %B"),
+                status_words(&o.status),
+                when
+            )
+        }
+    };
+    Ok(Json(RecentOrdersRes {
+        orders: rows
+            .into_iter()
+            .map(|o| RecentOrderItem {
+                order_id: o.id,
+                status: o.status,
+                delivery_date: o.delivery_date,
+                total_incl_vat_cents: o.total_cents,
+            })
+            .collect(),
+        say,
+    }))
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct AvailabilityReq {
+    pub customer_account_id: Option<Uuid>,
+    /// From `identify`: unverified callers hear default-list prices.
+    pub verified: bool,
+    pub qty: Option<i32>,
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct AvailabilityRes {
+    pub description: String,
+    pub in_stock: bool,
+    pub unit_price_incl_vat_cents: i64,
+    pub say: String,
+}
+
+/// Price for this customer and in stock yes/no. Never exact stock numbers.
+#[utoipa::path(post, path = "/agent/v1/products/{id}/availability", params(("id" = Uuid, Path)), request_body = AvailabilityReq, responses((status = 200, body = AvailabilityRes)))]
+pub async fn availability(
+    Tenant(sid): Tenant,
+    State(st): State<AppState>,
+    Path(product_id): Path<Uuid>,
+    Json(req): Json<AvailabilityReq>,
+) -> ApiResult<AvailabilityRes> {
+    let qty = req.qty.unwrap_or(1).max(1);
+    let mut tx = db::begin_tenant(&st.pool, sid).await?;
+    let product = q::product_for_sale(&mut tx, product_id)
+        .await?
+        .filter(|p| p.active)
+        .ok_or(ApiError::NotFound("product"))?;
+    let pseudo = q::OrderHeader {
+        id: Uuid::nil(),
+        customer_account_id: req.customer_account_id,
+        call_id: None,
+        status: "draft".into(),
+        verified_caller: req.verified,
+        delivery_date: None,
+        subtotal_cents: 0,
+        vat_cents: 0,
+        total_cents: 0,
+    };
+    let priced = price_for(&mut tx, &pseudo, &product, qty).await?;
+    let incl =
+        priced.unit + domain::vat_on_excl(priced.unit, u32::try_from(priced.vat_bp).unwrap_or(0));
+    let in_stock = product.available >= i64::from(qty);
+    let say = format!(
+        "{} is {} each including VAT{}{}",
+        product.description,
+        domain::speak_rand_en(incl),
+        if in_stock {
+            ", and we have it in stock."
+        } else {
+            ", but it's out of stock right now."
+        },
+        priced.special.map(|s| format!(" {s}.")).unwrap_or_default()
+    );
+    Ok(Json(AvailabilityRes {
+        description: product.description,
+        in_stock,
+        unit_price_incl_vat_cents: incl,
+        say,
+    }))
+}
+
+#[derive(Deserialize, ToSchema)]
+pub struct HandoffReq {
+    /// asked_for_person | misunderstood | price_dispute | discount_request | large_order | complaint | return | other
+    pub reason: String,
+    /// What the caller wants, in a sentence, for the team.
+    pub details: Option<String>,
+}
+
+#[derive(Serialize, ToSchema)]
+pub struct HandoffRes {
+    /// transfer | callback
+    pub action: String,
+    pub transfer_number: Option<String>,
+    pub task_id: Option<Uuid>,
+    pub say: String,
+}
+
+/// Hands the caller to a person: transfer during business hours, otherwise a
+/// callback task. Quotes and complaints always become tasks too.
+#[utoipa::path(post, path = "/agent/v1/calls/{id}/handoff", params(("id" = Uuid, Path)), request_body = HandoffReq, responses((status = 200, body = HandoffRes)))]
+pub async fn handoff(
+    Tenant(sid): Tenant,
+    State(st): State<AppState>,
+    Path(call_id): Path<Uuid>,
+    Json(req): Json<HandoffReq>,
+) -> ApiResult<HandoffRes> {
+    let kind = match req.reason.as_str() {
+        "large_order" => "quote_request",
+        "complaint" | "return" => "credit_request",
+        "asked_for_person" | "misunderstood" | "price_dispute" | "discount_request" | "other" => {
+            "callback"
+        }
+        _ => return Err(ApiError::BadRequest("unknown hand-off reason".into())),
+    };
+    let mut tx = db::begin_tenant(&st.pool, sid).await?;
+    let account = q::call_customer(&mut tx, call_id)
+        .await?
+        .ok_or(ApiError::NotFound("call"))?;
+    let settings = q::supplier_settings(&mut tx)
+        .await?
+        .map(|s| s.settings)
+        .unwrap_or_default();
+    let open = business_hours(&settings).is_open(sast_now()?, &closed_dates(&settings));
+    let transfer = settings
+        .get("transfer_number")
+        .and_then(|v| v.as_str())
+        .filter(|s| !s.is_empty())
+        .map(str::to_string);
+    let body = format!(
+        "{}: {}",
+        req.reason.replace('_', " "),
+        req.details.as_deref().unwrap_or("no details")
+    );
+    // Always leave a task, so nothing depends on the transfer being answered.
+    let task_id =
+        q::create_handoff_task(&mut tx, sid, kind, call_id, account, &req.reason, &body).await?;
+    tx.commit().await.map_err(ApiError::from)?;
+
+    let (action, transfer_number, say) = match (open, transfer) {
+        (true, Some(n)) => ("transfer", Some(n), "Let me put you through to someone in the team now. Please hold.".to_string()),
+        _ => ("callback", None, "Our team isn't available right now. I've left them a message and someone will call you back as soon as possible.".to_string()),
+    };
+    Ok(Json(HandoffRes {
+        action: action.into(),
+        transfer_number,
+        task_id: Some(task_id),
+        say,
+    }))
 }

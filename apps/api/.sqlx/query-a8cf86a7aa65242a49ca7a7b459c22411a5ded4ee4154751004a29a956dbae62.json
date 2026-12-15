@@ -1,0 +1,83 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select o.id, o.status, o.delivery_date, o.total_cents, o.created_at,\n                  (select count(*) from order_lines l where l.order_id = o.id) as \"lines!\"\n           from orders o where o.customer_account_id = $1 and o.status <> 'draft'\n           order by o.created_at desc limit 3",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "status",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "status"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "delivery_date",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "delivery_date"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "total_cents",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "total_cents"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "created_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "lines!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "a8cf86a7aa65242a49ca7a7b459c22411a5ded4ee4154751004a29a956dbae62"
+}

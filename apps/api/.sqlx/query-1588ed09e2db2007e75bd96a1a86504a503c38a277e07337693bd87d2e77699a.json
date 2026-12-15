@@ -1,0 +1,63 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "with on_order as (select product_id from order_lines where order_id = $1),\n           recent as (\n             select id from orders where customer_account_id = $2 and status not in ('draft','cancelled')\n             order by created_at desc limit 6\n           ),\n           usual as (\n             select l.product_id, 'usual'::text as kind, null::text as pitch,\n                    count(distinct l.order_id)::float8 / greatest((select count(*) from recent), 1) + 1.0 as score\n             from order_lines l join recent r on r.id = l.order_id\n             group by l.product_id having count(distinct l.order_id) * 2 >= (select count(*) from recent)\n           ),\n           together as (\n             select l2.product_id, 'frequently_bought_with'::text as kind, null::text as pitch,\n                    count(*)::float8 / 1000.0 + 0.5 as score\n             from order_lines l1 join order_lines l2 on l2.order_id = l1.order_id and l2.product_id <> l1.product_id\n             where l1.product_id in (select product_id from on_order)\n               and l1.created_at > $3::timestamptz - interval '180 days'\n             group by l2.product_id having count(*) >= 5\n           ),\n           special as (\n             select product_id, 'special'::text as kind, pitch_text as pitch, 0.8::float8 as score\n             from specials where starts_at <= $3::timestamptz and ends_at > $3::timestamptz\n           ),\n           alls as (select * from usual union all select * from together union all select * from special),\n           best as (select distinct on (product_id) * from alls order by product_id, score desc)\n           select p.id as \"product_id!\", p.description as \"description!\", b.kind as \"kind!\", b.pitch, b.score as \"score!\"\n           from best b join products p on p.id = b.product_id\n           where p.active and b.product_id not in (select product_id from on_order)\n             and coalesce((select sum(on_hand - reserved) from stock_levels s where s.product_id = p.id), 0) > 0\n           order by b.score desc, p.description limit 10",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "product_id!",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "products",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "description!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "products",
+            "name": "description"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "kind!",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "pitch",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 4,
+        "name": "score!",
+        "type_info": "Float8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "1588ed09e2db2007e75bd96a1a86504a503c38a277e07337693bd87d2e77699a"
+}

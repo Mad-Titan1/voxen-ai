@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update calls set variant = $2 where id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "31d68db27d57d12b89a3a97ca4cda1b955901abbd4f60c21befbbaf47e0e2d21"
+}

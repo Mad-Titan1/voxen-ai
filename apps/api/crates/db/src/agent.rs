@@ -173,36 +173,50 @@ pub struct ProductHit {
     pub confidence: f32,
 }
 
-/// Fuzzy search over approved spoken names, descriptions and SKUs (pg_trgm).
-/// Products this customer ordered in the last 90 days get a small boost.
+/// Fuzzy search over approved spoken names, descriptions and SKUs.
+///
+/// Scores each candidate by the best of: trigram similarity to what was heard,
+/// trigram similarity to the normalised form ("2L" -> "two litre"), and
+/// similarity of Double Metaphone codes (sound-alike STT errors). Products the
+/// customer bought in the last 90 days get a small boost.
 ///
 /// # Errors
 /// Database error.
 pub async fn search_products(
     conn: &mut PgConnection,
-    query: &str,
+    raw: &str,
+    normalized: &str,
     customer_account_id: Option<Uuid>,
     limit: i64,
 ) -> Result<Vec<ProductHit>, sqlx::Error> {
     sqlx::query_as!(
         ProductHit,
-        r#"with q as (select lower(trim($1)) as q),
+        r#"with q as (select lower(trim($1)) as raw, lower(trim($2)) as norm, voxen_phonetic($2) as ph),
            candidates as (
              select n.product_id, n.phrase as matched,
-                    greatest(similarity(lower(n.phrase), q.q), word_similarity(q.q, lower(n.phrase)) * 0.9) as score
+                    greatest(
+                      similarity(lower(n.phrase), q.raw), word_similarity(q.raw, lower(n.phrase)) * 0.9,
+                      similarity(lower(n.phrase), q.norm), word_similarity(q.norm, lower(n.phrase)) * 0.9,
+                      case when q.ph <> '' then similarity(n.phonetic, q.ph) * 0.85 else 0 end
+                    ) as score
              from product_spoken_names n, q where n.approved
              union all
-             select p.id, p.description, greatest(similarity(lower(p.description), q.q), word_similarity(q.q, lower(p.description)) * 0.85)
+             select p.id, p.description,
+                    greatest(
+                      similarity(lower(p.description), q.raw), word_similarity(q.raw, lower(p.description)) * 0.85,
+                      similarity(lower(p.description), q.norm) * 0.95,
+                      case when q.ph <> '' then similarity(p.phonetic, q.ph) * 0.75 else 0 end
+                    )
              from products p, q
              union all
-             select p.id, p.sku, 1.0 from products p, q where lower(p.sku) = replace(q.q, ' ', '')
+             select p.id, p.sku, 1.0 from products p, q where lower(p.sku) = replace(q.raw, ' ', '')
            ),
            best as (
              select distinct on (product_id) product_id, matched, score from candidates order by product_id, score desc
            ),
            history as (
              select distinct l.product_id from order_lines l join orders o on o.id = l.order_id
-             where o.customer_account_id = $2 and o.created_at > now() - interval '90 days'
+             where o.customer_account_id = $3 and o.created_at > now() - interval '90 days'
            )
            select p.id as "product_id!", p.sku as "sku!", p.description as "description!", p.pack_size,
                   b.matched as "matched_phrase!",
@@ -210,13 +224,45 @@ pub async fn search_products(
            from best b join products p on p.id = b.product_id
            left join history h on h.product_id = p.id
            where p.active and b.score > 0.2
-           order by 6 desc, p.sku limit $3"#,
-        query,
+           order by 6 desc, p.sku limit $4"#,
+        raw,
+        normalized,
         customer_account_id,
         limit
     )
     .fetch_all(conn)
     .await
+}
+
+/// Remembers what a caller said for a product, for staff to approve in the
+/// spoken-names editor. Does nothing if that phrase is already known.
+///
+/// # Errors
+/// Database error.
+pub async fn learn_spoken_name(
+    conn: &mut PgConnection,
+    supplier_id: Uuid,
+    product_id: Uuid,
+    phrase: &str,
+    language: &str,
+) -> Result<bool, sqlx::Error> {
+    let phrase = phrase.trim().to_lowercase();
+    if phrase.len() < 3 || phrase.len() > 80 {
+        return Ok(false);
+    }
+    let r = sqlx::query!(
+        "insert into product_spoken_names (supplier_id, product_id, phrase, language, source, approved)
+         select $1, $2, $3, $4, 'learned', false
+         where not exists (select 1 from product_spoken_names where product_id = $2 and lower(phrase) = $3)
+         on conflict do nothing",
+        supplier_id,
+        product_id,
+        phrase,
+        language
+    )
+    .execute(conn)
+    .await?;
+    Ok(r.rows_affected() > 0)
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -716,4 +762,148 @@ pub async fn usual_order(
     )
     .fetch_all(conn)
     .await
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct SuggestionRow {
+    pub product_id: Uuid,
+    pub description: String,
+    /// usual | frequently_bought_with | special
+    pub kind: String,
+    pub pitch: Option<String>,
+    pub score: f64,
+}
+
+/// Candidate suggestions for an order: usual items not yet on it, items often
+/// bought with what is on it, and running specials. In stock only, best first.
+///
+/// # Errors
+/// Database error.
+pub async fn suggestion_candidates(
+    conn: &mut PgConnection,
+    order_id: Uuid,
+    account_id: Option<Uuid>,
+    now: DateTime<Utc>,
+) -> Result<Vec<SuggestionRow>, sqlx::Error> {
+    sqlx::query_as!(
+        SuggestionRow,
+        r#"with on_order as (select product_id from order_lines where order_id = $1),
+           recent as (
+             select id from orders where customer_account_id = $2 and status not in ('draft','cancelled')
+             order by created_at desc limit 6
+           ),
+           usual as (
+             select l.product_id, 'usual'::text as kind, null::text as pitch,
+                    count(distinct l.order_id)::float8 / greatest((select count(*) from recent), 1) + 1.0 as score
+             from order_lines l join recent r on r.id = l.order_id
+             group by l.product_id having count(distinct l.order_id) * 2 >= (select count(*) from recent)
+           ),
+           together as (
+             select l2.product_id, 'frequently_bought_with'::text as kind, null::text as pitch,
+                    count(*)::float8 / 1000.0 + 0.5 as score
+             from order_lines l1 join order_lines l2 on l2.order_id = l1.order_id and l2.product_id <> l1.product_id
+             where l1.product_id in (select product_id from on_order)
+               and l1.created_at > $3::timestamptz - interval '180 days'
+             group by l2.product_id having count(*) >= 5
+           ),
+           special as (
+             select product_id, 'special'::text as kind, pitch_text as pitch, 0.8::float8 as score
+             from specials where starts_at <= $3::timestamptz and ends_at > $3::timestamptz
+           ),
+           alls as (select * from usual union all select * from together union all select * from special),
+           best as (select distinct on (product_id) * from alls order by product_id, score desc)
+           select p.id as "product_id!", p.description as "description!", b.kind as "kind!", b.pitch, b.score as "score!"
+           from best b join products p on p.id = b.product_id
+           where p.active and b.product_id not in (select product_id from on_order)
+             and coalesce((select sum(on_hand - reserved) from stock_levels s where s.product_id = p.id), 0) > 0
+           order by b.score desc, p.description limit 10"#,
+        order_id,
+        account_id,
+        now
+    )
+    .fetch_all(conn)
+    .await
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct RecentOrder {
+    pub id: Uuid,
+    pub status: String,
+    pub delivery_date: Option<NaiveDate>,
+    pub total_cents: i64,
+    pub created_at: DateTime<Utc>,
+    pub lines: i64,
+}
+
+/// # Errors
+/// Database error.
+pub async fn recent_orders(
+    conn: &mut PgConnection,
+    account_id: Uuid,
+) -> Result<Vec<RecentOrder>, sqlx::Error> {
+    sqlx::query_as!(
+        RecentOrder,
+        r#"select o.id, o.status, o.delivery_date, o.total_cents, o.created_at,
+                  (select count(*) from order_lines l where l.order_id = o.id) as "lines!"
+           from orders o where o.customer_account_id = $1 and o.status <> 'draft'
+           order by o.created_at desc limit 3"#,
+        account_id
+    )
+    .fetch_all(conn)
+    .await
+}
+
+/// # Errors
+/// Database error.
+pub async fn create_handoff_task(
+    conn: &mut PgConnection,
+    supplier_id: Uuid,
+    kind: &str,
+    call_id: Uuid,
+    account_id: Option<Uuid>,
+    reason: &str,
+    body: &str,
+) -> Result<Uuid, sqlx::Error> {
+    sqlx::query_scalar!(
+        "insert into tasks (supplier_id, type, call_id, customer_account_id, reason, body) values ($1, $2, $3, $4, $5, $6) returning id",
+        supplier_id,
+        kind,
+        call_id,
+        account_id,
+        reason,
+        body
+    )
+    .fetch_one(conn)
+    .await
+}
+
+/// # Errors
+/// Database error.
+pub async fn call_customer(
+    conn: &mut PgConnection,
+    call_id: Uuid,
+) -> Result<Option<Option<Uuid>>, sqlx::Error> {
+    sqlx::query_scalar!(
+        "select customer_account_id from calls where id = $1",
+        call_id
+    )
+    .fetch_optional(conn)
+    .await
+}
+
+/// # Errors
+/// Database error.
+pub async fn set_call_variant(
+    conn: &mut PgConnection,
+    call_id: Uuid,
+    variant: &str,
+) -> Result<(), sqlx::Error> {
+    sqlx::query!(
+        "update calls set variant = $2 where id = $1",
+        call_id,
+        variant
+    )
+    .execute(conn)
+    .await?;
+    Ok(())
 }

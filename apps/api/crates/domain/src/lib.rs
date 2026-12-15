@@ -6,14 +6,18 @@
 
 pub mod credit;
 pub mod delivery;
+pub mod hours;
 pub mod money;
 pub mod pricing;
 pub mod speak;
+pub mod spoken;
 pub mod totals;
 
 pub use credit::{CreditDecision, CreditHoldReason, CreditPosition, PaymentType, check_credit};
 pub use delivery::{DeliveryError, RouteDay, next_delivery_date};
+pub use hours::BusinessHours;
 pub use money::{Cents, VatRateBp, format_rand, round_div, vat_on_excl};
 pub use pricing::{PriceTier, PricingError, Special, SpecialKind, unit_price_excl_vat};
 pub use speak::{number_words_en, speak_rand_en};
+pub use spoken::normalize_query;
 pub use totals::{LineInput, LineTotal, OrderTotals, TotalsError, compute_totals};

@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select customer_account_id from calls where id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "customer_account_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "calls",
+            "name": "customer_account_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "ac80b1d645ceccb37527d159be113bc5dc9382e8316c5e982ba8a6fe43a36bd0"
+}

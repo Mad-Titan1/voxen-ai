@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into product_spoken_names (supplier_id, product_id, phrase, language, source, approved)\n         select $1, $2, $3, $4, 'learned', false\n         where not exists (select 1 from product_spoken_names where product_id = $2 and lower(phrase) = $3)\n         on conflict do nothing",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "22e75d8a0ce7c41c373423b0a96d8f25c8abe4e0fadb48b442006b71577f5c2f"
+}
