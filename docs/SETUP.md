@@ -129,6 +129,48 @@ isiZulu move to Azure in phase 3.
 To compare Cloudflare and Azure on real calls, keep `SPEECH_PROVIDER=cloudflare` and
 add `AB_PERCENT=50` and `AB_SPEECH_PROVIDER=azure`: half the calls use each.
 
+## Phase 5 keys: WhatsApp and email confirmations
+
+Without these keys everything still works: messages are "fake sent" and written
+to the log, and you can pretend to tap Confirm with
+`scripts/whatsapp-tap.sh <order id>`.
+
+### 1. WhatsApp Cloud API (Meta), free test number
+
+1. Go to https://developers.facebook.com and log in with Facebook. Click **My Apps**
+   > **Create app** > choose **Other** > **Business** > give it a name like "Voxen dev".
+2. On the app page, find **WhatsApp** and click **Set up**. Pick or create a business portfolio.
+3. Open **WhatsApp > API Setup**. You'll see a free **test phone number**.
+   - Copy **Phone number ID** into `.env` as `WHATSAPP_PHONE_NUMBER_ID=`.
+   - Click **Generate access token** and copy it as `WHATSAPP_ACCESS_TOKEN=`.
+     (This one expires after 24 hours; for longer, create a System User token in
+     Business Settings > Users > System users with `whatsapp_business_messaging` permission.)
+   - Under **To**, add your own cell number and verify it with the code WhatsApp sends.
+     The test number can only message numbers on this list.
+4. Open **App settings > Basic**, click **Show** next to **App secret**, and copy it as
+   `WHATSAPP_APP_SECRET=`.
+5. Make up a long random word for `WHATSAPP_VERIFY_TOKEN=` (any text; you'll type it once more below).
+6. Create the four message templates in `docs/WHATSAPP_TEMPLATES.md`
+   (WhatsApp Manager > Message templates). Approval usually takes minutes.
+7. Meta must be able to reach your computer for button taps. Install Cloudflare's free
+   tunnel (`brew install cloudflared` on Mac, or see
+   https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/downloads/),
+   run `cloudflared tunnel --url http://localhost:8080`, and copy the
+   `https://...trycloudflare.com` address it prints. Put it in `.env` as `API_PUBLIC_URL=`.
+8. Back in **WhatsApp > Configuration** > **Webhook** > **Edit**: Callback URL is your
+   tunnel address plus `/webhooks/whatsapp`, Verify token is the word from step 5.
+   Click **Verify and save**, then **Manage** and subscribe to **messages**.
+9. Restart `make dev`. In the test data, make your own number a contact with WhatsApp
+   turned on (dashboard > Customers, from phase 6), place an order, and tap Confirm.
+
+### 2. Resend (email fallback and staff alerts)
+
+1. Sign up at https://resend.com (free tier: 3 000 emails a month).
+2. **API Keys** > **Create API key** (Sending access). Copy it as `RESEND_API_KEY=`.
+3. While testing, set `EMAIL_FROM=Voxen <onboarding@resend.dev>`. Resend's test sender
+   only delivers to the email you signed up with. Later, add your own domain under
+   **Domains** and use an address on it.
+
 ## Keys for later phases
 
 When we reach each phase, this guide gets the exact steps and the `.env` line each
@@ -136,7 +178,6 @@ key goes in:
 
 | Phase | Account | Cost while building |
 | --- | --- | --- |
-| 5 | Meta WhatsApp Cloud API, Resend (email) | Free test numbers / free tier |
 | 7 | Sage Business Cloud and Xero developer accounts | Free sandboxes |
 | 8 | Paystack, Yoco test keys | Free test mode |
 

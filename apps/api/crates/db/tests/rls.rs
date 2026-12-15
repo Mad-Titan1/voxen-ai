@@ -129,10 +129,11 @@ async fn tenant_role_cannot_touch_platform_tables(pool: PgPool) {
     tx.rollback().await.unwrap();
 
     let mut tx = db::begin_tenant(&pool, a).await.unwrap();
-    let jobs = sqlx::query("select count(*) from jobs")
-        .fetch_one(&mut *tx)
+    // It may queue jobs, but never read their payloads (other suppliers' data).
+    let jobs = sqlx::query("select payload from jobs limit 1")
+        .fetch_optional(&mut *tx)
         .await;
-    assert!(jobs.is_err(), "tenant role must not read jobs");
+    assert!(jobs.is_err(), "tenant role must not read job payloads");
 }
 
 #[sqlx::test(migrator = "db::MIGRATOR")]

@@ -24,6 +24,11 @@ tracing = "=0.1.44"
 tracing-subscriber = { version = "=0.3.23", features = ["env-filter", "json"] }
 utoipa = { version = "=6.0.0", features = ["uuid", "chrono"] }
 uuid = { version = "=1.29.3", features = ["v4", "serde"] }
+reqwest = { version = "=0.13.5", default-features = false, features = ["json", "rustls", "query", "form"] }
+hmac = "=0.13.0"
+sha2 = "=0.11.3"
+hex = "=0.4.3"
+wiremock = "=0.6.5"
 
 domain = { path = "crates/domain" }
 db = { path = "crates/db" }

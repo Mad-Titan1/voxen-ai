@@ -28,11 +28,32 @@ async fn main() -> anyhow::Result<()> {
     let pool = db::connect(&url, 10).await?;
     db::migrate(&pool).await?;
 
-    let app = server::router(server::AppState {
+    let cfg = std::sync::Arc::new(server::config::Config::from_env());
+    tracing::info!("{}", cfg.provider_summary());
+    let state = server::AppState {
         pool,
         app_name,
         agent_service_token,
-    });
+        cfg,
+    };
+    if std::env::var("JOBS_ENABLED").map_or(true, |v| v != "false") {
+        let worker_state = state.clone();
+        tokio::spawn(async move {
+            let pool = worker_state.pool.clone();
+            jobs::run_worker(
+                pool,
+                server::notify::queue_names(),
+                move |job| {
+                    let st = worker_state.clone();
+                    async move { server::notify::handle(&st, job).await }
+                },
+                std::time::Duration::from_secs(2),
+                std::future::pending::<()>(),
+            )
+            .await;
+        });
+    }
+    let app = server::router(state);
     let listener = tokio::net::TcpListener::bind(("0.0.0.0", port)).await?;
     tracing::info!("API listening on http://localhost:{port}");
     axum::serve(listener, app)

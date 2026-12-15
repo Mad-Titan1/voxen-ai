@@ -1018,23 +1018,54 @@ pub async fn submit_order(
         q::add_hold(&mut tx, sid, order_id, reason).await?;
     }
 
-    // WhatsApp sending arrives in phase 5; until then we record a fake send.
-    let channel = match q::order_whatsapp_number(&mut tx, order_id).await? {
-        Some(to) => {
-            q::queue_message(
+    // How the customer will be asked to confirm. The message itself is sent by
+    // a background job so a slow WhatsApp API never holds up the call.
+    let reach = db::messaging::order_for_message(&mut tx, order_id).await?;
+    let channel = reach.as_ref().and_then(|o| {
+        if o.whatsapp_opt_in && o.contact_phone.is_some() {
+            Some("whatsapp".to_string())
+        } else if o.contact_email.is_some() {
+            Some("email".to_string())
+        } else {
+            None
+        }
+    });
+    let reference = db::messaging::order_ref(reach.as_ref().and_then(|o| o.order_number), order_id);
+    let who = reach
+        .as_ref()
+        .and_then(|o| o.business_name.clone())
+        .unwrap_or_else(|| "an unknown caller".into());
+    match hold {
+        None => crate::notify::queue_order_confirmation(&mut tx, sid, order_id).await?,
+        Some(reason) => {
+            let why = match reason {
+                "unverified" => "the caller's number isn't on the account",
+                "overdue" => "the account has overdue invoices",
+                "credit" => "the order goes over the credit limit",
+                _ => reason,
+            };
+            let body = format!(
+                "Order {reference} from {who} ({}) is on hold because {why}. Please check it in the dashboard.",
+                domain::format_rand(totals.total_incl_vat_cents)
+            );
+            db::messaging::create_task(
                 &mut tx,
                 sid,
-                "whatsapp",
-                "order_confirmation",
-                &to,
-                "fake_sent",
-                order_id,
+                "order_hold",
+                order.customer_account_id,
+                reach.as_ref().and_then(|o| o.contact_id),
+                &body,
             )
             .await?;
-            Some("whatsapp".to_string())
+            crate::notify::queue_staff_alert(
+                &mut tx,
+                sid,
+                &format!("Order {reference} on hold"),
+                &body,
+            )
+            .await?;
         }
-        None => None,
-    };
+    }
     tx.commit().await.map_err(ApiError::from)?;
 
     let when = delivery.map(|d| format!(" for delivery on {}", d.format("%A %-d %B")));
@@ -1042,7 +1073,11 @@ pub async fn submit_order(
         None => format!(
             "Your order is in{}. {}",
             when.unwrap_or_default(),
-            if channel.is_some() { "I've sent a WhatsApp, please tap Confirm." } else { "The team will confirm it with you." }
+            match channel.as_deref() {
+                Some("whatsapp") => "I'm sending you a WhatsApp now, please tap Confirm.",
+                Some(_) => "I'm emailing you the order now, please click Confirm.",
+                None => "The team will confirm it with you.",
+            }
         ),
         Some("unverified") => "I've taken your order. Because this number isn't on the account, the team will call to confirm it.".to_string(),
         Some(_) => "I've taken your order. Our accounts team needs to check it before it goes out, and they'll be in touch.".to_string(),
@@ -1568,6 +1603,13 @@ pub async fn handoff(
     // Always leave a task, so nothing depends on the transfer being answered.
     let task_id =
         q::create_handoff_task(&mut tx, sid, kind, call_id, account, &req.reason, &body).await?;
+    crate::notify::queue_staff_alert(
+        &mut tx,
+        sid,
+        &format!("Caller needs a person ({})", req.reason),
+        &body,
+    )
+    .await?;
     tx.commit().await.map_err(ApiError::from)?;
 
     let (action, transfer_number, say) = match (open, transfer) {

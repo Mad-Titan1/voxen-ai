@@ -16,11 +16,7 @@ async fn app(pool: &PgPool) -> Router {
     db::seed::seed_mzansi(pool, CATALOGUE, chrono::Utc::now())
         .await
         .unwrap();
-    server::router(server::AppState {
-        pool: pool.clone(),
-        app_name: "Voxen".into(),
-        agent_service_token: TOKEN.into(),
-    })
+    server::router(server::AppState::new(pool.clone(), "Voxen", TOKEN))
 }
 
 async fn call(

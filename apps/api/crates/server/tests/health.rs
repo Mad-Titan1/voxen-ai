@@ -7,11 +7,7 @@ use tower::ServiceExt;
 
 #[sqlx::test(migrator = "db::MIGRATOR")]
 async fn health_reports_ok(pool: PgPool) {
-    let app = server::router(server::AppState {
-        pool,
-        app_name: "Voxen".into(),
-        agent_service_token: String::new(),
-    });
+    let app = server::router(server::AppState::new(pool, "Voxen", ""));
     let res = app
         .oneshot(Request::get("/health").body(Body::empty()).unwrap())
         .await
@@ -26,11 +22,7 @@ async fn health_reports_ok(pool: PgPool) {
 
 #[sqlx::test(migrator = "db::MIGRATOR")]
 async fn openapi_lists_health(pool: PgPool) {
-    let app = server::router(server::AppState {
-        pool,
-        app_name: "Voxen".into(),
-        agent_service_token: String::new(),
-    });
+    let app = server::router(server::AppState::new(pool, "Voxen", ""));
     let res = app
         .oneshot(Request::get("/openapi.json").body(Body::empty()).unwrap())
         .await

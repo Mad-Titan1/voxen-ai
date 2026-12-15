@@ -108,3 +108,14 @@ Where the build brief was open, this is what we chose and why. Newest at the bot
     straight from Postgres. Any mismatch fails the run.
 33. **Spoken product codes**: "M Z one double oh five" and "mz 1005" now match
     product code MZ1005 (`domain::spoken_code`).
+34. **Background jobs run inside the API process** (a Postgres queue with
+    `FOR UPDATE SKIP LOCKED`, retries with backoff, `failed_at` after 10 tries).
+    One container to run; set `JOBS_ENABLED=false` and run more workers later if needed.
+35. **Who can confirm**: a WhatsApp Confirm tap only counts when it comes from a
+    phone number on the customer's account. Email links are signed with
+    `SESSION_SECRET` and need a button press (mail scanners open links).
+36. **One WhatsApp number for now** (from `.env`). Inbound texts are routed to the
+    supplier that last messaged that number. Per-supplier numbers come with onboarding.
+37. **Order numbers**: orders get a readable reference like VX-00042 from one
+    global sequence (unique per supplier, may skip numbers). Invoices get their own
+    gap-free numbering in phase 7.

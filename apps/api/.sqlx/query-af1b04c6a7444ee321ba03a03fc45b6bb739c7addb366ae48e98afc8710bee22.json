@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update messages set status = $2 where provider_id = $1 and direction = 'outbound'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "af1b04c6a7444ee321ba03a03fc45b6bb739c7addb366ae48e98afc8710bee22"
+}

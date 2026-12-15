@@ -1,0 +1,167 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select o.id as \"order_id!\", o.order_number, o.status as \"status!\", o.total_cents as \"total_cents!\", o.delivery_date,\n                  o.customer_account_id, a.business_name as \"business_name?\", o.contact_id,\n                  c.name as \"contact_name?\", c.phone_e164 as \"contact_phone?\",\n                  coalesce(c.whatsapp_opt_in, false) as \"whatsapp_opt_in!\", c.email as \"contact_email?\",\n                  c.preferred_language as \"language?\"\n           from orders o\n           left join customer_accounts a on a.id = o.customer_account_id\n           left join customer_contacts c on c.id = o.contact_id\n           where o.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "order_id!",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "order_number",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "order_number"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "status!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "status"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "total_cents!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "total_cents"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "delivery_date",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "delivery_date"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "customer_account_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "customer_account_id"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "business_name?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "business_name"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "contact_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "contact_id"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "contact_name?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_contacts",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "contact_phone?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_contacts",
+            "name": "phone_e164"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "whatsapp_opt_in!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 11,
+        "name": "contact_email?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_contacts",
+            "name": "email"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "language?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_contacts",
+            "name": "preferred_language"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      null,
+      true,
+      true
+    ]
+  },
+  "hash": "8e94ffe8dc5bacc2d03616906f2fff214fe8ed2b076cce4a6bcd6d4644d466fe"
+}

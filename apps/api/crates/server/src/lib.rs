@@ -1,6 +1,12 @@
 //! Voxen HTTP API (axum): health, OpenAPI, and the voice agent's tools (`/agent/v1/*`).
 
+pub mod accounting_hooks;
 pub mod agent;
+pub mod config;
+pub mod notify;
+pub mod webhooks;
+
+use std::sync::Arc;
 
 use axum::extract::State;
 use axum::http::StatusCode;
@@ -16,6 +22,20 @@ pub struct AppState {
     pub app_name: String,
     /// Shared secret the voice agent sends. Empty means agent routes refuse everything.
     pub agent_service_token: String,
+    pub cfg: Arc<config::Config>,
+}
+
+impl AppState {
+    /// State with fake providers (tests and tools). `main` builds it from the environment.
+    #[must_use]
+    pub fn new(pool: PgPool, app_name: &str, agent_service_token: &str) -> Self {
+        Self {
+            pool,
+            app_name: app_name.into(),
+            agent_service_token: agent_service_token.into(),
+            cfg: Arc::new(config::Config::for_tests()),
+        }
+    }
 }
 
 #[derive(Debug, Serialize, ToSchema)]
@@ -78,6 +98,7 @@ pub fn router(state: AppState) -> Router {
         .route("/health", get(health))
         .route("/openapi.json", get(openapi_json))
         .merge(agent::routes())
+        .merge(webhooks::routes())
         .layer(tower_http::trace::TraceLayer::new_for_http())
         .layer(tower_http::cors::CorsLayer::permissive())
         .with_state(state)

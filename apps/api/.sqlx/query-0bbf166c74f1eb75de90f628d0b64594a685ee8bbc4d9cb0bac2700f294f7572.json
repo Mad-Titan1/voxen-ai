@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select coalesce(trading_name, name) as \"name!\", settings from suppliers where id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "name!",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "settings",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "suppliers",
+            "name": "settings"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      null,
+      false
+    ]
+  },
+  "hash": "0bbf166c74f1eb75de90f628d0b64594a685ee8bbc4d9cb0bac2700f294f7572"
+}

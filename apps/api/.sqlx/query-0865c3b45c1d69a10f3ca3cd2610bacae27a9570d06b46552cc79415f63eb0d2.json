@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update orders set status = 'confirmed', confirmed_at = now(), confirmed_via = $2\n           where id = $1 and status = 'awaiting_confirmation' returning id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "0865c3b45c1d69a10f3ca3cd2610bacae27a9570d06b46552cc79415f63eb0d2"
+}

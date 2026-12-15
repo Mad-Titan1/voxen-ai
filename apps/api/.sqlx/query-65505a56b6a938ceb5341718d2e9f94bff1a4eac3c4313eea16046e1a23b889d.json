@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select c.phone_e164 from orders o join customer_contacts c on c.customer_account_id = o.customer_account_id\n           where o.id = $1 and c.phone_e164 is not null and c.can_order",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "phone_e164",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_contacts",
+            "name": "phone_e164"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "65505a56b6a938ceb5341718d2e9f94bff1a4eac3c4313eea16046e1a23b889d"
+}

@@ -1,0 +1,31 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into jobs (queue, payload, run_at, dedupe_key)\n           values ($1, $2, coalesce($3, now()), $4)\n           on conflict (dedupe_key) where dedupe_key is not null do nothing\n           returning id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "jobs",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Jsonb",
+        "Timestamptz",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "844721d6caebfc7e8132e03f68f5b4c12080885f6f5461ec9976b6becd393d72"
+}

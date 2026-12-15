@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select supplier_id from orders where id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "supplier_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "supplier_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "154ba26dacc2938dc82b02da6818646752f3a90e1e754ed3af8db5b7a32db765"
+}

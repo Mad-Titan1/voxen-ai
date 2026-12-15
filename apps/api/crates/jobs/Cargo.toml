@@ -1,11 +1,22 @@
 [package]
 name = "jobs"
-description = "Postgres-backed job queue and workers."
+description = "Postgres-backed job queue: enqueue, claim with FOR UPDATE SKIP LOCKED, retry with backoff."
 version.workspace = true
 edition.workspace = true
 publish.workspace = true
 
 [dependencies]
+chrono.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+db.workspace = true
 
 [lints]
 workspace = true

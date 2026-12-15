@@ -1,0 +1,38 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into messages (supplier_id, channel, direction, template, \"to\", status, provider_id, order_id, contact_id, body, error)\n           values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)\n           on conflict (provider_id) where provider_id is not null do update set status = excluded.status\n           returning id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "messages",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "04e76bf930ce7ae9294e6b845d84acdbb9ffd3495c7f524a533632d777a5f90a"
+}

@@ -12,6 +12,7 @@ use thiserror::Error;
 use uuid::Uuid;
 
 pub mod agent;
+pub mod messaging;
 pub mod seed;
 
 /// All SQL migrations, embedded at compile time.
@@ -23,6 +24,15 @@ pub enum DbError {
     Sqlx(#[from] sqlx::Error),
     #[error(transparent)]
     Migrate(#[from] sqlx::migrate::MigrateError),
+}
+
+impl From<DbError> for sqlx::Error {
+    fn from(e: DbError) -> Self {
+        match e {
+            DbError::Sqlx(e) => e,
+            DbError::Migrate(e) => Self::Migrate(Box::new(e)),
+        }
+    }
 }
 
 /// Connects a pool to `database_url`.
