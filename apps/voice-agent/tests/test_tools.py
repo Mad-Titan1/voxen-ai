@@ -39,7 +39,10 @@ class FakeApi:
         if path == "/agent/v1/orders":
             return httpx.Response(200, json={"order_id": ORDER})
         if path == f"/agent/v1/orders/{ORDER}/lines":
-            return httpx.Response(200, json={"say": "Added 2 Coke 2L.", "substitutes": [], "added": True})
+            return httpx.Response(
+                200,
+                json={"say": "Added 2 Coke 2L.", "substitutes": [], "added": True, "description": "Coke 2L"},
+            )
         if path == f"/agent/v1/orders/{ORDER}/summary":
             return httpx.Response(
                 200,
@@ -95,3 +98,65 @@ async def test_bad_inputs_never_reach_the_api() -> None:
 async def test_api_errors_become_speakable_text() -> None:
     tools, _ = make()
     assert await tools.identify_account("XYZ") == "I couldn't find that account."
+
+
+async def test_two_misunderstandings_trigger_hand_off() -> None:
+    def handler(req: httpx.Request) -> httpx.Response:
+        return httpx.Response(
+            200, json={"confident": False, "say": "Sorry, I couldn't find that.", "matches": []}
+        )
+
+    api = ApiClient("http://api", "t", transport=httpx.MockTransport(handler))
+    tools = CallTools(api, CallState(call_id="c", from_e164=None))
+    first = await tools.search_products("blorp")
+    assert "hand_off" not in first
+    second = await tools.caller_did_not_confirm()
+    assert "hand_off" in second and "misunderstood" in second
+
+
+async def test_success_resets_misunderstandings() -> None:
+    tools, _ = make()
+    await tools.caller_did_not_confirm()
+    await tools.add_line(PID, 1, "coke")
+    assert tools.state.misunderstandings == 0
+
+
+async def test_api_down_keeps_the_order_locally(tmp_path: object) -> None:
+    from pathlib import Path
+
+    folder = Path(str(tmp_path))
+
+    def down(req: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectError("refused", request=req)
+
+    api = ApiClient("http://api", "t", transport=httpx.MockTransport(down))
+    state = CallState(call_id="c", from_e164="+27710000003", business_name="Test Spaza")
+    tools = CallTools(api, state, fallback_folder=folder)
+    state.last_matches = [{"product_id": PID, "description": "Coke 2L", "confidence": 0.9}]
+    assert "Noted" in await tools.add_line(PID, 3, "coke two litre")
+    readback = await tools.read_back_order()
+    assert "3 Coke 2L" in readback
+    said = await tools.submit_order()
+    assert "written your order down" in said
+    files = list(folder.glob("*.jsonl"))
+    assert len(files) == 1
+    record = json.loads(files[0].read_text().strip())
+    assert record["lines"][0]["qty"] == 3
+    assert record["from_e164"] == "+27710000003"
+    # Saving again (e.g. on hang-up) doesn't duplicate it.
+    tools.save_offline("again")
+    assert len(files[0].read_text().strip().splitlines()) == 1
+
+
+async def test_hand_off_reason_is_sanitised() -> None:
+    seen: list[Any] = []
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        seen.append(json.loads(req.content))
+        return httpx.Response(200, json={"action": "callback", "say": "Someone will call you back."})
+
+    api = ApiClient("http://api", "t", transport=httpx.MockTransport(handler))
+    tools = CallTools(api, CallState(call_id="c", from_e164=None))
+    assert await tools.hand_off("rude words", "wants the boss") == "Someone will call you back."
+    assert seen[0]["reason"] == "other"
+    assert tools.state.handoff is not None

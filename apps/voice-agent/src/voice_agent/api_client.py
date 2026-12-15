@@ -52,8 +52,9 @@ class ApiClient:
     async def health(self) -> Json:
         return await self._req("GET", "/health")
 
-    async def start_call(self, to_e164: str, from_e164: str | None) -> Json:
-        data = await self._req("POST", "/agent/v1/calls/start", {"to_e164": to_e164, "from_e164": from_e164})
+    async def start_call(self, to_e164: str, from_e164: str | None, variant: str | None = None) -> Json:
+        body = {"to_e164": to_e164, "from_e164": from_e164, "variant": variant}
+        data = await self._req("POST", "/agent/v1/calls/start", body)
         self.supplier_id = str(data["supplier_id"])
         return data
 
@@ -109,6 +110,27 @@ class ApiClient:
 
     async def submit(self, order_id: str) -> Json:
         return await self._req("POST", f"/agent/v1/orders/{order_id}/submit")
+
+    async def suggestions(self, order_id: str) -> Json:
+        return await self._req("GET", f"/agent/v1/orders/{order_id}/suggestions")
+
+    async def credit(self, order_id: str) -> Json:
+        return await self._req("GET", f"/agent/v1/orders/{order_id}/credit")
+
+    async def delivery(self, order_id: str) -> Json:
+        return await self._req("GET", f"/agent/v1/orders/{order_id}/delivery")
+
+    async def recent_orders(self, customer_account_id: str) -> Json:
+        return await self._req("GET", f"/agent/v1/customers/{customer_account_id}/orders/recent")
+
+    async def availability(self, product_id: str, customer_account_id: str | None, *, verified: bool) -> Json:
+        body = {"customer_account_id": customer_account_id, "verified": verified}
+        return await self._req("POST", f"/agent/v1/products/{product_id}/availability", body)
+
+    async def handoff(self, call_id: str, reason: str, details: str | None) -> Json:
+        return await self._req(
+            "POST", f"/agent/v1/calls/{call_id}/handoff", {"reason": reason, "details": details}
+        )
 
     async def log_turn(self, call_id: str, turn: Json) -> None:
         await self._req("POST", f"/agent/v1/calls/{call_id}/turns", turn)

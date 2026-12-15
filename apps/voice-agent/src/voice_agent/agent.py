@@ -13,6 +13,7 @@ import time
 from pathlib import Path
 from typing import Any
 
+from livekit import api as lkapi
 from livekit import rtc
 from livekit.agents import (
     Agent,
@@ -29,16 +30,22 @@ from livekit.plugins import silero
 from voice_agent.api_client import ApiClient, ApiError
 from voice_agent.config import Settings
 from voice_agent.llm import build_llm
-from voice_agent.speech import build_speech
+from voice_agent.speech import Speech, build_speech
 from voice_agent.tools import CallState, CallTools
+from voice_agent.variants import pick_variant
 
 logger = logging.getLogger("voxen.agent")
 PROMPTS = Path(__file__).parent / "prompts"
 
 
+LANGUAGES = ("en-ZA", "af-ZA", "zu-ZA")
+
+
 def render_instructions(business_name: str, caller_context: str, language: str = "en-ZA") -> str:
-    template = (PROMPTS / f"{language}.md").read_text(encoding="utf-8")
-    return template.format(business_name=business_name, caller_context=caller_context)
+    language = language if language in LANGUAGES else "en-ZA"
+    template = (PROMPTS / "base.md").read_text(encoding="utf-8")
+    rule = (PROMPTS / f"{language}.rule").read_text(encoding="utf-8").strip()
+    return template.format(business_name=business_name, caller_context=caller_context, language_rule=rule)
 
 
 def caller_context(state: CallState) -> str:
@@ -50,9 +57,11 @@ def caller_context(state: CallState) -> str:
 
 
 class VoxenAgent(Agent):
-    def __init__(self, tools: CallTools, instructions: str) -> None:
+    def __init__(self, tools: CallTools, instructions: str, speech: Speech, business_name: str) -> None:
         super().__init__(instructions=instructions)
         self.t = tools
+        self.speech = speech
+        self.business_name = business_name
 
     @function_tool()
     async def identify_account(self, account_code_or_name: str) -> str:
@@ -65,8 +74,18 @@ class VoxenAgent(Agent):
         return await self.t.search_products(spoken_product)
 
     @function_tool()
+    async def caller_did_not_confirm(self) -> str:
+        """The caller said none of the products you offered is the one they meant."""
+        return await self.t.caller_did_not_confirm()
+
+    @function_tool()
+    async def price_and_stock(self, product_id: str) -> str:
+        """Price for this customer and whether it's in stock. product_id from search_products."""
+        return await self.t.price_and_stock(product_id)
+
+    @function_tool()
     async def add_line(self, product_id: str, quantity: int, spoken_text: str) -> str:
-        """Add a product to the order. product_id must come from search_products or a substitute."""
+        """Add a product to the order. product_id from search_products, a substitute or a suggestion."""
         return await self.t.add_line(product_id, quantity, spoken_text)
 
     @function_tool()
@@ -90,6 +109,21 @@ class VoxenAgent(Agent):
         return await self.t.remove_line(line_number)
 
     @function_tool()
+    async def get_suggestions(self) -> str:
+        """Once, when the caller says that's all: up to two things worth offering."""
+        return await self.t.get_suggestions()
+
+    @function_tool()
+    async def delivery_options(self) -> str:
+        """When the order can be delivered, or collected."""
+        return await self.t.delivery_options()
+
+    @function_tool()
+    async def order_status(self) -> str:
+        """Status of the caller's recent orders ("where's my order?")."""
+        return await self.t.order_status()
+
+    @function_tool()
     async def read_back_order(self) -> str:
         """Get the full read-back of the order with the VAT-inclusive total. Read it word for word."""
         return await self.t.read_back_order()
@@ -100,9 +134,23 @@ class VoxenAgent(Agent):
         return await self.t.submit_order()
 
     @function_tool()
-    async def hand_off(self, reason: str) -> str:
-        """Pass the caller to a person: asked for one, complaint, price dispute, repeated confusion."""
-        return await self.t.hand_off(reason)
+    async def hand_off(self, reason: str, details: str) -> str:
+        """Pass the caller to a person. reason is one of: asked_for_person, misunderstood, price_dispute,
+        discount_request, large_order, complaint, return, other. details: what they want, in one sentence."""
+        return await self.t.hand_off(reason, details)
+
+    @function_tool()
+    async def switch_language(self, language: str) -> str:
+        """Switch language: en-ZA (English), af-ZA (Afrikaans) or zu-ZA (isiZulu)."""
+        if language not in LANGUAGES:
+            return "Say you can speak English, Afrikaans or isiZulu."
+        if not self.speech.set_language(language):
+            return "Say, in English, that you can only speak English on this line for now, and carry on."
+        self.t.state.language = language
+        await self.update_instructions(
+            render_instructions(self.business_name, caller_context(self.t.state), language)
+        )
+        return f"Switched to {language}. Carry on in that language."
 
 
 def prewarm(proc: JobProcess) -> None:
@@ -120,19 +168,22 @@ def caller_numbers(participant: rtc.RemoteParticipant, settings: Settings) -> tu
 
 
 async def entrypoint(ctx: JobContext) -> None:
-    settings = Settings()
+    base = Settings()
     await ctx.connect()
     participant = await ctx.wait_for_participant()
-    dialled, caller = caller_numbers(participant, settings)
+    dialled, caller = caller_numbers(participant, base)
+    variant, settings = pick_variant(base)
 
     api = ApiClient(settings.api_base_url, settings.agent_service_token)
     try:
-        start = await api.start_call(dialled, caller)
+        start = await api.start_call(dialled, caller, variant)
     except ApiError:
         logger.exception("could not start call for %s", dialled)
         await api.aclose()
         return
-    state = CallState(call_id=str(start["call_id"]), from_e164=caller)
+    state = CallState(
+        call_id=str(start["call_id"]), from_e164=caller, language=str(start.get("language", "en-ZA"))
+    )
     tools = CallTools(api, state)
     if caller:
         try:
@@ -141,27 +192,80 @@ async def entrypoint(ctx: JobContext) -> None:
             logger.warning("identify failed; continuing unidentified")
 
     speech = build_speech(settings)
+    if not speech.set_language(state.language):
+        state.language = "en-ZA"
     session: AgentSession[None] = AgentSession(
         stt=speech.stt,
         llm=build_llm(settings),
         tts=speech.tts,
         vad=ctx.proc.userdata["vad"],
-        max_tool_steps=6,
+        max_tool_steps=8,
     )
     attach_turn_logging(session, api, state)
 
     async def finish() -> None:
-        outcome = "order" if state.submitted else "abandoned"
+        if state.lines and not state.submitted:
+            # The caller hung up mid-order: keep what they said, never lose it.
+            tools.save_offline("call ended before the order was submitted")
+        outcome = (
+            "order"
+            if state.submitted or state.saved_offline
+            else ("transfer" if state.handoff and state.handoff.get("action") == "transfer" else "abandoned")
+        )
+        if state.handoff and state.handoff.get("action") == "callback":
+            outcome = "message"
         try:
             await api.end_call(state.call_id, outcome)
+        except ApiError:
+            logger.warning("could not record call end")
         finally:
             await api.aclose()
 
     ctx.add_shutdown_callback(finish)
-    instructions = render_instructions(str(start["business_name"]), caller_context(state))
-    await session.start(VoxenAgent(tools, instructions), room=ctx.room)
+    business_name = str(start["business_name"])
+    instructions = render_instructions(business_name, caller_context(state), state.language)
+    agent = VoxenAgent(tools, instructions, speech, business_name)
+    await session.start(agent, room=ctx.room)
     # Greeting with the mandatory AI and recording disclosure, spoken verbatim.
-    await session.say(str(start["greeting"]), allow_interruptions=False)
+    greeting = str(start["greeting"]) if state.language == start.get("language") else english_greeting(start)
+    await session.say(greeting, allow_interruptions=False)
+
+    @session.on("function_tools_executed")
+    def _maybe_transfer(_ev: object) -> None:
+        h = state.handoff
+        if h and h.get("action") == "transfer" and h.get("transfer_number") and not h.get("done"):
+            h["done"] = True
+            task = asyncio.create_task(transfer_call(ctx, participant, str(h["transfer_number"])))
+            _background.add(task)
+            task.add_done_callback(_background.discard)
+
+
+_background: set[asyncio.Task[None]] = set()
+
+
+def english_greeting(start: dict[str, Any]) -> str:
+    return (
+        f"Thank you for calling {start['business_name']}. "
+        "I'm the AI order assistant, and this call is recorded. How can I help?"
+    )
+
+
+async def transfer_call(ctx: JobContext, participant: rtc.RemoteParticipant, number: str) -> None:
+    """Moves a phone caller to the supplier's transfer number. Browser test calls can't be transferred."""
+    if participant.kind != rtc.ParticipantKind.PARTICIPANT_KIND_SIP:
+        logger.info("not a phone call; skipping transfer to %s", number)
+        return
+    await asyncio.sleep(3)  # let the "please hold" line finish
+    try:
+        await ctx.api.sip.transfer_sip_participant(
+            lkapi.TransferSIPParticipantRequest(
+                room_name=ctx.room.name,
+                participant_identity=participant.identity,
+                transfer_to=f"tel:{number}",
+            )
+        )
+    except Exception:
+        logger.exception("transfer to %s failed", number)
 
 
 def attach_turn_logging(session: AgentSession[Any], api: ApiClient, state: CallState) -> None:

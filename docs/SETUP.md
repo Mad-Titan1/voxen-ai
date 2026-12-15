@@ -109,6 +109,26 @@ isiZulu move to Azure in phase 3.
    the database (`orders`, `calls`, `call_turns` tables). The dashboard shows them
    from phase 6.
 
+## Phase 3 key: Afrikaans and isiZulu (Azure Speech)
+
+1. Go to https://portal.azure.com and sign in with a Microsoft account. If it's your
+   first time, click **Start free** (Microsoft asks for a card to check identity;
+   the free Speech tier costs nothing).
+2. In the search bar at the top type **Speech service** and open it, then click
+   **Create**.
+3. Fill in: **Resource group** → *Create new* → `voxen-dev`; **Region** → *South
+   Africa North* (if it isn't listed, pick *West Europe*); **Name** → `voxen-speech`;
+   **Pricing tier** → *Free F0*. Click **Review + create**, then **Create**.
+4. When it says the deployment is complete, click **Go to resource**, then **Keys and
+   Endpoint** in the left menu.
+5. Copy **KEY 1** into `.env` as `AZURE_SPEECH_KEY=` and **Location/Region** (for
+   example `southafricanorth`) as `AZURE_SPEECH_REGION=`.
+6. Set `SPEECH_PROVIDER=azure` in `.env` and restart `make dev`. Now the agent greets
+   callers in their preferred language and switches when they do.
+
+To compare Cloudflare and Azure on real calls, keep `SPEECH_PROVIDER=cloudflare` and
+add `AB_PERCENT=50` and `AB_SPEECH_PROVIDER=azure`: half the calls use each.
+
 ## Keys for later phases
 
 When we reach each phase, this guide gets the exact steps and the `.env` line each
@@ -116,7 +136,6 @@ key goes in:
 
 | Phase | Account | Cost while building |
 | --- | --- | --- |
-| 3 | Microsoft Azure Speech (Afrikaans and isiZulu voices) | Free tier |
 | 5 | Meta WhatsApp Cloud API, Resend (email) | Free test numbers / free tier |
 | 7 | Sage Business Cloud and Xero developer accounts | Free sandboxes |
 | 8 | Paystack, Yoco test keys | Free test mode |

@@ -41,11 +41,24 @@ def cloudflare_url(settings: Settings, model: str) -> str:
     return CF_BASE.format(account=settings.cloudflare_account_id, model=model)
 
 
+AZURE_VOICES = {"en-ZA": "en-ZA-LeahNeural", "af-ZA": "af-ZA-AdriNeural", "zu-ZA": "zu-ZA-ThandoNeural"}
+
+
 @dataclass
 class Speech:
     stt: stt.STT
     tts: tts.TTS
     provider: str
+
+    def set_language(self, language: str) -> bool:
+        """Switches the speaking voice. False if this provider can't speak it."""
+        if self.provider == "azure" and language in AZURE_VOICES:
+            from livekit.plugins import azure
+
+            if isinstance(self.tts, azure.TTS):
+                self.tts.update_options(voice=AZURE_VOICES[language], language=language)
+            return True
+        return language == "en-ZA"
 
 
 def build_speech(settings: Settings, session: aiohttp.ClientSession | None = None) -> Speech:
@@ -85,7 +98,7 @@ def build_speech(settings: Settings, session: aiohttp.ClientSession | None = Non
             tts=azure.TTS(
                 speech_key=settings.azure_speech_key,
                 speech_region=settings.azure_speech_region,
-                voice="en-ZA-LeahNeural",
+                voice=AZURE_VOICES["en-ZA"],
             ),
             provider=provider,
         )

@@ -171,6 +171,8 @@ pub struct StartCallReq {
     /// The number the caller dialled (identifies the supplier).
     pub to_e164: String,
     pub from_e164: Option<String>,
+    /// A/B variant label chosen by the agent ("A" or "B").
+    pub variant: Option<String>,
 }
 
 #[derive(Serialize, ToSchema)]
@@ -178,12 +180,45 @@ pub struct StartCallRes {
     pub call_id: Uuid,
     pub supplier_id: Uuid,
     pub business_name: String,
-    /// Greeting including the mandatory AI and recording disclosure.
+    /// Greeting including the mandatory AI and recording disclosure, in the
+    /// caller's preferred language when their number is known.
     pub greeting: String,
+    /// en-ZA | af-ZA | zu-ZA
+    pub language: String,
 }
 
-/// The mandatory disclosure. Supplier settings can change the greeting but never remove this.
-pub const DISCLOSURE: &str = "I'm the AI order assistant, and this call is recorded.";
+/// The mandatory disclosure, per language. Supplier settings can change the
+/// opening line but never remove this. Afrikaans and isiZulu wording must be
+/// checked by native speakers before a pilot (docs/DECISIONS.md).
+pub fn disclosure(language: &str) -> &'static str {
+    match language {
+        "af-ZA" => "Ek is die KI-bestellingsassistent, en hierdie oproep word opgeneem.",
+        "zu-ZA" => "Ngiwumsizi we-oda we-AI, futhi lolu cingo luyaqoshwa.",
+        _ => "I'm the AI order assistant, and this call is recorded.",
+    }
+}
+
+fn greeting(language: &str, business_name: &str, opening: Option<&str>) -> String {
+    let (default_open, help) = match language {
+        "af-ZA" => (
+            format!("Dankie dat u {business_name} skakel"),
+            "Hoe kan ek help?",
+        ),
+        "zu-ZA" => (
+            format!("Siyabonga ngokushayela u-{business_name}"),
+            "Ngingakusiza ngani?",
+        ),
+        _ => (
+            format!("Thank you for calling {business_name}"),
+            "How can I help?",
+        ),
+    };
+    // A custom opening line is only used in English, the language staff wrote it in.
+    let open = opening
+        .filter(|_| language == "en-ZA")
+        .map_or(default_open, str::to_string);
+    format!("{open}. {} {help}", disclosure(language))
+}
 
 #[utoipa::path(post, path = "/agent/v1/calls/start", request_body = StartCallReq, responses((status = 200, body = StartCallRes)))]
 pub async fn start_call(
@@ -202,25 +237,45 @@ pub async fn start_call(
         Some(&req.to_e164),
     )
     .await?;
+    if let Some(v) = req.variant.as_deref().filter(|v| v.len() <= 16) {
+        q::set_call_variant(&mut tx, call_id, v).await?;
+    }
+    let language = match req.from_e164.as_deref() {
+        Some(p) => q::caller_by_phone(&mut tx, p)
+            .await?
+            .and_then(|m| m.preferred_language),
+        None => None,
+    }
+    .filter(|l| matches!(l.as_str(), "en-ZA" | "af-ZA" | "zu-ZA"))
+    .unwrap_or_else(|| "en-ZA".to_string());
     tx.commit().await.map_err(ApiError::from)?;
     let business_name = supplier
         .trading_name
         .clone()
         .unwrap_or(supplier.name.clone());
-    let opening = supplier
-        .settings
-        .get("greeting")
-        .and_then(|g| g.as_str())
-        .map_or_else(
-            || format!("Thank you for calling {business_name}"),
-            str::to_string,
-        );
+    let opening = supplier.settings.get("greeting").and_then(|g| g.as_str());
+    let greeting = greeting(&language, &business_name, opening);
     Ok(Json(StartCallRes {
         call_id,
         supplier_id: supplier.supplier_id,
         business_name,
-        greeting: format!("{opening}. {DISCLOSURE} How can I help?"),
+        greeting,
+        language,
     }))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn every_greeting_contains_the_disclosure() {
+        for lang in ["en-ZA", "af-ZA", "zu-ZA", "xx"] {
+            let g = greeting(lang, "Mzansi Traders", Some("Hello from Mzansi"));
+            assert!(g.contains(disclosure(lang)), "{lang}: {g}");
+            assert!(g.contains("Mzansi"), "{lang}: {g}");
+        }
+    }
 }
 
 // ---------- identify ----------

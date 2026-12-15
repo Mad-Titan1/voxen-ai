@@ -65,3 +65,36 @@ Where the build brief was open, this is what we chose and why. Newest at the bot
     plugin is deprecated in livekit-agents 1.9.
 21. **Default LLM** is `claude-haiku-5-5` at temperature 0.2. `LLM_PROVIDER` and
     `LLM_MODEL` switch to Google or OpenAI without code changes.
+
+## Phase 3 (Dec 2026)
+
+22. **Product matching** scores the best of: trigram similarity to what was heard,
+    trigram similarity to a normalised form ("2L coke" -> "two litre coke",
+    `domain::normalize_query`), and Double Metaphone similarity for sound-alike
+    speech-to-text errors ("eye wiser" -> Iwisa). Stored as generated columns.
+23. **Learned names.** When a line is added from words that weren't an exact known
+    phrase, those words are saved as an unapproved spoken name for staff to approve
+    in the dashboard (phase 6). They are not used for matching until approved.
+24. **Suggestions**: at most two per order, from different sources where possible
+    (usual items missing, often bought together, running specials), in stock only.
+25. **Hand-off** always creates a task, even when transferring, so nothing depends
+    on the transfer being answered. Transfer only during business hours (supplier
+    `settings.hours`, closed on `closed_dates`). Reasons map to task types: large
+    order -> quote_request; complaint/return -> credit_request; others -> callback.
+26. **Large orders**: above `settings.large_order_cents` (default R50 000 incl. VAT)
+    the read-back tells the agent to hand off as a quote request.
+27. **Two misunderstandings** (no match, or the caller rejects the offered options,
+    twice in a row) make the agent hand off. A successful line resets the count.
+28. **API down**: the agent keeps taking the order and writes it to
+    `.fallback-orders/YYYY-MM-DD.jsonl` (fsynced), and tells the caller the team will
+    confirm. A hang-up mid-order is saved the same way. The dashboard imports these
+    in phase 6.
+29. **Languages.** Prompts are English instructions plus a per-language rule; the LLM
+    speaks Afrikaans or isiZulu and keeps numbers and product names from tool
+    results. Greetings with the mandatory disclosure come from the API in all three
+    languages (drafts: a native speaker must check them). Switching needs
+    `SPEECH_PROVIDER=azure`; on Cloudflare the agent says it's English only.
+    Known gap: amounts are spoken from English words; per-language money read-back
+    from the API is a follow-up once native speakers review wording.
+30. **A/B**: `AB_PERCENT` of calls use `AB_LLM_PROVIDER` / `AB_LLM_MODEL` /
+    `AB_SPEECH_PROVIDER`; the variant is stored on `calls.variant`.

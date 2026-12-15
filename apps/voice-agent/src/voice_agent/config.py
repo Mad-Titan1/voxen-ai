@@ -41,6 +41,12 @@ class Settings(BaseSettings):
     google_api_key: str = ""
     openai_api_key: str = ""
 
+    # A/B test: AB_PERCENT of calls use these instead (see variants.py).
+    ab_percent: float = 0
+    ab_llm_provider: str = ""
+    ab_llm_model: str = ""
+    ab_speech_provider: str = ""
+
     @property
     def livekit_configured(self) -> bool:
         return bool(self.livekit_url and self.livekit_api_key and self.livekit_api_secret)
