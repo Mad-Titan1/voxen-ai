@@ -1,0 +1,64 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select warehouse, on_hand, reserved, synced_at from stock_levels where product_id = $1 order by warehouse",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "warehouse",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "stock_levels",
+            "name": "warehouse"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "on_hand",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "stock_levels",
+            "name": "on_hand"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "reserved",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "stock_levels",
+            "name": "reserved"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "synced_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "stock_levels",
+            "name": "synced_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "93709650ec2411a979fe3e1a5dcb341fe38be72d68a5a3daa1557aaed38cff8e"
+}

@@ -35,6 +35,8 @@ const DEFAULT_VAT_BP: i32 = 1500;
 #[derive(Debug)]
 pub enum ApiError {
     Unauthorized,
+    /// Signed in but not allowed. The code tells the dashboard what to do.
+    Forbidden(&'static str, String),
     BadRequest(String),
     NotFound(&'static str),
     Conflict(String),
@@ -70,6 +72,7 @@ impl IntoResponse for ApiError {
                 "unauthorized".to_string(),
                 "Sorry, something went wrong on our side.".to_string(),
             ),
+            Self::Forbidden(code, m) => (StatusCode::FORBIDDEN, code.to_string(), m),
             Self::BadRequest(m) => (StatusCode::BAD_REQUEST, m.clone(), m),
             Self::NotFound(what) => (
                 StatusCode::NOT_FOUND,
@@ -77,17 +80,21 @@ impl IntoResponse for ApiError {
                 format!("I couldn't find that {what}."),
             ),
             Self::Conflict(m) => (StatusCode::CONFLICT, m.clone(), m),
-            Self::Internal(m) => (
-                StatusCode::INTERNAL_SERVER_ERROR,
-                m,
-                "Sorry, our system is slow right now. Let me take a message.".to_string(),
-            ),
+            Self::Internal(m) => {
+                // Details go to the log, never to the browser or the caller.
+                tracing::error!(error = %m, "internal error");
+                (
+                    StatusCode::INTERNAL_SERVER_ERROR,
+                    "internal".to_string(),
+                    "Sorry, our system is slow right now. Let me take a message.".to_string(),
+                )
+            }
         };
         (status, Json(ErrorBody { error, say })).into_response()
     }
 }
 
-type ApiResult<T> = Result<Json<T>, ApiError>;
+pub type ApiResult<T> = Result<Json<T>, ApiError>;
 
 // ---------- auth ----------
 
@@ -555,13 +562,13 @@ pub struct LineRes {
     pub say: String,
 }
 
-struct Priced {
-    unit: i64,
-    vat_bp: i32,
-    special: Option<String>,
+pub(crate) struct Priced {
+    pub unit: i64,
+    pub vat_bp: i32,
+    pub special: Option<String>,
 }
 
-async fn price_for(
+pub(crate) async fn price_for(
     conn: &mut PgConnection,
     order: &q::OrderHeader,
     product: &q::ProductForSale,
@@ -620,7 +627,10 @@ async fn price_for(
 }
 
 /// Recalculates and stores the order's totals from its lines.
-async fn recalc(conn: &mut PgConnection, order_id: Uuid) -> Result<domain::OrderTotals, ApiError> {
+pub(crate) async fn recalc(
+    conn: &mut PgConnection,
+    order_id: Uuid,
+) -> Result<domain::OrderTotals, ApiError> {
     let lines = q::order_lines(conn, order_id).await?;
     let inputs: Vec<LineInput> = lines
         .iter()
@@ -694,6 +704,16 @@ pub async fn add_line(
                 product.description
             ),
         };
+        q::record_lost_sale(
+            &mut tx,
+            sid,
+            product.id,
+            req.qty,
+            order.customer_account_id,
+            order_id,
+        )
+        .await?;
+        tx.commit().await.map_err(ApiError::from)?;
         let total = order.total_cents;
         return Ok(Json(LineRes {
             added: false,
@@ -736,6 +756,7 @@ pub async fn add_line(
         },
     )
     .await?;
+    q::mark_substitute_taken(&mut tx, order_id, product.id).await?;
     let totals = recalc(&mut tx, order_id).await?;
     // Learn new ways of saying products, for staff approval. Only when the match
     // wasn't already an exact known phrase.
@@ -851,7 +872,10 @@ pub struct SummaryRes {
     pub large_order: bool,
 }
 
-async fn build_summary(conn: &mut PgConnection, order_id: Uuid) -> Result<SummaryRes, ApiError> {
+pub(crate) async fn build_summary(
+    conn: &mut PgConnection,
+    order_id: Uuid,
+) -> Result<SummaryRes, ApiError> {
     let order = q::order_header(conn, order_id)
         .await?
         .ok_or(ApiError::NotFound("order"))?;

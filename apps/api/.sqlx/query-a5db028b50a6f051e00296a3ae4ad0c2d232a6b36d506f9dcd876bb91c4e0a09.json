@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update routes set name = $2 where id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "a5db028b50a6f051e00296a3ae4ad0c2d232a6b36d506f9dcd876bb91c4e0a09"
+}

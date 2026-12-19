@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update login_tokens set used_at = now() where id = $1 and used_at is null and expires_at > now() returning user_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "user_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "login_tokens",
+            "name": "user_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "af6042448fdf2247e57dd94e407d3162f105644781122a80e12072572c726e8f"
+}

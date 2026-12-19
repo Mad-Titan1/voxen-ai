@@ -1,0 +1,143 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select c.id as \"id!\", c.started_at as \"started_at!\", c.duration_s, c.from_e164, c.customer_account_id,\n                  a.business_name as \"customer_name?\", c.language_detected, c.outcome, c.summary,\n                  (select o.id from orders o where o.call_id = c.id order by o.created_at desc limit 1) as \"order_id?\",\n                  c.qa_flagged as \"qa_flagged!\"\n           from calls c left join customer_accounts a on a.id = c.customer_account_id where c.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "calls",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "started_at!",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "calls",
+            "name": "started_at"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "duration_s",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "calls",
+            "name": "duration_s"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "from_e164",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "calls",
+            "name": "from_e164"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "customer_account_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "calls",
+            "name": "customer_account_id"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "customer_name?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "business_name"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "language_detected",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "calls",
+            "name": "language_detected"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "outcome",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "calls",
+            "name": "outcome"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "summary",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "calls",
+            "name": "summary"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "order_id?",
+        "type_info": "Uuid",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 10,
+        "name": "qa_flagged!",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "calls",
+            "name": "qa_flagged"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      null,
+      true
+    ]
+  },
+  "hash": "b9af03ba8274ee51fd62b2379a4e981d1cda4b6aa62d7d79f83b297e3aa6488d"
+}

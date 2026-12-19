@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into price_list_items (supplier_id, price_list_id, product_id, min_qty, price_excl_vat_cents) values ($1, $2, $3, $4, $5)\n         on conflict (price_list_id, product_id, min_qty) do update set price_excl_vat_cents = excluded.price_excl_vat_cents",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid",
+        "Int4",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ee4ae953aa7b36cce0bd95e3e566cb2301052685cf839f67ae6b5be557a147e2"
+}

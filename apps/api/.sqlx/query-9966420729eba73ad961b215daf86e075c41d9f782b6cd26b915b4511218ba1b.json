@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update suppliers set trading_name = coalesce($1, trading_name), vat_number = coalesce($2, vat_number),\n           address = coalesce($3, address), settings = settings || $4 where id = current_supplier_id()",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9966420729eba73ad961b215daf86e075c41d9f782b6cd26b915b4511218ba1b"
+}

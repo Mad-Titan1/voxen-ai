@@ -1,0 +1,152 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select a.id, a.account_code, a.business_name, r.name as \"route_name?\", pl.name as \"price_list_name?\",\n                  a.payment_type, a.credit_limit_cents, a.balance_cents, a.overdue_cents, a.status,\n                  (select count(*) from customer_contacts c where c.customer_account_id = a.id) as \"contacts!\",\n                  (select max(o.created_at) from orders o where o.customer_account_id = a.id and o.status <> 'draft') as \"last_order_at?\"\n           from customer_accounts a left join routes r on r.id = a.route_id left join price_lists pl on pl.id = a.price_list_id\n           where $1::text is null or lower(a.business_name) like $1 or lower(a.account_code) like $1\n              or exists (select 1 from customer_contacts c where c.customer_account_id = a.id\n                         and (lower(c.name) like $1 or c.phone_e164 like $1))\n           order by a.business_name limit $2 offset $3",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "account_code",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "account_code"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "business_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "business_name"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "route_name?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "routes",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "price_list_name?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "price_lists",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "payment_type",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "payment_type"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "credit_limit_cents",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "credit_limit_cents"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "balance_cents",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "balance_cents"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "overdue_cents",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "overdue_cents"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "status",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "status"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "contacts!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 11,
+        "name": "last_order_at?",
+        "type_info": "Timestamptz",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      null,
+      null
+    ]
+  },
+  "hash": "e40748b4f5b6839b04e7e623d85738d244366cb2c86d32a8060cb65f45d6ece5"
+}

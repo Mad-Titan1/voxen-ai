@@ -1,0 +1,5481 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Voxen API",
+    "description": "axum HTTP API: health, agent tools, dashboard routes, OpenAPI.",
+    "license": {
+      "name": ""
+    },
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/agent/v1/calls/start": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "agent_start_call",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartCallReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StartCallRes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/v1/calls/{id}/end": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "agent_end_call",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EndCallReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkRes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/v1/calls/{id}/turns": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "agent_log_turn",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TurnReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkRes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/v1/customers/{id}/usual": {
+      "get": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "agent_usual_order",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UsualRes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/v1/identify": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "agent_identify",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IdentifyReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IdentifyRes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/v1/orders": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "agent_create_order",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateOrderReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CreateOrderRes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/v1/orders/{id}/lines": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "agent_add_line",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AddLineReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LineRes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/v1/orders/{id}/lines/{line_id}": {
+      "delete": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "agent_remove_line",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "line_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummaryRes"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "agent_update_line",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "line_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateLineReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummaryRes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/v1/orders/{id}/submit": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "agent_submit_order",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubmitRes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/v1/orders/{id}/summary": {
+      "get": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "agent_order_summary",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SummaryRes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/agent/v1/products/search": {
+      "post": {
+        "tags": [
+          "agent"
+        ],
+        "operationId": "agent_search_products",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SearchReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SearchRes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calls": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Calls, newest first.",
+        "operationId": "dashboard_list_calls",
+        "parameters": [
+          {
+            "name": "outcome",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "flagged",
+            "in": "query",
+            "description": "Only calls the QA review flagged.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CallList"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calls/{id}": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "One call: summary, transcript (English with the original language) and linked order.",
+        "operationId": "dashboard_call_detail",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CallDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/calls/{id}/recording": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "The call recording (audio). Local files in development; cloud storage links in production.",
+        "operationId": "dashboard_call_recording",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "audio/ogg": {}
+            }
+          },
+          "404": {}
+        }
+      }
+    },
+    "/api/v1/contacts/{id}": {
+      "put": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Changes a contact.",
+        "operationId": "dashboard_update_contact",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContactReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {}
+        }
+      },
+      "delete": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Removes a contact (their past orders and calls stay).",
+        "operationId": "dashboard_delete_contact",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {}
+        }
+      }
+    },
+    "/api/v1/customers": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Customer accounts, A to Z. Searches name, account code, contact names and phones.",
+        "operationId": "dashboard_list_customers",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerList"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Adds a customer account (on the default price list).",
+        "operationId": "dashboard_create_customer",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewCustomerReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerFull"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/customers/{id}": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Account details, contacts, usual order, and order and call history.",
+        "operationId": "dashboard_customer_detail",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerFull"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Changes account details. Credit limits and payment terms need the accounts or owner role.",
+        "operationId": "dashboard_update_customer",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CustomerPatchReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerFull"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/customers/{id}/contacts": {
+      "post": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Adds a person who may call in for this account.",
+        "operationId": "dashboard_add_contact",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ContactReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CustomerFull"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orders": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Orders, newest first.",
+        "operationId": "dashboard_list_orders",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "description": "A status, or \"attention\" for everything that needs a person.",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderList"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Starts an order typed in by staff (for example taken on a normal phone).",
+        "operationId": "dashboard_create_order",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewOrderReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orders/import-fallback": {
+      "post": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Imports orders the voice agent saved to a file while the API was down. Safe to run twice.",
+        "operationId": "dashboard_import_fallback",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportRes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{id}": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "One order with lines, holds and messages.",
+        "operationId": "dashboard_order_detail",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{id}/actions": {
+      "post": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Moves an order on: confirm, release a hold, mark picked or dispatched, cancel, or (re)send the confirmation.",
+        "operationId": "dashboard_order_action",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ActionReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderDetail"
+                }
+              }
+            }
+          },
+          "409": {}
+        }
+      }
+    },
+    "/api/v1/orders/{id}/lines": {
+      "post": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Adds a line at the customer's price. Staff may add more than the stock on hand.",
+        "operationId": "dashboard_add_line",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StaffLineReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{id}/lines/{line_id}": {
+      "delete": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Removes a line.",
+        "operationId": "dashboard_remove_line",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "line_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderDetail"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Changes a line's quantity (and its price tier).",
+        "operationId": "dashboard_update_line",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "line_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QtyReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrderDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/orders/{id}/picking-slip.pdf": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Picking slip as a PDF, for the warehouse.",
+        "operationId": "dashboard_picking_slip",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/pdf": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/products": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "The catalogue with stock and default price. Searches code, name, brand and spoken names.",
+        "operationId": "dashboard_list_products",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "all",
+            "in": "query",
+            "description": "Include products that are switched off.",
+            "required": false,
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductList"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Adds a product.",
+        "operationId": "dashboard_create_product",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NewProductReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductFull"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/products/{id}": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "One product: prices per list, stock, spoken names and substitutes.",
+        "operationId": "dashboard_product_detail",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductFull"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Changes a product's details or switches it on/off.",
+        "operationId": "dashboard_update_product",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProductPatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductFull"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/products/{id}/prices": {
+      "put": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Sets a price (excl. VAT) on a price list, for a quantity tier.",
+        "operationId": "dashboard_set_price",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PriceReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductFull"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/products/{id}/prices/delete": {
+      "post": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Removes a price tier.",
+        "operationId": "dashboard_delete_price",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PriceKey"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductFull"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/products/{id}/spoken-names": {
+      "post": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Adds a way callers say this product (approved straight away).",
+        "operationId": "dashboard_add_spoken_name",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpokenNameReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductFull"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/products/{id}/stock": {
+      "put": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Sets stock on hand (until it syncs from accounting).",
+        "operationId": "dashboard_set_stock",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StockReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductFull"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/products/{id}/substitutes": {
+      "post": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Adds a product the agent may offer when this one is out of stock.",
+        "operationId": "dashboard_add_substitute",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubstituteReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductFull"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reports": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Calls, orders, value, suggestion take-up, lost sales and callbacks for a date range.",
+        "operationId": "dashboard_report",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "description": "YYYY-MM-DD (South African time). Default: 30 days ago.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "description": "YYYY-MM-DD, inclusive. Default: today.",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Report"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/reports/monthly.csv": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Every order line of a month as CSV, for Excel or the accountant.",
+        "operationId": "dashboard_monthly_csv",
+        "parameters": [
+          {
+            "name": "month",
+            "in": "query",
+            "description": "YYYY-MM",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/csv": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/routes": {
+      "post": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Adds a delivery route with its days and cut-offs.",
+        "operationId": "dashboard_create_route",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RouteReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/routes/{id}": {
+      "put": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Renames a route and replaces its days.",
+        "operationId": "dashboard_update_route",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RouteReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsOut"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Deletes a route (its customers end up with no route).",
+        "operationId": "dashboard_delete_route",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/settings": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Everything on the Settings screen.",
+        "operationId": "dashboard_get_settings",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsOut"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Changes business details and agent settings (owner only).",
+        "operationId": "dashboard_update_settings",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SettingsPatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/specials": {
+      "post": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Adds a special.",
+        "operationId": "dashboard_create_special",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpecialReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/specials/{id}": {
+      "delete": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Deletes a special.",
+        "operationId": "dashboard_delete_special",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SettingsOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/spoken-names": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Learned names waiting for approval, across all products.",
+        "operationId": "dashboard_pending_spoken_names",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/SpokenNameRow"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/spoken-names/{id}": {
+      "delete": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Deletes a spoken name.",
+        "operationId": "dashboard_delete_spoken_name",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {}
+        }
+      },
+      "patch": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Approves (or un-approves) a spoken name. Only approved names are used in calls.",
+        "operationId": "dashboard_approve_spoken_name",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ApproveReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {}
+        }
+      }
+    },
+    "/api/v1/substitutes/{id}": {
+      "delete": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Removes a substitute.",
+        "operationId": "dashboard_delete_substitute",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {}
+        }
+      }
+    },
+    "/api/v1/tasks": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Work waiting for staff: callbacks, holds, change requests, messages.",
+        "operationId": "dashboard_list_tasks",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "description": "open (default), done or cancelled",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TaskRow"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/tasks/{id}": {
+      "patch": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Marks a task done (or reopens it).",
+        "operationId": "dashboard_update_task",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TaskUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {}
+        }
+      }
+    },
+    "/api/v1/team": {
+      "post": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Adds a team member and emails them a sign-in link (valid 7 days).",
+        "operationId": "dashboard_invite_member",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InviteReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InviteRes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/team/{user_id}": {
+      "delete": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Removes someone from the team and signs them out.",
+        "operationId": "dashboard_remove_member",
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TeamMember"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Changes someone's role.",
+        "operationId": "dashboard_change_role",
+        "parameters": [
+          {
+            "name": "user_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoleReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/TeamMember"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/test-call": {
+      "post": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "\"Call me now\": the agent phones you so you can hear it. Needs a LiveKit SIP trunk.",
+        "operationId": "dashboard_test_call",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TestCallRes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/today": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Numbers for the home screen, for today in South African time.",
+        "operationId": "dashboard_today",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Today"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Ends this session.",
+        "operationId": "auth_logout",
+        "responses": {
+          "200": {}
+        }
+      }
+    },
+    "/auth/magic-link": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Emails a one-time sign-in link (valid 15 minutes).",
+        "operationId": "auth_magic_link",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MagicLinkReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MagicLinkRes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "The signed-in person, their businesses and what sign-in step is still needed.",
+        "operationId": "auth_me",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Me"
+                }
+              }
+            }
+          },
+          "401": {}
+        }
+      }
+    },
+    "/auth/second-factor": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Checks the authenticator code after the email link.",
+        "operationId": "auth_second_factor",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CodeReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Me"
+                }
+              }
+            }
+          },
+          "401": {}
+        }
+      }
+    },
+    "/auth/switch-supplier": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Switches which business the dashboard shows (people in more than one, and admins).",
+        "operationId": "auth_switch_supplier",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SwitchReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Me"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/totp/enable": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Turns two-step sign-in on once the first code is right. Signs out other sessions.",
+        "operationId": "auth_totp_enable",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CodeReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Me"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/totp/setup": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Starts two-step sign-in setup: a new secret for the authenticator app.",
+        "operationId": "auth_totp_setup",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TotpSetupRes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/auth/verify": {
+      "post": {
+        "tags": [
+          "auth"
+        ],
+        "summary": "Uses the link from the email and starts a session (sets the cookie).",
+        "operationId": "auth_verify",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VerifyReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Me"
+                }
+              }
+            }
+          },
+          "401": {}
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [],
+        "summary": "Liveness and database check.",
+        "operationId": "api_health",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ActionReq": {
+        "type": "object",
+        "required": [
+          "action"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "description": "One of the order's `actions`."
+          },
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "AddLineReq": {
+        "type": "object",
+        "required": [
+          "product_id",
+          "qty"
+        ],
+        "properties": {
+          "match_confidence": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "float"
+          },
+          "product_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "qty": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "spoken | usual | suggestion | special"
+          },
+          "spoken_text": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the caller said, kept for QA."
+          }
+        }
+      },
+      "ApproveReq": {
+        "type": "object",
+        "required": [
+          "approved"
+        ],
+        "properties": {
+          "approved": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CallDetail": {
+        "type": "object",
+        "required": [
+          "call",
+          "turns",
+          "has_recording"
+        ],
+        "properties": {
+          "call": {
+            "$ref": "#/components/schemas/CallRow"
+          },
+          "has_recording": {
+            "type": "boolean",
+            "description": "A recording can be played from `/api/v1/calls/{id}/recording`."
+          },
+          "turns": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TurnRow"
+            }
+          }
+        }
+      },
+      "CallList": {
+        "type": "object",
+        "required": [
+          "calls",
+          "total"
+        ],
+        "properties": {
+          "calls": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CallRow"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "CallRow": {
+        "type": "object",
+        "required": [
+          "id",
+          "started_at",
+          "qa_flagged"
+        ],
+        "properties": {
+          "customer_account_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "customer_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "duration_s": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "from_e164": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "language_detected": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "order_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "outcome": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "qa_flagged": {
+            "type": "boolean"
+          },
+          "started_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "summary": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "CodeReq": {
+        "type": "object",
+        "required": [
+          "code"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          }
+        }
+      },
+      "ContactReq": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "can_hear_balance": {
+            "type": "boolean"
+          },
+          "can_order": {
+            "type": "boolean"
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "name": {
+            "type": "string"
+          },
+          "phone": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Any South African format, e.g. 082 123 4567."
+          },
+          "preferred_language": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "en-ZA | af-ZA | zu-ZA"
+          },
+          "whatsapp_opt_in": {
+            "type": "boolean"
+          }
+        }
+      },
+      "ContactRow": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "whatsapp_opt_in",
+          "can_order",
+          "can_hear_balance",
+          "preferred_language"
+        ],
+        "properties": {
+          "can_hear_balance": {
+            "type": "boolean"
+          },
+          "can_order": {
+            "type": "boolean"
+          },
+          "email": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "phone_e164": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "preferred_language": {
+            "type": "string"
+          },
+          "whatsapp_opt_in": {
+            "type": "boolean"
+          }
+        }
+      },
+      "CreateOrderReq": {
+        "type": "object",
+        "required": [
+          "verified"
+        ],
+        "properties": {
+          "call_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "contact_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "customer_account_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "verified": {
+            "type": "boolean",
+            "description": "From `identify`. Unverified orders are held for staff to check."
+          }
+        }
+      },
+      "CreateOrderRes": {
+        "type": "object",
+        "required": [
+          "order_id"
+        ],
+        "properties": {
+          "order_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "CustomerDetail": {
+        "type": "object",
+        "required": [
+          "id",
+          "account_code",
+          "business_name",
+          "credit_limit_cents",
+          "balance_cents",
+          "overdue_cents",
+          "payment_type",
+          "status"
+        ],
+        "properties": {
+          "account_code": {
+            "type": "string"
+          },
+          "balance_cents": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "billing_address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "business_name": {
+            "type": "string"
+          },
+          "credit_limit_cents": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "delivery_address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "external_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "overdue_cents": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "payment_type": {
+            "type": "string"
+          },
+          "price_list_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "price_list_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "route_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "route_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "terms": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "vat_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "CustomerFull": {
+        "type": "object",
+        "required": [
+          "customer",
+          "contacts",
+          "usual",
+          "orders",
+          "calls"
+        ],
+        "properties": {
+          "calls": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CallRow"
+            }
+          },
+          "contacts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ContactRow"
+            }
+          },
+          "customer": {
+            "$ref": "#/components/schemas/CustomerDetail"
+          },
+          "orders": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderRow"
+            }
+          },
+          "usual": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UsualLine"
+            }
+          }
+        }
+      },
+      "CustomerList": {
+        "type": "object",
+        "required": [
+          "customers",
+          "total"
+        ],
+        "properties": {
+          "customers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomerRow"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "CustomerPatchReq": {
+        "type": "object",
+        "properties": {
+          "billing_address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "business_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "credit_limit_cents": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "delivery_address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "payment_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "account | cod"
+          },
+          "price_list_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "route_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "active | on_hold | closed"
+          },
+          "terms": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "vat_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "CustomerRow": {
+        "type": "object",
+        "required": [
+          "id",
+          "account_code",
+          "business_name",
+          "payment_type",
+          "credit_limit_cents",
+          "balance_cents",
+          "overdue_cents",
+          "status",
+          "contacts"
+        ],
+        "properties": {
+          "account_code": {
+            "type": "string"
+          },
+          "balance_cents": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "business_name": {
+            "type": "string"
+          },
+          "contacts": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "credit_limit_cents": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "last_order_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "overdue_cents": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "payment_type": {
+            "type": "string"
+          },
+          "price_list_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "route_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "DayRow": {
+        "type": "object",
+        "required": [
+          "day",
+          "calls",
+          "orders",
+          "order_value_cents"
+        ],
+        "properties": {
+          "calls": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "day": {
+            "type": "string",
+            "format": "date"
+          },
+          "order_value_cents": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "orders": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "EndCallReq": {
+        "type": "object",
+        "required": [
+          "outcome"
+        ],
+        "properties": {
+          "language": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "outcome": {
+            "type": "string",
+            "description": "order | enquiry | message | transfer | abandoned"
+          },
+          "summary": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "Health": {
+        "type": "object",
+        "required": [
+          "status",
+          "app",
+          "version",
+          "database"
+        ],
+        "properties": {
+          "app": {
+            "type": "string"
+          },
+          "database": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "description": "\"ok\" when the API and database are both up."
+          },
+          "version": {
+            "type": "string"
+          }
+        }
+      },
+      "HoldRow": {
+        "type": "object",
+        "required": [
+          "id",
+          "reason",
+          "created_at"
+        ],
+        "properties": {
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "resolved_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        }
+      },
+      "IdentifyReq": {
+        "type": "object",
+        "required": [
+          "call_id"
+        ],
+        "properties": {
+          "account_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "call_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "from_e164": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "IdentifyRes": {
+        "type": "object",
+        "required": [
+          "found",
+          "verified",
+          "say"
+        ],
+        "properties": {
+          "business_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "contact_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "contact_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "customer_account_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "found": {
+            "type": "boolean"
+          },
+          "preferred_language": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "say": {
+            "type": "string"
+          },
+          "verified": {
+            "type": "boolean",
+            "description": "True when the phone number belongs to a contact on the account."
+          }
+        }
+      },
+      "ImportReq": {
+        "type": "object",
+        "required": [
+          "jsonl"
+        ],
+        "properties": {
+          "jsonl": {
+            "type": "string",
+            "description": "Contents of a `.fallback-orders/YYYY-MM-DD.jsonl` file from the voice agent."
+          }
+        }
+      },
+      "ImportRes": {
+        "type": "object",
+        "required": [
+          "created",
+          "skipped"
+        ],
+        "properties": {
+          "created": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "References of orders created (on hold for staff to check)."
+          },
+          "skipped": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "One line per record or item that was skipped, with why."
+          }
+        }
+      },
+      "Integrations": {
+        "type": "object",
+        "required": [
+          "whatsapp",
+          "email",
+          "google_sign_in",
+          "accounting"
+        ],
+        "properties": {
+          "accounting": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            },
+            "description": "Accounting connections (phase 7)."
+          },
+          "email": {
+            "type": "string",
+            "description": "\"resend\" or \"fake\""
+          },
+          "google_sign_in": {
+            "type": "boolean"
+          },
+          "whatsapp": {
+            "type": "string",
+            "description": "\"meta\" or \"fake\""
+          }
+        }
+      },
+      "InviteReq": {
+        "type": "object",
+        "required": [
+          "email",
+          "role"
+        ],
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "role": {
+            "type": "string",
+            "description": "owner | sales | dispatch | accounts"
+          }
+        }
+      },
+      "InviteRes": {
+        "type": "object",
+        "required": [
+          "team"
+        ],
+        "properties": {
+          "dev_link": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Development only: the invite link (when email isn't set up)."
+          },
+          "team": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TeamMember"
+            }
+          }
+        }
+      },
+      "LineRes": {
+        "type": "object",
+        "required": [
+          "added",
+          "description",
+          "qty",
+          "unit_price_excl_vat_cents",
+          "line_total_excl_vat_cents",
+          "in_stock",
+          "substitutes",
+          "order_total_incl_vat_cents",
+          "say"
+        ],
+        "properties": {
+          "added": {
+            "type": "boolean"
+          },
+          "description": {
+            "type": "string"
+          },
+          "in_stock": {
+            "type": "boolean"
+          },
+          "line_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "line_total_excl_vat_cents": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "order_total_incl_vat_cents": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "qty": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "say": {
+            "type": "string"
+          },
+          "special_applied": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "substitutes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Substitute"
+            }
+          },
+          "unit_price_excl_vat_cents": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "MagicLinkReq": {
+        "type": "object",
+        "required": [
+          "email"
+        ],
+        "properties": {
+          "email": {
+            "type": "string"
+          }
+        }
+      },
+      "MagicLinkRes": {
+        "type": "object",
+        "required": [
+          "sent"
+        ],
+        "properties": {
+          "dev_link": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Development only (no email keys): the link, so you can sign in without email."
+          },
+          "sent": {
+            "type": "boolean",
+            "description": "Always true, whether or not the email exists, so nobody can probe for accounts."
+          }
+        }
+      },
+      "Me": {
+        "type": "object",
+        "required": [
+          "user_id",
+          "email",
+          "is_platform_admin",
+          "totp_enabled",
+          "needs_second_factor",
+          "must_setup_2fa",
+          "suppliers"
+        ],
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "is_platform_admin": {
+            "type": "boolean"
+          },
+          "must_setup_2fa": {
+            "type": "boolean",
+            "description": "An owner or admin who must set up two-step sign-in before using the dashboard."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "needs_second_factor": {
+            "type": "boolean",
+            "description": "The authenticator code is still needed for this session."
+          },
+          "supplier": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SupplierAccess"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "suppliers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SupplierAccess"
+            }
+          },
+          "totp_enabled": {
+            "type": "boolean"
+          },
+          "user_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "MessageRow": {
+        "type": "object",
+        "required": [
+          "id",
+          "channel",
+          "direction",
+          "to",
+          "status",
+          "created_at"
+        ],
+        "properties": {
+          "body": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "channel": {
+            "type": "string"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "direction": {
+            "type": "string"
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "status": {
+            "type": "string"
+          },
+          "template": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "to": {
+            "type": "string"
+          }
+        }
+      },
+      "NamedRow": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "is_default"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "is_default": {
+            "type": "boolean"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "NewCustomerReq": {
+        "type": "object",
+        "required": [
+          "account_code",
+          "business_name"
+        ],
+        "properties": {
+          "account_code": {
+            "type": "string"
+          },
+          "business_name": {
+            "type": "string"
+          },
+          "payment_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "account (default) or cod"
+          }
+        }
+      },
+      "NewOrderReq": {
+        "type": "object",
+        "required": [
+          "customer_account_id"
+        ],
+        "properties": {
+          "contact_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "customer_account_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "NewProductReq": {
+        "type": "object",
+        "required": [
+          "sku",
+          "description"
+        ],
+        "properties": {
+          "brand": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "pack_size": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "price_excl_vat_cents": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Price on the default list, excl. VAT, in cents."
+          },
+          "sku": {
+            "type": "string"
+          }
+        }
+      },
+      "OkRes": {
+        "type": "object",
+        "required": [
+          "ok"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        }
+      },
+      "OrderDetail": {
+        "type": "object",
+        "required": [
+          "order",
+          "reference",
+          "lines",
+          "holds",
+          "messages",
+          "editable",
+          "actions"
+        ],
+        "properties": {
+          "actions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Buttons to show: confirm, send_for_confirmation, resend_confirmation, release_hold,\nmark_picked, mark_dispatched, cancel."
+          },
+          "editable": {
+            "type": "boolean",
+            "description": "Lines can be added, changed or removed."
+          },
+          "holds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/HoldRow"
+            }
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderLineRow"
+            }
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MessageRow"
+            }
+          },
+          "order": {
+            "$ref": "#/components/schemas/OrderHead"
+          },
+          "reference": {
+            "type": "string",
+            "description": "e.g. VX-00042"
+          }
+        }
+      },
+      "OrderHead": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "subtotal_cents",
+          "vat_cents",
+          "total_cents",
+          "verified_caller",
+          "created_at"
+        ],
+        "properties": {
+          "account_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "call_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "confirmed_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "confirmed_via": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "contact_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "contact_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "contact_phone": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "customer_account_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "customer_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "delivery_address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "delivery_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "dispatched_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "external_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "hold_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "order_number": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "status": {
+            "type": "string"
+          },
+          "subtotal_cents": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "total_cents": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "vat_cents": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "verified_caller": {
+            "type": "boolean"
+          }
+        }
+      },
+      "OrderLineRow": {
+        "type": "object",
+        "required": [
+          "id",
+          "product_id",
+          "sku",
+          "description",
+          "qty",
+          "unit_price_excl_vat_cents",
+          "vat_rate_bp",
+          "line_total_cents",
+          "source",
+          "unclear"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "line_total_cents": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "match_confidence": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "float"
+          },
+          "pack_size": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "product_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "qty": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "spoken_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "unclear": {
+            "type": "boolean",
+            "description": "Below 0.8 the agent wasn't sure: worth a look."
+          },
+          "unit_price_excl_vat_cents": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "vat_rate_bp": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "OrderList": {
+        "type": "object",
+        "required": [
+          "orders",
+          "total"
+        ],
+        "properties": {
+          "orders": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OrderRow"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "OrderRow": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "total_cents",
+          "line_count",
+          "created_at",
+          "needs_attention"
+        ],
+        "properties": {
+          "account_code": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "customer_account_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "customer_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "delivery_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "hold_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "line_count": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "needs_attention": {
+            "type": "boolean",
+            "description": "Red/amber in the list: on hold, unverified, or unconfirmed for 2 hours."
+          },
+          "order_number": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "status": {
+            "type": "string"
+          },
+          "total_cents": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "PriceKey": {
+        "type": "object",
+        "required": [
+          "price_list_id",
+          "min_qty"
+        ],
+        "properties": {
+          "min_qty": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "price_list_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "PriceReq": {
+        "type": "object",
+        "required": [
+          "price_list_id",
+          "min_qty",
+          "price_excl_vat_cents"
+        ],
+        "properties": {
+          "min_qty": {
+            "type": "integer",
+            "format": "int32",
+            "description": "Tier starts at this quantity (1 for the normal price)."
+          },
+          "price_excl_vat_cents": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "price_list_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "PriceRow": {
+        "type": "object",
+        "required": [
+          "price_list_id",
+          "price_list_name",
+          "min_qty",
+          "price_excl_vat_cents"
+        ],
+        "properties": {
+          "min_qty": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "price_excl_vat_cents": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "price_list_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "price_list_name": {
+            "type": "string"
+          }
+        }
+      },
+      "ProductFull": {
+        "type": "object",
+        "required": [
+          "product",
+          "prices",
+          "price_lists",
+          "stock",
+          "spoken_names",
+          "substitutes"
+        ],
+        "properties": {
+          "price_lists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NamedRow"
+            }
+          },
+          "prices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PriceRow"
+            }
+          },
+          "product": {
+            "$ref": "#/components/schemas/ProductRow"
+          },
+          "spoken_names": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpokenNameRow"
+            }
+          },
+          "stock": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StockRow"
+            }
+          },
+          "substitutes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubstituteRow"
+            }
+          }
+        }
+      },
+      "ProductList": {
+        "type": "object",
+        "required": [
+          "products",
+          "total"
+        ],
+        "properties": {
+          "products": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductRow"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "ProductPatch": {
+        "type": "object",
+        "properties": {
+          "active": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Switched-off products can't be ordered."
+          },
+          "brand": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pack_size": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "ProductRow": {
+        "type": "object",
+        "required": [
+          "id",
+          "sku",
+          "description",
+          "active",
+          "available",
+          "pending_names"
+        ],
+        "properties": {
+          "active": {
+            "type": "boolean"
+          },
+          "available": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "brand": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "pack_size": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "pending_names": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "price_excl_vat_cents": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Default price list, lowest quantity tier."
+          },
+          "sku": {
+            "type": "string"
+          }
+        }
+      },
+      "QtyReq": {
+        "type": "object",
+        "required": [
+          "qty"
+        ],
+        "properties": {
+          "qty": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "Report": {
+        "type": "object",
+        "required": [
+          "from",
+          "to",
+          "totals",
+          "days",
+          "top_products"
+        ],
+        "properties": {
+          "days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DayRow"
+            }
+          },
+          "from": {
+            "type": "string",
+            "format": "date"
+          },
+          "to": {
+            "type": "string",
+            "format": "date"
+          },
+          "top_products": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TopProduct"
+            }
+          },
+          "totals": {
+            "$ref": "#/components/schemas/ReportTotals"
+          }
+        }
+      },
+      "ReportTotals": {
+        "type": "object",
+        "required": [
+          "calls",
+          "call_minutes",
+          "orders",
+          "order_value_cents",
+          "average_order_cents",
+          "suggestion_lines",
+          "suggestion_value_cents",
+          "lost_sales",
+          "lost_sales_value_cents",
+          "callbacks_waiting",
+          "calls_english",
+          "calls_afrikaans",
+          "calls_isizulu"
+        ],
+        "properties": {
+          "average_order_cents": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "call_minutes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "callbacks_waiting": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "calls": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "calls_afrikaans": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "calls_english": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "calls_isizulu": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "lost_sales": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Callers who wanted something we didn't have and didn't take a substitute."
+          },
+          "lost_sales_value_cents": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Lost sales valued at the default price list."
+          },
+          "order_value_cents": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "orders": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "suggestion_lines": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "suggestion_value_cents": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "RoleReq": {
+        "type": "object",
+        "required": [
+          "role"
+        ],
+        "properties": {
+          "role": {
+            "type": "string"
+          }
+        }
+      },
+      "RouteDayIn": {
+        "type": "object",
+        "required": [
+          "weekday",
+          "cut_off_time"
+        ],
+        "properties": {
+          "cut_off_time": {
+            "type": "string",
+            "description": "\"14:00\" on the day before delivery."
+          },
+          "weekday": {
+            "type": "integer",
+            "format": "int32",
+            "description": "ISO weekday, 1 = Monday."
+          }
+        }
+      },
+      "RouteDayRow": {
+        "type": "object",
+        "required": [
+          "route_id",
+          "weekday",
+          "cut_off_time"
+        ],
+        "properties": {
+          "cut_off_time": {
+            "type": "string",
+            "description": "On the day before delivery."
+          },
+          "route_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "weekday": {
+            "type": "integer",
+            "format": "int32",
+            "description": "ISO weekday: 1 = Monday."
+          }
+        }
+      },
+      "RouteOut": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "days"
+        ],
+        "properties": {
+          "days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RouteDayRow"
+            }
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "RouteReq": {
+        "type": "object",
+        "required": [
+          "name",
+          "days"
+        ],
+        "properties": {
+          "days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RouteDayIn"
+            }
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "SearchHit": {
+        "type": "object",
+        "required": [
+          "product_id",
+          "sku",
+          "description",
+          "confidence"
+        ],
+        "properties": {
+          "confidence": {
+            "type": "number",
+            "format": "float"
+          },
+          "description": {
+            "type": "string"
+          },
+          "pack_size": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "product_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sku": {
+            "type": "string"
+          }
+        }
+      },
+      "SearchReq": {
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "properties": {
+          "customer_account_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "query": {
+            "type": "string",
+            "description": "What the caller said, e.g. \"coke two litre\"."
+          }
+        }
+      },
+      "SearchRes": {
+        "type": "object",
+        "required": [
+          "confident",
+          "matches",
+          "say"
+        ],
+        "properties": {
+          "confident": {
+            "type": "boolean",
+            "description": "True only when the top match is clear enough to use without asking."
+          },
+          "matches": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SearchHit"
+            }
+          },
+          "say": {
+            "type": "string"
+          }
+        }
+      },
+      "SettingsOut": {
+        "type": "object",
+        "required": [
+          "supplier",
+          "routes",
+          "price_lists",
+          "specials",
+          "team",
+          "integrations",
+          "can_edit"
+        ],
+        "properties": {
+          "can_edit": {
+            "type": "boolean",
+            "description": "What the signed-in person may change here."
+          },
+          "integrations": {
+            "$ref": "#/components/schemas/Integrations"
+          },
+          "price_lists": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NamedRow"
+            }
+          },
+          "routes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RouteOut"
+            }
+          },
+          "specials": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpecialRow"
+            }
+          },
+          "supplier": {
+            "$ref": "#/components/schemas/SupplierRow"
+          },
+          "team": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TeamMember"
+            }
+          }
+        }
+      },
+      "SettingsPatch": {
+        "type": "object",
+        "description": "Settings the dashboard can change. Unknown keys are refused.",
+        "properties": {
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "alert_emails": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "alert_whatsapp": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "closed_dates": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Dates the business is closed, YYYY-MM-DD."
+          },
+          "greeting": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the agent says first (the AI and recording notice is always added)."
+          },
+          "hours": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "description": "{\"mon_fri\": [\"07:00\",\"17:00\"], \"sat\": [\"08:00\",\"13:00\"], \"sun\": null}",
+            "additionalProperties": {
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": "string"
+              }
+            },
+            "propertyNames": {
+              "type": "string"
+            }
+          },
+          "languages": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "large_order_cents": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "min_order_cents": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "recording_retention_days": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Days to keep call recordings: 30 to 365."
+          },
+          "trading_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "transfer_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "vat_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "SpecialReq": {
+        "type": "object",
+        "required": [
+          "product_id",
+          "discount_type",
+          "value",
+          "starts_at",
+          "ends_at"
+        ],
+        "properties": {
+          "discount_type": {
+            "type": "string",
+            "description": "percent_off_bp (1000 = 10%) | amount_off_cents | fixed_price_cents"
+          },
+          "ends_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "pitch_text": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What the agent may say, e.g. \"Joko tea is R10 off a box this week\"."
+          },
+          "product_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "starts_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "value": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "SpecialRow": {
+        "type": "object",
+        "required": [
+          "id",
+          "product_id",
+          "sku",
+          "description",
+          "discount_type",
+          "value",
+          "starts_at",
+          "ends_at",
+          "active_now"
+        ],
+        "properties": {
+          "active_now": {
+            "type": "boolean"
+          },
+          "description": {
+            "type": "string"
+          },
+          "discount_type": {
+            "type": "string",
+            "description": "percent_off_bp | amount_off_cents | fixed_price_cents"
+          },
+          "ends_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "pitch_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "product_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "starts_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "value": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "SpokenNameReq": {
+        "type": "object",
+        "required": [
+          "phrase",
+          "language"
+        ],
+        "properties": {
+          "language": {
+            "type": "string",
+            "description": "en-ZA | af-ZA | zu-ZA"
+          },
+          "phrase": {
+            "type": "string",
+            "description": "How callers say it, e.g. \"coke two litre\"."
+          }
+        }
+      },
+      "SpokenNameRow": {
+        "type": "object",
+        "required": [
+          "id",
+          "product_id",
+          "sku",
+          "description",
+          "phrase",
+          "language",
+          "source",
+          "approved",
+          "created_at"
+        ],
+        "properties": {
+          "approved": {
+            "type": "boolean"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "description": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "language": {
+            "type": "string"
+          },
+          "phrase": {
+            "type": "string"
+          },
+          "product_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      },
+      "StaffLineReq": {
+        "type": "object",
+        "required": [
+          "product_id",
+          "qty"
+        ],
+        "properties": {
+          "product_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "qty": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "StartCallReq": {
+        "type": "object",
+        "required": [
+          "to_e164"
+        ],
+        "properties": {
+          "from_e164": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "to_e164": {
+            "type": "string",
+            "description": "The number the caller dialled (identifies the supplier)."
+          },
+          "variant": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A/B variant label chosen by the agent (\"A\" or \"B\")."
+          }
+        }
+      },
+      "StartCallRes": {
+        "type": "object",
+        "required": [
+          "call_id",
+          "supplier_id",
+          "business_name",
+          "greeting",
+          "language"
+        ],
+        "properties": {
+          "business_name": {
+            "type": "string"
+          },
+          "call_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "greeting": {
+            "type": "string",
+            "description": "Greeting including the mandatory AI and recording disclosure, in the\ncaller's preferred language when their number is known."
+          },
+          "language": {
+            "type": "string",
+            "description": "en-ZA | af-ZA | zu-ZA"
+          },
+          "supplier_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "StockReq": {
+        "type": "object",
+        "required": [
+          "on_hand"
+        ],
+        "properties": {
+          "on_hand": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "warehouse": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "StockRow": {
+        "type": "object",
+        "required": [
+          "warehouse",
+          "on_hand",
+          "reserved"
+        ],
+        "properties": {
+          "on_hand": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "reserved": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "synced_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "warehouse": {
+            "type": "string"
+          }
+        }
+      },
+      "SubmitRes": {
+        "type": "object",
+        "required": [
+          "order_id",
+          "status",
+          "total_incl_vat_cents",
+          "say"
+        ],
+        "properties": {
+          "confirmation_channel": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "delivery_date": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "hold_reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "order_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "say": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "description": "awaiting_confirmation, or on_hold when staff must check it first."
+          },
+          "total_incl_vat_cents": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "Substitute": {
+        "type": "object",
+        "required": [
+          "product_id",
+          "description"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "product_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "SubstituteReq": {
+        "type": "object",
+        "required": [
+          "substitute_product_id"
+        ],
+        "properties": {
+          "substitute_product_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "SubstituteRow": {
+        "type": "object",
+        "required": [
+          "id",
+          "product_id",
+          "sku",
+          "description",
+          "rank"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "product_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "rank": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sku": {
+            "type": "string"
+          }
+        }
+      },
+      "SummaryLine": {
+        "type": "object",
+        "required": [
+          "line_id",
+          "sku",
+          "description",
+          "qty",
+          "unit_price_excl_vat_cents",
+          "line_total_excl_vat_cents"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "line_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "line_total_excl_vat_cents": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "qty": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "unit_price_excl_vat_cents": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "SummaryRes": {
+        "type": "object",
+        "required": [
+          "order_id",
+          "status",
+          "lines",
+          "subtotal_excl_vat_cents",
+          "vat_cents",
+          "total_incl_vat_cents",
+          "total_display",
+          "say",
+          "large_order"
+        ],
+        "properties": {
+          "large_order": {
+            "type": "boolean",
+            "description": "Above the supplier's large-order limit: hand off as a quote request."
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SummaryLine"
+            }
+          },
+          "order_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "say": {
+            "type": "string",
+            "description": "Full read-back to speak, ending with the VAT-inclusive total in words."
+          },
+          "status": {
+            "type": "string"
+          },
+          "subtotal_excl_vat_cents": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "total_display": {
+            "type": "string",
+            "description": "e.g. \"R419,73\""
+          },
+          "total_incl_vat_cents": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "vat_cents": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "SupplierAccess": {
+        "type": "object",
+        "required": [
+          "supplier_id",
+          "name",
+          "role"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "supplier_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "SupplierRow": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "plan",
+          "settings"
+        ],
+        "properties": {
+          "address": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "plan": {
+            "type": "string"
+          },
+          "settings": {
+            "type": "object"
+          },
+          "trading_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "vat_number": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "SwitchReq": {
+        "type": "object",
+        "required": [
+          "supplier_id"
+        ],
+        "properties": {
+          "supplier_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "TaskRow": {
+        "type": "object",
+        "required": [
+          "id",
+          "type",
+          "body",
+          "status",
+          "created_at"
+        ],
+        "properties": {
+          "body": {
+            "type": "string"
+          },
+          "call_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "customer_account_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "customer_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          }
+        }
+      },
+      "TaskUpdate": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "description": "open | done | cancelled"
+          }
+        }
+      },
+      "TeamMember": {
+        "type": "object",
+        "required": [
+          "user_id",
+          "email",
+          "role",
+          "totp_enabled"
+        ],
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "last_login_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "role": {
+            "type": "string"
+          },
+          "totp_enabled": {
+            "type": "boolean"
+          },
+          "user_id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "TestCallRes": {
+        "type": "object",
+        "required": [
+          "started",
+          "message"
+        ],
+        "properties": {
+          "message": {
+            "type": "string"
+          },
+          "started": {
+            "type": "boolean"
+          }
+        }
+      },
+      "Today": {
+        "type": "object",
+        "required": [
+          "calls",
+          "orders",
+          "order_value_cents",
+          "needs_attention",
+          "open_tasks",
+          "suggestion_lines",
+          "lost_sales"
+        ],
+        "properties": {
+          "calls": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "lost_sales": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "needs_attention": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Orders on hold or waiting on the customer for over 2 hours."
+          },
+          "open_tasks": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "order_value_cents": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "orders": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "suggestion_lines": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "TopProduct": {
+        "type": "object",
+        "required": [
+          "sku",
+          "description",
+          "qty",
+          "value_cents"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "qty": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "value_cents": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "TotpSetupRes": {
+        "type": "object",
+        "required": [
+          "secret",
+          "otpauth_uri"
+        ],
+        "properties": {
+          "otpauth_uri": {
+            "type": "string",
+            "description": "Show as a QR code."
+          },
+          "secret": {
+            "type": "string",
+            "description": "Type this into the authenticator app if you can't scan the QR code."
+          }
+        }
+      },
+      "TurnReq": {
+        "type": "object",
+        "required": [
+          "speaker"
+        ],
+        "properties": {
+          "language": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "latency_ms": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "Caller stopped speaking -> agent audio started, in ms."
+          },
+          "speaker": {
+            "type": "string",
+            "description": "caller | agent | tool"
+          },
+          "started_ms": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tool_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tool_payload": {}
+        }
+      },
+      "TurnRow": {
+        "type": "object",
+        "required": [
+          "speaker"
+        ],
+        "properties": {
+          "language": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "latency_ms": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "speaker": {
+            "type": "string"
+          },
+          "started_ms": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "text_english": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "text_original": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tool_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      },
+      "UpdateLineReq": {
+        "type": "object",
+        "required": [
+          "qty"
+        ],
+        "properties": {
+          "qty": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "UsualItem": {
+        "type": "object",
+        "required": [
+          "product_id",
+          "description",
+          "qty"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "product_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "qty": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "UsualLine": {
+        "type": "object",
+        "required": [
+          "product_id",
+          "description",
+          "qty"
+        ],
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "product_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "qty": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "UsualRes": {
+        "type": "object",
+        "required": [
+          "lines",
+          "say"
+        ],
+        "properties": {
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/UsualItem"
+            }
+          },
+          "say": {
+            "type": "string"
+          }
+        }
+      },
+      "VerifyReq": {
+        "type": "object",
+        "required": [
+          "token"
+        ],
+        "properties": {
+          "token": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "agent": {
+        "type": "http",
+        "scheme": "bearer"
+      },
+      "session": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "voxen_session"
+      }
+    }
+  }
+}

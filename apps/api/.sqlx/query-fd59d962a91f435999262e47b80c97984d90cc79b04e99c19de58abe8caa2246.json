@@ -1,0 +1,100 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select speaker, text_english, text_original, language, started_ms, latency_ms, tool_name\n         from call_turns where call_id = $1 order by started_ms nulls last, created_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "speaker",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "call_turns",
+            "name": "speaker"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "text_english",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "call_turns",
+            "name": "text_english"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "text_original",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "call_turns",
+            "name": "text_original"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "language",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "call_turns",
+            "name": "language"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "started_ms",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "call_turns",
+            "name": "started_ms"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "latency_ms",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "call_turns",
+            "name": "latency_ms"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "tool_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "call_turns",
+            "name": "tool_name"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "fd59d962a91f435999262e47b80c97984d90cc79b04e99c19de58abe8caa2246"
+}

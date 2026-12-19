@@ -1,0 +1,30 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into substitutions (supplier_id, product_id, substitute_product_id, rank)\n         values ($1, $2, $3, coalesce((select max(rank) + 1 from substitutions where product_id = $2), 1))\n         on conflict (product_id, substitute_product_id) do update set rank = substitutions.rank returning id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "substitutions",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "514216c08358e08f2960df23c1fc187ccffa5996612e6b3636922f6014e599c6"
+}

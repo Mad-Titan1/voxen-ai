@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into sessions (id, user_id, active_supplier, second_factor_ok, expires_at, user_agent) values ($1, $2, $3, $4, $5, $6)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Uuid",
+        "Uuid",
+        "Bool",
+        "Timestamptz",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "d24cec68c2832ee3530633aedbe27de56129c23d4cef6f08caa2c55c5c29a5b7"
+}

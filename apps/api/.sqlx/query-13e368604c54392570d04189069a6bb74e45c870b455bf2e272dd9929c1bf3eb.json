@@ -1,0 +1,45 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "with days as (\n             select generate_series(($1::timestamptz at time zone 'Africa/Johannesburg')::date, (($2::timestamptz - interval '1 second') at time zone 'Africa/Johannesburg')::date, interval '1 day')::date as day)\n           select d.day as \"day!\",\n                  (select count(*) from calls c where (c.started_at at time zone 'Africa/Johannesburg')::date = d.day) as \"calls!\",\n                  (select count(*) from orders o where (o.created_at at time zone 'Africa/Johannesburg')::date = d.day and o.status not in ('draft','cancelled')) as \"orders!\",\n                  (select coalesce(sum(o.total_cents), 0) from orders o where (o.created_at at time zone 'Africa/Johannesburg')::date = d.day and o.status not in ('draft','cancelled'))::bigint as \"order_value_cents!\"\n           from days d order by d.day",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "day!",
+        "type_info": "Date",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "calls!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "orders!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "order_value_cents!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Timestamptz",
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "13e368604c54392570d04189069a6bb74e45c870b455bf2e272dd9929c1bf3eb"
+}

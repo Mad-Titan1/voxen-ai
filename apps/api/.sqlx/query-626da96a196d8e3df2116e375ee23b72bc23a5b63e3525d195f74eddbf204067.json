@@ -1,0 +1,23 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select count(*) as \"n!\" from customer_accounts a\n           where $1::text is null or lower(a.business_name) like $1 or lower(a.account_code) like $1\n              or exists (select 1 from customer_contacts c where c.customer_account_id = a.id\n                         and (lower(c.name) like $1 or c.phone_e164 like $1))",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "n!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "626da96a196d8e3df2116e375ee23b72bc23a5b63e3525d195f74eddbf204067"
+}

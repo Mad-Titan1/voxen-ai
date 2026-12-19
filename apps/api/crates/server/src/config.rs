@@ -3,6 +3,7 @@
 
 use std::time::Duration;
 
+use integrations::crypto::Sealer;
 use integrations::email::Email;
 use integrations::whatsapp::WhatsApp;
 
@@ -22,6 +23,12 @@ pub struct Config {
     pub email: Email,
     /// How long after the WhatsApp an unconfirmed order becomes a staff task.
     pub confirmation_check_after: Duration,
+    /// Encrypts secrets at rest. `None` when ENCRYPTION_KEY is missing or bad.
+    pub sealer: Option<Sealer>,
+    pub google_client_id: Option<String>,
+    pub google_client_secret: Option<String>,
+    /// Owners and platform admins must use an authenticator app.
+    pub require_totp: bool,
 }
 
 fn env(name: &str) -> Option<String> {
@@ -52,6 +59,20 @@ impl Config {
                     .unwrap_or(120)
                     * 60,
             ),
+            sealer: env("ENCRYPTION_KEY").and_then(|k| match Sealer::from_base64(&k) {
+                Ok(s) => Some(s),
+                Err(e) => {
+                    tracing::error!("{e}");
+                    None
+                }
+            }),
+            google_client_id: env("GOOGLE_OAUTH_CLIENT_ID").or_else(|| env("GOOGLE_CLIENT_ID")),
+            google_client_secret: env("GOOGLE_OAUTH_CLIENT_SECRET")
+                .or_else(|| env("GOOGLE_CLIENT_SECRET")),
+            require_totp: env("REQUIRE_TOTP").map_or_else(
+                || env("APP_ENV").as_deref() == Some("production"),
+                |v| v == "true",
+            ),
         }
     }
 
@@ -68,12 +89,28 @@ impl Config {
             whatsapp_verify_token: "test-verify".into(),
             email: Email::Fake,
             confirmation_check_after: Duration::from_secs(7200),
+            sealer: Sealer::from_base64("AAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8=").ok(),
+            google_client_id: None,
+            google_client_secret: None,
+            require_totp: true,
         }
     }
 
     #[must_use]
     pub fn is_production(&self) -> bool {
         self.app_env == "production"
+    }
+
+    /// Sign-in links are shown on screen instead of emailed (development without email keys).
+    #[must_use]
+    pub fn show_dev_login_links(&self) -> bool {
+        self.email.is_fake() && matches!(self.app_env.as_str(), "development" | "test")
+    }
+
+    /// Cookies are marked Secure everywhere except local development.
+    #[must_use]
+    pub fn secure_cookies(&self) -> bool {
+        !matches!(self.app_env.as_str(), "development" | "test")
     }
 
     /// Lines for the startup log: which providers are real and which are fake.

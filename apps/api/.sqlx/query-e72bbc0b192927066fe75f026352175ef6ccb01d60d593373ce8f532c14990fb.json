@@ -1,0 +1,21 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update customer_contacts set name = $2, phone_e164 = $3, email = $4, whatsapp_opt_in = $5, can_order = $6,\n           can_hear_balance = $7, preferred_language = $8 where id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Bool",
+        "Bool",
+        "Bool",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "e72bbc0b192927066fe75f026352175ef6ccb01d60d593373ce8f532c14990fb"
+}

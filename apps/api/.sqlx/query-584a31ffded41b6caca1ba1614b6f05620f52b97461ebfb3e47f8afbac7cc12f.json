@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into lost_sales (supplier_id, product_id, qty, customer_account_id, order_id) values ($1, $2, $3, $4, $5)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int4",
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "584a31ffded41b6caca1ba1614b6f05620f52b97461ebfb3e47f8afbac7cc12f"
+}

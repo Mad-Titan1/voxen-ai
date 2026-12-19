@@ -909,3 +909,48 @@ pub async fn set_call_variant(
     .await?;
     Ok(())
 }
+
+/// A caller wanted more than we had. Feeds the "lost sales" report.
+///
+/// # Errors
+/// Database error.
+pub async fn record_lost_sale(
+    conn: &mut PgConnection,
+    supplier_id: Uuid,
+    product_id: Uuid,
+    qty: i32,
+    customer_account_id: Option<Uuid>,
+    order_id: Uuid,
+) -> Result<(), sqlx::Error> {
+    sqlx::query!(
+        "insert into lost_sales (supplier_id, product_id, qty, customer_account_id, order_id) values ($1, $2, $3, $4, $5)",
+        supplier_id,
+        product_id,
+        qty,
+        customer_account_id,
+        order_id
+    )
+    .execute(conn)
+    .await?;
+    Ok(())
+}
+
+/// When a substitute goes on the order, the earlier lost sale wasn't lost after all.
+///
+/// # Errors
+/// Database error.
+pub async fn mark_substitute_taken(
+    conn: &mut PgConnection,
+    order_id: Uuid,
+    added_product: Uuid,
+) -> Result<(), sqlx::Error> {
+    sqlx::query!(
+        "update lost_sales set substitute_taken = true where order_id = $1 and not substitute_taken
+           and product_id in (select product_id from substitutions where substitute_product_id = $2)",
+        order_id,
+        added_product
+    )
+    .execute(conn)
+    .await?;
+    Ok(())
+}

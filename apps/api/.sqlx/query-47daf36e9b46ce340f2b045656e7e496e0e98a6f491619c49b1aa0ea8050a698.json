@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update orders set contact_id = null where contact_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "47daf36e9b46ce340f2b045656e7e496e0e98a6f491619c49b1aa0ea8050a698"
+}

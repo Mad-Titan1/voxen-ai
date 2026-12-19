@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update lost_sales set substitute_taken = true where order_id = $1 and not substitute_taken\n           and product_id in (select product_id from substitutions where substitute_product_id = $2)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "45a5175ee2dad8693cdce65a6bd5c83cb9fcaeea5e6e131c149f29cb641c3885"
+}

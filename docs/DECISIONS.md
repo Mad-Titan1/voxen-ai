@@ -119,3 +119,22 @@ Where the build brief was open, this is what we chose and why. Newest at the bot
 37. **Order numbers**: orders get a readable reference like VX-00042 from one
     global sequence (unique per supplier, may skip numbers). Invoices get their own
     gap-free numbering in phase 7.
+38. **Dashboard talks to the API through `/backend`** (a Next.js rewrite), so the
+    session cookie is HttpOnly, SameSite=Lax and first-party, and there is no CORS.
+    State-changing requests also need the `x-requested-with: voxen` header (CSRF).
+39. **Sessions** are random tokens stored as SHA-256 hashes, 30 days, signed out
+    everywhere else when two-step sign-in is turned on. Sign-in links work once
+    and expire after 15 minutes. TOTP secrets are encrypted with `ENCRYPTION_KEY`.
+40. **Two-step sign-in is required for owners and platform admins in production**
+    (`REQUIRE_TOTP`, default on only when `APP_ENV=production`).
+41. **Roles**: owner (everything), sales (orders, contacts, product names),
+    dispatch (picking, dispatch, stock), accounts (customers, credit). Every change
+    is written to the audit log with who did it.
+42. **Dashboard screens are client-rendered** against the typed API client generated
+    from the API's OpenAPI document (`make api-types`; CI fails if it is stale).
+    Simpler than forwarding cookies through server components, and the data is
+    per-user anyway.
+43. **Staff-typed draft orders show in the order list**; agent drafts (call still
+    in progress or abandoned) don't.
+44. **500 errors never show internal details** to the browser or caller; they go to
+    the log.

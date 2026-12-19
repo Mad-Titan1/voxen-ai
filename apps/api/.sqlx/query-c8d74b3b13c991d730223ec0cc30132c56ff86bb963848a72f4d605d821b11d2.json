@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select count(*) as \"n!\" from orders o left join customer_accounts a on a.id = o.customer_account_id\n           where (o.status <> 'draft' or o.call_id is null or $1 = 'draft')\n             and ($1::text is null or o.status = $1\n                  or ($1 = 'attention' and (o.status = 'on_hold' or (o.status = 'awaiting_confirmation' and o.created_at < now() - interval '2 hours'))))\n             and ($2::text is null or lower(a.business_name) like $2 or lower(a.account_code) like $2\n                  or ('vx-' || lpad(o.order_number::text, 5, '0')) like $2)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "n!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "c8d74b3b13c991d730223ec0cc30132c56ff86bb963848a72f4d605d821b11d2"
+}

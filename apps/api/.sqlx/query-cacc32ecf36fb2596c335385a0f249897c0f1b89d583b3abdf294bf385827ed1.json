@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update users set google_sub = $2 where id = $1 and (google_sub is null or google_sub = $2)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "cacc32ecf36fb2596c335385a0f249897c0f1b89d583b3abdf294bf385827ed1"
+}

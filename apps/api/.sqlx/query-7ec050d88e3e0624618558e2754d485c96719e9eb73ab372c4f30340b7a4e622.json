@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update products set description = coalesce($2, description), pack_size = coalesce($3, pack_size),\n           brand = coalesce($4, brand), active = coalesce($5, active) where id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7ec050d88e3e0624618558e2754d485c96719e9eb73ab372c4f30340b7a4e622"
+}

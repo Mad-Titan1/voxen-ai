@@ -1,0 +1,112 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select id, name, phone_e164, email, whatsapp_opt_in, can_order, can_hear_balance, preferred_language\n         from customer_contacts where customer_account_id = $1 order by name",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "customer_contacts",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_contacts",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "phone_e164",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_contacts",
+            "name": "phone_e164"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "email",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_contacts",
+            "name": "email"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "whatsapp_opt_in",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "customer_contacts",
+            "name": "whatsapp_opt_in"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "can_order",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "customer_contacts",
+            "name": "can_order"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "can_hear_balance",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "customer_contacts",
+            "name": "can_hear_balance"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "preferred_language",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_contacts",
+            "name": "preferred_language"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "5abd8a9a08d2d5867c604d34c6cbb6a16fc57e8c28a2a4d017785d79b755d71b"
+}

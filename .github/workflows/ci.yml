@@ -27,6 +27,8 @@ jobs:
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets -- -D warnings
       - run: cargo test --workspace
+      - name: Dashboard API types match the API (run `make api-types` if this fails)
+        run: cargo run -q -p server --bin export-openapi > /tmp/openapi.json && diff -u ../dashboard/lib/api/openapi.json /tmp/openapi.json
       - name: .sqlx data is up to date
         run: cargo install sqlx-cli --version 0.9.1 --no-default-features --features postgres,rustls --locked && cargo sqlx migrate run && SQLX_OFFLINE=false cargo sqlx prepare --workspace --check -- --all-targets
 

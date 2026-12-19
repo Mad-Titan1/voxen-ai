@@ -1,0 +1,50 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select route_id, weekday, cut_off_time from route_days order by route_id, weekday",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "route_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "route_days",
+            "name": "route_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "weekday",
+        "type_info": "Int2",
+        "origin": {
+          "Table": {
+            "table": "route_days",
+            "name": "weekday"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "cut_off_time",
+        "type_info": "Time",
+        "origin": {
+          "Table": {
+            "table": "route_days",
+            "name": "cut_off_time"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "9bdad57434a5c80bdff4c2a311246d99a8973238f1d1ade71c46ae1c5925db1d"
+}

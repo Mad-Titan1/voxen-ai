@@ -1,0 +1,112 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select p.id, p.sku, p.description, p.brand, p.pack_size, p.active,\n                  coalesce((select sum(on_hand - reserved) from stock_levels s where s.product_id = p.id), 0)::bigint as \"available!\",\n                  (select i.price_excl_vat_cents from price_list_items i join price_lists l on l.id = i.price_list_id\n                    where l.is_default and i.product_id = p.id order by i.min_qty limit 1) as \"price_excl_vat_cents?\",\n                  (select count(*) from product_spoken_names n where n.product_id = p.id and not n.approved) as \"pending_names!\"\n           from products p\n           where (not $2 or p.active)\n             and ($1::text is null or lower(p.description) like $1 or lower(p.sku) like $1 or lower(coalesce(p.brand, '')) like $1\n                  or exists (select 1 from product_spoken_names n where n.product_id = p.id and lower(n.phrase) like $1))\n           order by p.sku limit $3 offset $4",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "products",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "sku",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "products",
+            "name": "sku"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "description",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "products",
+            "name": "description"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "brand",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "products",
+            "name": "brand"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "pack_size",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "products",
+            "name": "pack_size"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "active",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "products",
+            "name": "active"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "available!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 7,
+        "name": "price_excl_vat_cents?",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 8,
+        "name": "pending_names!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Bool",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      false,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "27f471efaae8b6b9adbdac6430d27ccc4bec23dcc60acfe95a75758cbb00f459"
+}

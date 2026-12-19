@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update holds set resolved_at = now(), resolved_by = $2 where order_id = $1 and resolved_at is null",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "97c0dad18a261bc58c4399674acb97fd2735cc1f625ca43e18aa7dbb96223b32"
+}

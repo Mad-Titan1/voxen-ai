@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into memberships (supplier_id, user_id, role) values ($1, $2, $3)\n         on conflict (supplier_id, user_id) do update set role = excluded.role",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "bb33a7b3662dc019fb2a52838f24bbd1ff3db1216b74d3d90baf8ebdbcff8d0c"
+}

@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into stock_levels (supplier_id, product_id, warehouse, on_hand) values ($1, $2, $3, $4)\n         on conflict (product_id, warehouse) do update set on_hand = excluded.on_hand",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "eec1c82cd38b8e530e88bba761258c4664eab8764058ffe7dac0a18ec48a4630"
+}

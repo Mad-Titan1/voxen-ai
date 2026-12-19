@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update tasks set status = $2, assigned_to = coalesce($3, assigned_to) where id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "72d3982752788eefabb0314f4420cac2d6a3c19d1e97c2cb0759ed127aba1814"
+}

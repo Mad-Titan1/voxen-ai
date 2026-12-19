@@ -2,6 +2,7 @@
 //! one; the fake is used whenever the keys are missing, so nothing crashes in
 //! development and tests never touch the network.
 
+pub mod crypto;
 pub mod email;
 pub mod whatsapp;
 

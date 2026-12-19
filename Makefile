@@ -3,7 +3,7 @@ SHELL := /bin/bash
 DATABASE_URL ?= postgres://voxen:voxen@localhost:5432/voxen
 export DATABASE_URL
 
-.PHONY: help setup up down dev seed text-call sim sim-generate test test-api test-agent test-dashboard lint fmt secrets
+.PHONY: help setup up down dev seed text-call sim sim-generate test test-api test-agent test-dashboard lint fmt api-types secrets
 
 help: ## List commands
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  make %-16s %s\n", $$1, $$2}'
@@ -54,6 +54,10 @@ lint: ## All linters, exactly as CI runs them
 fmt: ## Auto-format all code
 	cd apps/api && cargo fmt --all
 	cd apps/voice-agent && uv run ruff format . && uv run ruff check --fix .
+
+api-types: ## Regenerate the dashboard's TypeScript API types from the Rust API
+	cd apps/api && SQLX_OFFLINE=true cargo run -q -p server --bin export-openapi > ../dashboard/lib/api/openapi.json
+	cd apps/dashboard && npx openapi-typescript lib/api/openapi.json -o lib/api/schema.d.ts
 
 secrets: ## Print fresh random values for SESSION_SECRET, ENCRYPTION_KEY, AGENT_SERVICE_TOKEN
 	@echo "SESSION_SECRET=$$(openssl rand -hex 32)"

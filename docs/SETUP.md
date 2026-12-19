@@ -171,6 +171,28 @@ to the log, and you can pretend to tap Confirm with
    only delivers to the email you signed up with. Later, add your own domain under
    **Domains** and use an address on it.
 
+## Phase 6: the dashboard
+
+Open http://localhost:3000 after `make dev`. Sign in with `owner@mzansi.test` (the
+test owner). Without email keys the sign-in link is shown on the screen instead of
+emailed. Owners are asked to turn on two-step sign-in with an authenticator app
+(Google Authenticator, Microsoft Authenticator); in development you can skip that
+by putting `REQUIRE_TOTP=false` in `.env`. In production it is always on for owners.
+
+### Optional: "Sign in with Google"
+
+1. Go to https://console.cloud.google.com and create a project called Voxen.
+2. **APIs & Services → OAuth consent screen**: choose **External**, fill in the app
+   name and your email, save. Add your own Google address under **Test users**.
+3. **APIs & Services → Credentials → Create credentials → OAuth client ID**:
+   type **Web application**. Under **Authorised redirect URIs** add
+   `http://localhost:3000/auth/google/callback`.
+4. Copy the **Client ID** into `GOOGLE_OAUTH_CLIENT_ID=` and the **Client secret** into
+   `GOOGLE_OAUTH_CLIENT_SECRET=` in `.env`, then restart `make dev`.
+
+Google sign-in only works for emails that already have a Voxen account (invite people
+from **Settings → Team**).
+
 ## Keys for later phases
 
 When we reach each phase, this guide gets the exact steps and the `.env` line each

@@ -1,0 +1,31 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update orders set status = $3,\n                  hold_reason = case when $3 = 'on_hold' then hold_reason else null end,\n                  confirmed_at = case when $3 = 'confirmed' then now() else confirmed_at end,\n                  confirmed_via = case when $3 = 'confirmed' then coalesce($4, confirmed_via) else confirmed_via end,\n                  dispatched_at = case when $3 = 'dispatched' then now() else dispatched_at end\n           where id = $1 and status = any($2) returning id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "TextArray",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "955e953bb93a6ff52cbd01414a9d7d6313727144d9b2fe33aa9fc96661cb7954"
+}

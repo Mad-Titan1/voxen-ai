@@ -1,0 +1,149 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select o.order_number, o.created_at, o.status, a.account_code as \"account_code?\", a.business_name as \"business_name?\",\n                  p.sku, p.description, l.qty, l.unit_price_excl_vat_cents, l.line_total_cents, l.source\n           from order_lines l join orders o on o.id = l.order_id join products p on p.id = l.product_id\n           left join customer_accounts a on a.id = o.customer_account_id\n           where o.created_at >= $1 and o.created_at < $2 and o.status not in ('draft','cancelled')\n           order by o.created_at, o.id, l.created_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "order_number",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "order_number"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "created_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "status",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "status"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "account_code?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "account_code"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "business_name?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "business_name"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "sku",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "products",
+            "name": "sku"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "description",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "products",
+            "name": "description"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "qty",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "order_lines",
+            "name": "qty"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "unit_price_excl_vat_cents",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "order_lines",
+            "name": "unit_price_excl_vat_cents"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "line_total_cents",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "order_lines",
+            "name": "line_total_cents"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "source",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "order_lines",
+            "name": "source"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Timestamptz",
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "bb7cb89fc932ff440d536c8aa83b5d07acb4420bb3f42fc681546c05091ebc8e"
+}

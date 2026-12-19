@@ -1,0 +1,64 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select i.price_list_id, l.name as price_list_name, i.min_qty, i.price_excl_vat_cents\n         from price_list_items i join price_lists l on l.id = i.price_list_id\n         where i.product_id = $1 order by l.is_default desc, l.name, i.min_qty",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "price_list_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "price_list_items",
+            "name": "price_list_id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "price_list_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "price_lists",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "min_qty",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "price_list_items",
+            "name": "min_qty"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "price_excl_vat_cents",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "price_list_items",
+            "name": "price_excl_vat_cents"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "5ed273c0235c3085593d2a3337d0cec520cda75bb32a73b3c47005e4adec275a"
+}

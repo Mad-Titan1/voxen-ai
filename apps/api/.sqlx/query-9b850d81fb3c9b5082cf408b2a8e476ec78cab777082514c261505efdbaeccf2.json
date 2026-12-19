@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update messages set contact_id = null where contact_id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9b850d81fb3c9b5082cf408b2a8e476ec78cab777082514c261505efdbaeccf2"
+}

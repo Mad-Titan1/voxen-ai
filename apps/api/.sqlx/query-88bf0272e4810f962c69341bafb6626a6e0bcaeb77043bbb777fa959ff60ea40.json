@@ -1,0 +1,31 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into product_spoken_names (supplier_id, product_id, phrase, language, source, approved) values ($1, $2, lower(trim($3)), $4, 'staff', true)\n         on conflict (product_id, phrase, language) do update set approved = true returning id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "product_spoken_names",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "88bf0272e4810f962c69341bafb6626a6e0bcaeb77043bbb777fa959ff60ea40"
+}

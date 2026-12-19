@@ -12,6 +12,9 @@ use thiserror::Error;
 use uuid::Uuid;
 
 pub mod agent;
+pub mod auth;
+pub mod dash;
+pub mod dash2;
 pub mod messaging;
 pub mod seed;
 

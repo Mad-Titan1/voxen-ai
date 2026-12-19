@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select recording_url from calls where id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "recording_url",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "calls",
+            "name": "recording_url"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "2682137654c5bc32554a381488aae5ffa467030fe0467dab19261a1ff263822f"
+}

@@ -1,0 +1,17 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into route_days (supplier_id, route_id, weekday, cut_off_time) values ($1, $2, $3, $4)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int2",
+        "Time"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7b85053d6e53a29cf029e8366ef6e099ae27b4fe3da132879bd1c4864c7d4af5"
+}

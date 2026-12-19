@@ -1,0 +1,31 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into customer_accounts (supplier_id, account_code, business_name, payment_type, price_list_id)\n         values ($1, upper($2), $3, $4, (select id from price_lists where supplier_id = $1 and is_default)) returning id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "f07440ea0d2d9ed4e069fe740b2ec79e9dac177ba025c50224e758c74206ccbb"
+}

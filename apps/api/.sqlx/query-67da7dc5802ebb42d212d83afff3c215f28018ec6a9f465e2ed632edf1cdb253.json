@@ -1,0 +1,25 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select count(*) as \"n!\" from calls c left join customer_accounts a on a.id = c.customer_account_id\n           where ($1::text is null or c.outcome = $1) and (not $3 or c.qa_flagged)\n             and ($2::text is null or lower(a.business_name) like $2 or c.from_e164 like $2)",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "n!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Bool"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "67da7dc5802ebb42d212d83afff3c215f28018ec6a9f465e2ed632edf1cdb253"
+}

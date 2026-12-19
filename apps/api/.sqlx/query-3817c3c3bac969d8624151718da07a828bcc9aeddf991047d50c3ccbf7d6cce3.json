@@ -1,0 +1,167 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select l.id, l.product_id, p.sku, p.description, p.pack_size, l.qty, l.unit_price_excl_vat_cents,\n                  l.vat_rate_bp, l.line_total_cents, l.source, l.spoken_text, l.match_confidence,\n                  coalesce(l.match_confidence < 0.8, false) as \"unclear!\"\n           from order_lines l join products p on p.id = l.product_id\n           where l.order_id = $1 order by l.created_at, l.id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "order_lines",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "product_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "order_lines",
+            "name": "product_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "sku",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "products",
+            "name": "sku"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "description",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "products",
+            "name": "description"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "pack_size",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "products",
+            "name": "pack_size"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "qty",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "order_lines",
+            "name": "qty"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "unit_price_excl_vat_cents",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "order_lines",
+            "name": "unit_price_excl_vat_cents"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "vat_rate_bp",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "order_lines",
+            "name": "vat_rate_bp"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "line_total_cents",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "order_lines",
+            "name": "line_total_cents"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "source",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "order_lines",
+            "name": "source"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "spoken_text",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "order_lines",
+            "name": "spoken_text"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "match_confidence",
+        "type_info": "Float4",
+        "origin": {
+          "Table": {
+            "table": "order_lines",
+            "name": "match_confidence"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "unclear!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      false,
+      false,
+      false,
+      true,
+      true,
+      null
+    ]
+  },
+  "hash": "3817c3c3bac969d8624151718da07a828bcc9aeddf991047d50c3ccbf7d6cce3"
+}

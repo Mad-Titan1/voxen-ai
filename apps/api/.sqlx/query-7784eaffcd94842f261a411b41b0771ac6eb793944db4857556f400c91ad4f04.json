@@ -1,0 +1,153 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select o.id, o.order_number, o.status, o.hold_reason, o.customer_account_id,\n                  a.business_name as \"customer_name?\", a.account_code as \"account_code?\",\n                  o.total_cents, (select count(*) from order_lines l where l.order_id = o.id) as \"line_count!\",\n                  o.delivery_date, o.created_at,\n                  (o.status = 'on_hold' or (o.status = 'awaiting_confirmation' and o.created_at < now() - interval '2 hours')) as \"needs_attention!\"\n           from orders o left join customer_accounts a on a.id = o.customer_account_id\n           where (o.status <> 'draft' or o.call_id is null or $1 = 'draft')\n             and ($1::text is null or o.status = $1\n                  or ($1 = 'attention' and (o.status = 'on_hold' or (o.status = 'awaiting_confirmation' and o.created_at < now() - interval '2 hours'))))\n             and ($2::text is null or lower(a.business_name) like $2 or lower(a.account_code) like $2\n                  or ('vx-' || lpad(o.order_number::text, 5, '0')) like $2)\n           order by o.created_at desc limit $3 offset $4",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "order_number",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "order_number"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "status",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "status"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "hold_reason",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "hold_reason"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "customer_account_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "customer_account_id"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "customer_name?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "business_name"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "account_code?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "account_code"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "total_cents",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "total_cents"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "line_count!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 9,
+        "name": "delivery_date",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "delivery_date"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "created_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "needs_attention!",
+        "type_info": "Bool",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": [
+      false,
+      true,
+      false,
+      true,
+      true,
+      false,
+      false,
+      false,
+      null,
+      true,
+      false,
+      null
+    ]
+  },
+  "hash": "7784eaffcd94842f261a411b41b0771ac6eb793944db4857556f400c91ad4f04"
+}

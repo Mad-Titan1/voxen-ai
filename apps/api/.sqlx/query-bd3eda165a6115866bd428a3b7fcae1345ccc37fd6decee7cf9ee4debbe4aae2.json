@@ -1,0 +1,108 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select\n             (select count(*) from calls where started_at >= $1 and started_at < $2) as \"calls!\",\n             (select coalesce(sum(duration_s), 0) / 60 from calls where started_at >= $1 and started_at < $2)::bigint as \"call_minutes!\",\n             (select count(*) from orders where created_at >= $1 and created_at < $2 and status not in ('draft','cancelled')) as \"orders!\",\n             (select coalesce(sum(total_cents), 0) from orders where created_at >= $1 and created_at < $2 and status not in ('draft','cancelled'))::bigint as \"order_value_cents!\",\n             (select coalesce(avg(total_cents), 0) from orders where created_at >= $1 and created_at < $2 and status not in ('draft','cancelled'))::bigint as \"average_order_cents!\",\n             (select count(*) from order_lines l join orders o on o.id = l.order_id where l.source = 'suggestion'\n                and o.created_at >= $1 and o.created_at < $2 and o.status not in ('draft','cancelled')) as \"suggestion_lines!\",\n             (select coalesce(sum(l.line_total_cents), 0) from order_lines l join orders o on o.id = l.order_id where l.source = 'suggestion'\n                and o.created_at >= $1 and o.created_at < $2 and o.status not in ('draft','cancelled'))::bigint as \"suggestion_value_cents!\",\n             (select count(*) from lost_sales where created_at >= $1 and created_at < $2 and not substitute_taken) as \"lost_sales!\",\n             (select coalesce(sum(ls.qty * (select i.price_excl_vat_cents from price_list_items i join price_lists pl on pl.id = i.price_list_id\n                                           where pl.is_default and i.product_id = ls.product_id order by i.min_qty limit 1)), 0)\n                from lost_sales ls where ls.created_at >= $1 and ls.created_at < $2 and not ls.substitute_taken)::bigint as \"lost_sales_value_cents!\",\n             (select count(*) from tasks where status = 'open' and type in ('callback','unconfirmed_order','order_change')) as \"callbacks_waiting!\",\n             (select count(*) from calls where started_at >= $1 and started_at < $2 and coalesce(language_detected, 'en-ZA') = 'en-ZA') as \"calls_english!\",\n             (select count(*) from calls where started_at >= $1 and started_at < $2 and language_detected = 'af-ZA') as \"calls_afrikaans!\",\n             (select count(*) from calls where started_at >= $1 and started_at < $2 and language_detected = 'zu-ZA') as \"calls_isizulu!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "calls!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "call_minutes!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "orders!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "order_value_cents!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 4,
+        "name": "average_order_cents!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 5,
+        "name": "suggestion_lines!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 6,
+        "name": "suggestion_value_cents!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 7,
+        "name": "lost_sales!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 8,
+        "name": "lost_sales_value_cents!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 9,
+        "name": "callbacks_waiting!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 10,
+        "name": "calls_english!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 11,
+        "name": "calls_afrikaans!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 12,
+        "name": "calls_isizulu!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Timestamptz",
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "bd3eda165a6115866bd428a3b7fcae1345ccc37fd6decee7cf9ee4debbe4aae2"
+}

@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "delete from price_list_items where product_id = $1 and price_list_id = $2 and min_qty = $3",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "8073bcfed8906e955d78942020ff2da77dc644686e29237b517a17c95923eeee"
+}

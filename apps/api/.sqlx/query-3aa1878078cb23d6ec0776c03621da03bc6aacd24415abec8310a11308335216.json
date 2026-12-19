@@ -1,0 +1,220 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select a.id, a.account_code, a.business_name, a.vat_number, a.billing_address, a.delivery_address,\n                  a.route_id, r.name as \"route_name?\", a.price_list_id, pl.name as \"price_list_name?\",\n                  a.credit_limit_cents, a.balance_cents, a.overdue_cents, a.terms, a.payment_type, a.status, a.external_ref\n           from customer_accounts a left join routes r on r.id = a.route_id left join price_lists pl on pl.id = a.price_list_id\n           where a.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "account_code",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "account_code"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "business_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "business_name"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "vat_number",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "vat_number"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "billing_address",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "billing_address"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "delivery_address",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "delivery_address"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "route_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "route_id"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "route_name?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "routes",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "price_list_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "price_list_id"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "price_list_name?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "price_lists",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "credit_limit_cents",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "credit_limit_cents"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "balance_cents",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "balance_cents"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "overdue_cents",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "overdue_cents"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "terms",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "terms"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "payment_type",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "payment_type"
+          }
+        }
+      },
+      {
+        "ordinal": 15,
+        "name": "status",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "status"
+          }
+        }
+      },
+      {
+        "ordinal": 16,
+        "name": "external_ref",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "external_ref"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true
+    ]
+  },
+  "hash": "3aa1878078cb23d6ec0776c03621da03bc6aacd24415abec8310a11308335216"
+}

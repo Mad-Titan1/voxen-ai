@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update users set totp_secret_enc = $2, totp_enabled = $3 where id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Bytea",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "65474b6ba46a8e8debae0b0471745bcf7420127747f42b89edeafcdff1ffcf17"
+}

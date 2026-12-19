@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update customer_accounts set\n           business_name = coalesce($2, business_name), vat_number = coalesce($3, vat_number),\n           billing_address = coalesce($4, billing_address), delivery_address = coalesce($5, delivery_address),\n           route_id = coalesce($6, route_id), price_list_id = coalesce($7, price_list_id),\n           credit_limit_cents = coalesce($8, credit_limit_cents), terms = coalesce($9, terms),\n           payment_type = coalesce($10, payment_type), status = coalesce($11, status)\n         where id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Text",
+        "Uuid",
+        "Uuid",
+        "Int8",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "162365e4f935f9868b04861c37b314a41b9a5571f38791d77d46fd107328388c"
+}

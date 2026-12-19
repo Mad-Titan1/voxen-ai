@@ -43,7 +43,12 @@ pub async fn handle(state: &AppState, job: Job) -> Result<(), JobError> {
     let sid = uuid_field(&job.payload, "supplier_id")?;
     match job.queue.as_str() {
         queues::ORDER_CONFIRMATION => {
-            send_order_confirmation(state, sid, uuid_field(&job.payload, "order_id")?).await
+            let resend = job
+                .payload
+                .get("resend")
+                .and_then(Value::as_bool)
+                .unwrap_or(false);
+            send_order_confirmation(state, sid, uuid_field(&job.payload, "order_id")?, resend).await
         }
         queues::CONFIRMATION_CHECK => {
             check_confirmed(state, sid, uuid_field(&job.payload, "order_id")?).await
@@ -144,6 +149,46 @@ pub async fn queue_order_confirmation(
     Ok(())
 }
 
+/// Sends the confirmation again (staff pressed "resend").
+///
+/// # Errors
+/// Database error.
+pub async fn queue_resend_confirmation(
+    conn: &mut PgConnection,
+    supplier_id: Uuid,
+    order_id: Uuid,
+) -> Result<(), sqlx::Error> {
+    jobs::enqueue(
+        conn,
+        queues::ORDER_CONFIRMATION,
+        &json!({"supplier_id": supplier_id, "order_id": order_id, "resend": true}),
+        None,
+        None,
+    )
+    .await?;
+    Ok(())
+}
+
+/// Tells the customer their order is on its way.
+///
+/// # Errors
+/// Database error.
+pub async fn queue_dispatch_notice(
+    conn: &mut PgConnection,
+    supplier_id: Uuid,
+    order_id: Uuid,
+) -> Result<(), sqlx::Error> {
+    jobs::enqueue(
+        conn,
+        queues::DISPATCH_NOTICE,
+        &json!({"supplier_id": supplier_id, "order_id": order_id}),
+        None,
+        Some(&format!("dispatch:{order_id}")),
+    )
+    .await?;
+    Ok(())
+}
+
 fn items_text(lines: &[db::agent::LineRow]) -> String {
     let mut s = lines
         .iter()
@@ -189,6 +234,7 @@ async fn send_order_confirmation(
     state: &AppState,
     sid: Uuid,
     order_id: Uuid,
+    resend: bool,
 ) -> Result<(), JobError> {
     let cfg = &state.cfg;
     let mut tx = db::begin_tenant(&state.pool, sid)
@@ -200,7 +246,7 @@ async fn send_order_confirmation(
     if o.status != "awaiting_confirmation" {
         return Ok(());
     }
-    if already_sent(&mut tx, order_id, templates::ORDER_CONFIRMATION).await? {
+    if !resend && already_sent(&mut tx, order_id, templates::ORDER_CONFIRMATION).await? {
         return Ok(());
     }
     let lines = db::agent::order_lines(&mut tx, order_id).await?;
@@ -278,7 +324,7 @@ async fn send_order_confirmation(
             subject: format!("Please confirm your order {reference}"),
             text,
             html: None,
-            idempotency_key: Some(format!("confirm-{order_id}")),
+            idempotency_key: (!resend).then(|| format!("confirm-{order_id}")),
         };
         match cfg.email.send(&msg).await {
             Ok(id) => {

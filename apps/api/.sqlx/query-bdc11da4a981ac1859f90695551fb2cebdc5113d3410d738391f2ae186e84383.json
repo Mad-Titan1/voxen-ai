@@ -1,0 +1,280 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select o.id as \"id!\", o.order_number, o.status as \"status!\", o.hold_reason, o.delivery_date,\n                  o.subtotal_cents as \"subtotal_cents!\", o.vat_cents as \"vat_cents!\",\n                  o.total_cents as \"total_cents!\", o.verified_caller as \"verified_caller!\", o.call_id, o.customer_account_id,\n                  a.business_name as \"customer_name?\", a.account_code as \"account_code?\", a.delivery_address as \"delivery_address?\",\n                  o.contact_id, c.name as \"contact_name?\", c.phone_e164 as \"contact_phone?\",\n                  o.confirmed_at, o.confirmed_via, o.dispatched_at, o.external_ref, o.created_at as \"created_at!\"\n           from orders o left join customer_accounts a on a.id = o.customer_account_id\n           left join customer_contacts c on c.id = o.contact_id where o.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "order_number",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "order_number"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "status!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "status"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "hold_reason",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "hold_reason"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "delivery_date",
+        "type_info": "Date",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "delivery_date"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "subtotal_cents!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "subtotal_cents"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "vat_cents!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "vat_cents"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "total_cents!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "total_cents"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "verified_caller!",
+        "type_info": "Bool",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "verified_caller"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "call_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "call_id"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "customer_account_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "customer_account_id"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "customer_name?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "business_name"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "account_code?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "account_code"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "delivery_address?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "delivery_address"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "contact_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "contact_id"
+          }
+        }
+      },
+      {
+        "ordinal": 15,
+        "name": "contact_name?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_contacts",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 16,
+        "name": "contact_phone?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_contacts",
+            "name": "phone_e164"
+          }
+        }
+      },
+      {
+        "ordinal": 17,
+        "name": "confirmed_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "confirmed_at"
+          }
+        }
+      },
+      {
+        "ordinal": 18,
+        "name": "confirmed_via",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "confirmed_via"
+          }
+        }
+      },
+      {
+        "ordinal": 19,
+        "name": "dispatched_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "dispatched_at"
+          }
+        }
+      },
+      {
+        "ordinal": 20,
+        "name": "external_ref",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "external_ref"
+          }
+        }
+      },
+      {
+        "ordinal": 21,
+        "name": "created_at!",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "created_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "bdc11da4a981ac1859f90695551fb2cebdc5113d3410d738391f2ae186e84383"
+}

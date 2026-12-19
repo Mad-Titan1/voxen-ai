@@ -1,0 +1,65 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select\n             (select count(*) from calls where started_at >= $1) as \"calls!\",\n             (select count(*) from orders where created_at >= $1 and status <> 'draft') as \"orders!\",\n             (select coalesce(sum(total_cents), 0)::bigint from orders where created_at >= $1 and status not in ('draft','cancelled')) as \"order_value_cents!\",\n             (select count(*) from orders where status = 'on_hold'\n                or (status = 'awaiting_confirmation' and created_at < now() - interval '2 hours')) as \"needs_attention!\",\n             (select count(*) from tasks where status = 'open') as \"open_tasks!\",\n             (select count(*) from order_lines where created_at >= $1 and source = 'suggestion') as \"suggestion_lines!\",\n             (select count(*) from lost_sales where created_at >= $1) as \"lost_sales!\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "calls!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "orders!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "order_value_cents!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "needs_attention!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 4,
+        "name": "open_tasks!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 5,
+        "name": "suggestion_lines!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 6,
+        "name": "lost_sales!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Timestamptz"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "a4e536e76e20230945b41e023ebd3e4cf0fdb4bab94bb147c77641171ccd0f8e"
+}
