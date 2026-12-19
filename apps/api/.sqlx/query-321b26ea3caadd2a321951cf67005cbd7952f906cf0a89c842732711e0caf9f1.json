@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "select i.id as \"id!\", i.number as \"number!\", i.issued_at as \"issued_at!\", i.order_id, i.customer_account_id,\n                  a.business_name as \"customer_name?\",\n                  i.subtotal_cents as \"subtotal_cents!\", i.vat_cents as \"vat_cents!\", i.total_cents as \"total_cents!\",\n                  coalesce((select sum(c.total_cents) from credit_notes c where c.invoice_id = i.id), 0)::bigint as \"credited_cents!\"\n           from invoices i left join customer_accounts a on a.id = i.customer_account_id\n           order by i.number desc limit $1 offset $2",
+  "query": "select i.id as \"id!\", i.number as \"number!\", i.issued_at as \"issued_at!\", i.order_id as \"order_id?\", i.customer_account_id as \"customer_account_id?\",\n                  a.business_name as \"customer_name?\",\n                  i.subtotal_cents as \"subtotal_cents!\", i.vat_cents as \"vat_cents!\", i.total_cents as \"total_cents!\",\n                  coalesce((select sum(c.total_cents) from credit_notes c where c.invoice_id = i.id), 0)::bigint as \"credited_cents!\"\n           from invoices i left join customer_accounts a on a.id = i.customer_account_id\n           order by i.number desc limit $1 offset $2",
   "describe": {
     "columns": [
       {
@@ -38,7 +38,7 @@
       },
       {
         "ordinal": 3,
-        "name": "order_id",
+        "name": "order_id?",
         "type_info": "Uuid",
         "origin": {
           "Table": {
@@ -49,7 +49,7 @@
       },
       {
         "ordinal": 4,
-        "name": "customer_account_id",
+        "name": "customer_account_id?",
         "type_info": "Uuid",
         "origin": {
           "Table": {
@@ -128,5 +128,5 @@
       null
     ]
   },
-  "hash": "eb531aadb59efc0c94c32c7cc519b25f49055d428d21d89d03bec7a2a3554293"
+  "hash": "321b26ea3caadd2a321951cf67005cbd7952f906cf0a89c842732711e0caf9f1"
 }

@@ -126,17 +126,17 @@
       ]
     },
     "nullable": [
-      true,
-      true,
-      true,
-      true,
-      true,
+      false,
       false,
       true,
       true,
       true,
+      true,
+      true,
+      true,
+      true,
       null,
-      true
+      false
     ]
   },
   "hash": "b9af03ba8274ee51fd62b2379a4e981d1cda4b6aa62d7d79f83b297e3aa6488d"

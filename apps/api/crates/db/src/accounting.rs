@@ -671,7 +671,7 @@ pub async fn list_invoices(
 ) -> Result<(Vec<InvoiceRow>, i64), sqlx::Error> {
     let rows = sqlx::query_as!(
         InvoiceRow,
-        r#"select i.id as "id!", i.number as "number!", i.issued_at as "issued_at!", i.order_id, i.customer_account_id,
+        r#"select i.id as "id!", i.number as "number!", i.issued_at as "issued_at!", i.order_id as "order_id?", i.customer_account_id as "customer_account_id?",
                   a.business_name as "customer_name?",
                   i.subtotal_cents as "subtotal_cents!", i.vat_cents as "vat_cents!", i.total_cents as "total_cents!",
                   coalesce((select sum(c.total_cents) from credit_notes c where c.invoice_id = i.id), 0)::bigint as "credited_cents!"
@@ -700,7 +700,7 @@ pub async fn invoice(
     id: Uuid,
 ) -> Result<Option<InvoiceFull>, sqlx::Error> {
     let r = sqlx::query!(
-        r#"select i.id as "id!", i.number as "number!", i.issued_at as "issued_at!", i.order_id, i.customer_account_id,
+        r#"select i.id as "id!", i.number as "number!", i.issued_at as "issued_at!", i.order_id as "order_id?", i.customer_account_id as "customer_account_id?",
                   a.business_name as "customer_name?",
                   i.subtotal_cents as "subtotal_cents!", i.vat_cents as "vat_cents!", i.total_cents as "total_cents!", i.snapshot as "snapshot!",
                   coalesce((select sum(c.total_cents) from credit_notes c where c.invoice_id = i.id), 0)::bigint as "credited_cents!"

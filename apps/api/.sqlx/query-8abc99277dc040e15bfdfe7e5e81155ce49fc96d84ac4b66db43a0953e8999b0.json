@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "select i.id as \"id!\", i.number as \"number!\", i.issued_at as \"issued_at!\", i.order_id, i.customer_account_id,\n                  a.business_name as \"customer_name?\",\n                  i.subtotal_cents as \"subtotal_cents!\", i.vat_cents as \"vat_cents!\", i.total_cents as \"total_cents!\", i.snapshot as \"snapshot!\",\n                  coalesce((select sum(c.total_cents) from credit_notes c where c.invoice_id = i.id), 0)::bigint as \"credited_cents!\"\n           from invoices i left join customer_accounts a on a.id = i.customer_account_id where i.id = $1",
+  "query": "select i.id as \"id!\", i.number as \"number!\", i.issued_at as \"issued_at!\", i.order_id as \"order_id?\", i.customer_account_id as \"customer_account_id?\",\n                  a.business_name as \"customer_name?\",\n                  i.subtotal_cents as \"subtotal_cents!\", i.vat_cents as \"vat_cents!\", i.total_cents as \"total_cents!\", i.snapshot as \"snapshot!\",\n                  coalesce((select sum(c.total_cents) from credit_notes c where c.invoice_id = i.id), 0)::bigint as \"credited_cents!\"\n           from invoices i left join customer_accounts a on a.id = i.customer_account_id where i.id = $1",
   "describe": {
     "columns": [
       {
@@ -38,7 +38,7 @@
       },
       {
         "ordinal": 3,
-        "name": "order_id",
+        "name": "order_id?",
         "type_info": "Uuid",
         "origin": {
           "Table": {
@@ -49,7 +49,7 @@
       },
       {
         "ordinal": 4,
-        "name": "customer_account_id",
+        "name": "customer_account_id?",
         "type_info": "Uuid",
         "origin": {
           "Table": {
@@ -126,18 +126,18 @@
       ]
     },
     "nullable": [
-      true,
-      true,
-      true,
-      true,
-      true,
+      false,
+      false,
       false,
       true,
       true,
       true,
-      true,
+      false,
+      false,
+      false,
+      false,
       null
     ]
   },
-  "hash": "343f261bcac3f32d989084195852beb9db6c9b8518570b758e3c71b0523a716a"
+  "hash": "8abc99277dc040e15bfdfe7e5e81155ce49fc96d84ac4b66db43a0953e8999b0"
 }
