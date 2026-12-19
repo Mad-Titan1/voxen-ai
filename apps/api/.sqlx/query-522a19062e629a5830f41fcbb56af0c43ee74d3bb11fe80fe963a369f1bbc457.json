@@ -1,0 +1,52 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select c.id as \"id!\", c.name as \"name!\", a.business_name as \"business_name?\" from customer_contacts c\n           left join customer_accounts a on a.id = c.customer_account_id\n           where c.phone_e164 = $1 or lower(c.email) = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "customer_contacts",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "name!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_contacts",
+            "name": "name"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "business_name?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "business_name"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      true,
+      true,
+      false
+    ]
+  },
+  "hash": "522a19062e629a5830f41fcbb56af0c43ee74d3bb11fe80fe963a369f1bbc457"
+}

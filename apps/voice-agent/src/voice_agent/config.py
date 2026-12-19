@@ -13,6 +13,8 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=(_REPO_ROOT_ENV, ".env"), extra="ignore")
 
     app_name: str = "Voxen"
+    app_env: str = "development"
+    sentry_dsn: str = ""
     api_base_url: str = "http://localhost:8080"
     agent_service_token: str = ""
 

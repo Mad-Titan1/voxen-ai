@@ -3,14 +3,19 @@
 
 pub mod accounting;
 pub mod accounting_hooks;
+pub mod admin;
 pub mod agent;
 pub mod auth;
+pub mod billing;
 pub mod config;
 pub mod dash_misc;
 pub mod dash_orders;
 pub mod invoices;
 pub mod notify;
 pub mod pdf;
+pub mod privacy;
+pub mod qa_review;
+pub mod telemetry;
 pub mod webhooks;
 
 use std::sync::Arc;
@@ -97,6 +102,15 @@ pub struct Health {
         accounting::sync_now,
         accounting::disconnect,
         invoices::list_invoices,
+        billing::billing,
+        billing::subscribe,
+        billing::create_payment_link,
+        privacy::lookup,
+        privacy::erase,
+        admin::suppliers,
+        admin::reviews,
+        admin::update_review,
+        admin::audit_log,
         invoices::invoice_detail,
         invoices::invoice_pdf,
         invoices::create_credit_note,
@@ -222,6 +236,9 @@ pub fn router(state: AppState) -> Router {
         .merge(dash_misc::routes())
         .merge(accounting::routes())
         .merge(invoices::routes())
+        .merge(billing::routes())
+        .merge(privacy::routes())
+        .merge(admin::routes())
         .layer(tower_http::trace::TraceLayer::new_for_http())
         .with_state(state)
 }

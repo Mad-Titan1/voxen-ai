@@ -53,6 +53,11 @@ def build_server(settings: Settings) -> AgentServer:
 def main() -> None:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
     settings = Settings()
+    if settings.sentry_dsn:
+        import sentry_sdk
+
+        # Default settings send no personal data: transcripts and numbers stay in South Africa.
+        sentry_sdk.init(dsn=settings.sentry_dsn, environment=settings.app_env)
     if not settings.livekit_configured:
         try:
             asyncio.run(_idle_without_livekit(settings))

@@ -136,6 +136,7 @@ pub struct OrderHead {
     pub accounting_error: Option<String>,
     pub accounting_invoice_ref: Option<String>,
     pub invoice_id: Option<Uuid>,
+    pub paid_at: Option<DateTime<Utc>>,
 }
 
 /// # Errors
@@ -153,7 +154,7 @@ pub async fn order_head(
                   o.contact_id, c.name as "contact_name?", c.phone_e164 as "contact_phone?",
                   o.confirmed_at, o.confirmed_via, o.dispatched_at, o.external_ref, o.created_at as "created_at!",
                   o.accounting_status as "accounting_status!", o.accounting_error, o.accounting_invoice_ref,
-                  (select i.id from invoices i where i.order_id = o.id) as "invoice_id?"
+                  (select i.id from invoices i where i.order_id = o.id) as "invoice_id?", o.paid_at
            from orders o left join customer_accounts a on a.id = o.customer_account_id
            left join customer_contacts c on c.id = o.contact_id where o.id = $1"#,
         id

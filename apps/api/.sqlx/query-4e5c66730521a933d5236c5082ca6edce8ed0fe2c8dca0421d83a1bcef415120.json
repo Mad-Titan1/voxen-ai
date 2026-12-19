@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update payment_links set status = 'paid', paid_at = now() where id = $1 and status <> 'paid' returning order_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "order_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "payment_links",
+            "name": "order_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "4e5c66730521a933d5236c5082ca6edce8ed0fe2c8dca0421d83a1bcef415120"
+}

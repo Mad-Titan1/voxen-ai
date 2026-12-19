@@ -1203,6 +1203,7 @@ pub async fn end_call(
     {
         return Err(ApiError::NotFound("call"));
     }
+    crate::qa_review::queue_review(&mut tx, sid, call_id).await?;
     tx.commit().await.map_err(ApiError::from)?;
     Ok(Json(OkRes { ok: true }))
 }

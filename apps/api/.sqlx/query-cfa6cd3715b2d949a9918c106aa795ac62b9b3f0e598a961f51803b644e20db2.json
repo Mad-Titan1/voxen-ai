@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update suppliers set plan = $2 where id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "cfa6cd3715b2d949a9918c106aa795ac62b9b3f0e598a961f51803b644e20db2"
+}

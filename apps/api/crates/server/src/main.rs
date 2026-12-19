@@ -1,15 +1,10 @@
 use anyhow::Context;
-use tracing_subscriber::EnvFilter;
 
 #[tokio::main]
 async fn main() -> anyhow::Result<()> {
     let _ = dotenvy::from_filename("../../.env");
     let _ = dotenvy::dotenv();
-    tracing_subscriber::fmt()
-        .with_env_filter(
-            EnvFilter::try_from_default_env().unwrap_or_else(|_| "info,tower_http=info".into()),
-        )
-        .init();
+    let _telemetry = server::telemetry::init("voxen-api");
 
     let url = std::env::var("DATABASE_URL")
         .context("DATABASE_URL is not set (copy .env.example to .env)")?;
@@ -61,6 +56,13 @@ async fn main() -> anyhow::Result<()> {
                 tick.tick().await;
                 if let Err(e) = server::accounting::queue_due_syncs(&sched).await {
                     tracing::warn!(error = %e, "could not queue accounting syncs");
+                }
+                let now = chrono::Utc::now();
+                let sast_hour = (now + chrono::Duration::hours(2)).format("%H").to_string();
+                if sast_hour.parse::<u32>().ok() == Some(sched.cfg.maintenance_hour)
+                    && let Err(e) = server::privacy::queue_daily(&sched, now).await
+                {
+                    tracing::warn!(error = %e, "could not queue daily maintenance");
                 }
             }
         });

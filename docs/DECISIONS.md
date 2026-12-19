@@ -160,3 +160,25 @@ Where the build brief was open, this is what we chose and why. Newest at the bot
 52. **Sync pulls, never pushes master data:** customers, products, default prices and
     stock come from the accounting system every 30 minutes (ACCOUNTING_SYNC_MINUTES).
     Voxen-only fields (spoken names, contacts' languages) are never overwritten.
+53. **Plans:** Starter R1,499 (500 minutes), Growth R2,999 (1,500), Scale R6,999 (5,000),
+    incl. VAT, from the go-to-market plan. Minutes round up per call. Easy to change in
+    `billing.rs` once real costs are known.
+54. **Payment links:** Yoco when `YOCO_SECRET_KEY` is set, otherwise Paystack, otherwise a
+    pretend page. Cash-on-delivery customers get one automatically on confirmation
+    (switch off with the `auto_payment_links` setting). Links expire after 14 days.
+55. **Call QA reviews** always run rule checks (card numbers, failed lookups, unfinished
+    orders, hand-offs). With `ANTHROPIC_API_KEY` set, Claude also reads the transcript;
+    the model defaults to `claude-opus-5-5` (`QA_LLM_MODEL` to change, e.g.
+    `claude-haiku-5-5` costs far less per call). A refused or cut-off review falls back
+    to the rule checks; no fallback model is configured.
+56. **Retention:** recordings 90 days by default (30 to 365), transcripts and summaries 12
+    months, run daily at 02:00. The storage account also deletes recordings after 365 days
+    as a safety net.
+57. **Erase keeps orders and invoices** (SARS: 5 years) but removes the person's name,
+    number, email, recordings, transcripts and message addresses. The request log stores a
+    hash, not the number.
+58. **Observability:** Sentry for errors (API and voice agent), OpenTelemetry traces over
+    OTLP/HTTP for the API. The dashboard has no Sentry yet (adds a build plugin; revisit
+    before launch).
+59. **Azure:** one region (South Africa North), zone-redundant where offered; no geo-backup
+    (no paired region for Flexible Server), so a weekly export goes to blob storage.

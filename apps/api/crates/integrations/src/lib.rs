@@ -5,6 +5,7 @@
 pub mod accounting;
 pub mod crypto;
 pub mod email;
+pub mod payments;
 pub mod whatsapp;
 
 /// Why a provider call failed.

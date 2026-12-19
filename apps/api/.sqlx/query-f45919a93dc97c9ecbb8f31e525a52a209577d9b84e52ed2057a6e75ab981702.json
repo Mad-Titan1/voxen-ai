@@ -1,6 +1,6 @@
 {
   "db_name": "PostgreSQL",
-  "query": "select o.id as \"id!\", o.order_number, o.status as \"status!\", o.hold_reason, o.delivery_date,\n                  o.subtotal_cents as \"subtotal_cents!\", o.vat_cents as \"vat_cents!\",\n                  o.total_cents as \"total_cents!\", o.verified_caller as \"verified_caller!\", o.call_id, o.customer_account_id,\n                  a.business_name as \"customer_name?\", a.account_code as \"account_code?\", a.delivery_address as \"delivery_address?\",\n                  o.contact_id, c.name as \"contact_name?\", c.phone_e164 as \"contact_phone?\",\n                  o.confirmed_at, o.confirmed_via, o.dispatched_at, o.external_ref, o.created_at as \"created_at!\",\n                  o.accounting_status as \"accounting_status!\", o.accounting_error, o.accounting_invoice_ref,\n                  (select i.id from invoices i where i.order_id = o.id) as \"invoice_id?\"\n           from orders o left join customer_accounts a on a.id = o.customer_account_id\n           left join customer_contacts c on c.id = o.contact_id where o.id = $1",
+  "query": "select o.id as \"id!\", o.order_number, o.status as \"status!\", o.hold_reason, o.delivery_date,\n                  o.subtotal_cents as \"subtotal_cents!\", o.vat_cents as \"vat_cents!\",\n                  o.total_cents as \"total_cents!\", o.verified_caller as \"verified_caller!\", o.call_id, o.customer_account_id,\n                  a.business_name as \"customer_name?\", a.account_code as \"account_code?\", a.delivery_address as \"delivery_address?\",\n                  o.contact_id, c.name as \"contact_name?\", c.phone_e164 as \"contact_phone?\",\n                  o.confirmed_at, o.confirmed_via, o.dispatched_at, o.external_ref, o.created_at as \"created_at!\",\n                  o.accounting_status as \"accounting_status!\", o.accounting_error, o.accounting_invoice_ref,\n                  (select i.id from invoices i where i.order_id = o.id) as \"invoice_id?\", o.paid_at\n           from orders o left join customer_accounts a on a.id = o.customer_account_id\n           left join customer_contacts c on c.id = o.contact_id where o.id = $1",
   "describe": {
     "columns": [
       {
@@ -283,6 +283,17 @@
         "name": "invoice_id?",
         "type_info": "Uuid",
         "origin": "Expression"
+      },
+      {
+        "ordinal": 26,
+        "name": "paid_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "paid_at"
+          }
+        }
       }
     ],
     "parameters": {
@@ -316,8 +327,9 @@
       true,
       true,
       true,
-      null
+      null,
+      true
     ]
   },
-  "hash": "e2518722e0e459b6a185d1ae26f94b7a9a2eae3a4b57aef54ea6c457d0de28fb"
+  "hash": "f45919a93dc97c9ecbb8f31e525a52a209577d9b84e52ed2057a6e75ab981702"
 }

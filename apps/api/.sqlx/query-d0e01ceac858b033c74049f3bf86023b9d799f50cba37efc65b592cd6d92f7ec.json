@@ -1,0 +1,143 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select r.id, r.supplier_id, coalesce(s.trading_name, s.name) as \"supplier_name!\", r.call_id,\n                  r.reviewer, r.score, r.issues, r.status, r.resolution_note,\n                  c.started_at as call_started_at, c.summary as call_summary\n           from call_reviews r join suppliers s on s.id = r.supplier_id join calls c on c.id = r.call_id\n           where r.flagged and r.status = $1 order by r.created_at desc limit 200",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "call_reviews",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "supplier_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "call_reviews",
+            "name": "supplier_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "supplier_name!",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "call_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "call_reviews",
+            "name": "call_id"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "reviewer",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "call_reviews",
+            "name": "reviewer"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "score",
+        "type_info": "Int4",
+        "origin": {
+          "Table": {
+            "table": "call_reviews",
+            "name": "score"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "issues",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "call_reviews",
+            "name": "issues"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "status",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "call_reviews",
+            "name": "status"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "resolution_note",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "call_reviews",
+            "name": "resolution_note"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "call_started_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "calls",
+            "name": "started_at"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "call_summary",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "calls",
+            "name": "summary"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      null,
+      false,
+      false,
+      true,
+      false,
+      false,
+      true,
+      false,
+      true
+    ]
+  },
+  "hash": "d0e01ceac858b033c74049f3bf86023b9d799f50cba37efc65b592cd6d92f7ec"
+}

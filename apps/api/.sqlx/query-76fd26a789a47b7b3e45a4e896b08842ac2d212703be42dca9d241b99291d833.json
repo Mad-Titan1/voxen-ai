@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select plan from suppliers where id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "plan",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "suppliers",
+            "name": "plan"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "76fd26a789a47b7b3e45a4e896b08842ac2d212703be42dca9d241b99291d833"
+}

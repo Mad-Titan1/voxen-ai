@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 import { ProductPicker } from "@/components/product-picker";
@@ -11,7 +12,7 @@ import { useAction, useApi } from "@/lib/use-api";
 type S = Schemas["SettingsOut"];
 type Hours = Record<string, [string, string] | null>;
 
-const TABS = ["Business", "Agent", "Delivery", "Specials", "Team", "Connections"] as const;
+const TABS = ["Business", "Agent", "Delivery", "Specials", "Team", "Connections", "Billing"] as const;
 type Tab = (typeof TABS)[number];
 
 function str(v: unknown, fallback = ""): string {
@@ -727,6 +728,72 @@ function AccountingConnections() {
   );
 }
 
+/** Voxen subscription and this month's usage (phase 8). */
+function Billing() {
+  const b = useApi(() => ok(api.GET("/api/v1/billing")), "billing");
+  const act = useAction();
+  if (b.error) return <ErrorBox>{b.error}</ErrorBox>;
+  if (!b.data) return <Loading />;
+  const d = b.data;
+  const subscribe = async (plan: string) => {
+    const res = await act.run(() => ok(api.POST("/api/v1/billing/subscribe", { body: { plan } })));
+    // Paystack's page is a full-page redirect.
+    if (res) window.location.assign(res.url);
+  };
+  return (
+    <div className="space-y-4">
+      <Card title="This month">
+        <div className="grid grid-cols-3 gap-4 text-sm">
+          <div>
+            <div className="text-2xl font-semibold tabular-nums">{d.usage.calls}</div>
+            calls
+          </div>
+          <div>
+            <div className="text-2xl font-semibold tabular-nums">
+              {d.usage.minutes}
+              {d.included_minutes ? <span className="text-base text-zinc-500"> / {d.included_minutes}</span> : null}
+            </div>
+            minutes
+          </div>
+          <div>
+            <div className="text-2xl font-semibold tabular-nums">{d.usage.orders}</div>
+            phone orders
+          </div>
+        </div>
+      </Card>
+      <Card title="Plan">
+        <p className="mb-3 text-sm">
+          Current: <span className="font-medium capitalize">{d.plan}</span> <Badge tone={d.status === "active" ? "green" : d.status === "past_due" ? "red" : "grey"}>{d.status.replace("_", " ")}</Badge>
+          {d.current_period_end ? <span className="text-zinc-500"> · renews {dateTime(d.current_period_end)}</span> : null}
+        </p>
+        {!d.live ? <Notice>Billing is in test mode (no Paystack key): choosing a plan changes it without payment.</Notice> : null}
+        <div className="mt-3 grid gap-3 sm:grid-cols-3">
+          {d.plans.map((p) => (
+            <div key={p.code} className="rounded-lg p-3 ring-1 ring-zinc-200">
+              <div className="font-medium">{p.name}</div>
+              <div className="text-lg tabular-nums">{rand(p.price_cents)}/month</div>
+              <div className="text-sm text-zinc-500">{p.minutes.toLocaleString("en-ZA")} call minutes</div>
+              {d.can_edit ? (
+                <Button className="mt-2" variant={p.code === d.plan ? "secondary" : "primary"} disabled={p.code === d.plan} busy={act.busy} onClick={() => void subscribe(p.code)}>
+                  {p.code === d.plan ? "Current plan" : "Choose"}
+                </Button>
+              ) : null}
+            </div>
+          ))}
+        </div>
+        <ErrorBox>{act.error}</ErrorBox>
+      </Card>
+      <Card title="Customer payment links">
+        <p className="text-sm text-zinc-600">
+          Cash-on-delivery customers get a secure payment link by WhatsApp when their order is confirmed. Links are made by{" "}
+          <span className="font-medium">{d.payment_links === "fake" ? "a test page (no keys yet)" : d.payment_links === "yoco" ? "Yoco" : "Paystack"}</span>. Voxen never takes
+          card details by phone.
+        </p>
+      </Card>
+    </div>
+  );
+}
+
 export default function SettingsPage() {
   const settings = useApi(() => ok(api.GET("/api/v1/settings")), "settings");
   const [tab, setTab] = useState<Tab>("Business");
@@ -743,7 +810,21 @@ export default function SettingsPage() {
   }
   return (
     <>
-      <PageTitle sub={s.supplier.name}>Settings</PageTitle>
+      <PageTitle
+        sub={s.supplier.name}
+        actions={
+          <span className="flex gap-3 text-sm">
+            <Link className="text-emerald-800 underline" href="/audit">
+              Audit log
+            </Link>
+            <Link className="text-emerald-800 underline" href="/privacy">
+              Privacy requests
+            </Link>
+          </span>
+        }
+      >
+        Settings
+      </PageTitle>
       <div className="mb-4 flex flex-wrap gap-1" role="tablist">
         {TABS.map((t) => (
           <button
@@ -763,6 +844,7 @@ export default function SettingsPage() {
       {tab === "Specials" ? <Specials s={s} onSaved={settings.set} /> : null}
       {tab === "Team" ? <Team s={s} onSaved={settings.set} /> : null}
       {tab === "Connections" ? <Connections s={s} /> : null}
+      {tab === "Billing" ? <Billing /> : null}
     </>
   );
 }

@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into subscriptions (supplier_id, provider, plan_code, status, provider_customer_ref, current_period_end)\n         values ($1, 'paystack', $2, 'active', $3, now() + interval '1 month')\n         on conflict (supplier_id) do update set plan_code = excluded.plan_code, status = 'active',\n           provider_customer_ref = coalesce(excluded.provider_customer_ref, subscriptions.provider_customer_ref),\n           current_period_end = excluded.current_period_end",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7873e107afc74a5451e38b848217c129d7efae53f4b2c4702c04e49ad139a2c4"
+}

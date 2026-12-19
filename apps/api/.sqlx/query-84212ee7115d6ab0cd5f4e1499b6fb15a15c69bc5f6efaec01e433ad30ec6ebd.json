@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select recording_url as \"url!\" from calls where recording_url is not null\n           and started_at < $1::timestamptz - make_interval(days => coalesce(\n             (select least(greatest((settings->>'recording_retention_days')::int, 30), 365) from suppliers where id = $2),\n             90))",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "url!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "calls",
+            "name": "recording_url"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Timestamptz",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true
+    ]
+  },
+  "hash": "84212ee7115d6ab0cd5f4e1499b6fb15a15c69bc5f6efaec01e433ad30ec6ebd"
+}

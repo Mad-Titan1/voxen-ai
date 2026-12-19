@@ -1,0 +1,99 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "with m as (select (date_trunc('month', now() at time zone 'Africa/Johannesburg') at time zone 'Africa/Johannesburg') as start)\n           select s.id, coalesce(s.trading_name, s.name) as \"name!\", s.plan,\n                  coalesce(sub.status, 'trialing') as \"status!\",\n                  (select count(*) from calls c where c.supplier_id = s.id and c.started_at >= m.start) as \"calls_month!\",\n                  (select coalesce(sum((coalesce(duration_s, 0) + 59) / 60), 0)::bigint from calls c\n                     where c.supplier_id = s.id and c.started_at >= m.start) as \"minutes_month!\",\n                  (select count(*) from orders o where o.supplier_id = s.id and o.call_id is not null\n                     and o.status not in ('draft','cancelled') and o.created_at >= m.start) as \"orders_month!\",\n                  (select count(*) from call_reviews r where r.supplier_id = s.id and r.flagged and r.status = 'open') as \"open_reviews!\",\n                  (select count(*) from memberships mb where mb.supplier_id = s.id) as \"staff!\",\n                  s.created_at\n           from suppliers s cross join m left join subscriptions sub on sub.supplier_id = s.id\n           order by s.created_at desc",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "suppliers",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "name!",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "plan",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "suppliers",
+            "name": "plan"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "status!",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 4,
+        "name": "calls_month!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 5,
+        "name": "minutes_month!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 6,
+        "name": "orders_month!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 7,
+        "name": "open_reviews!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 8,
+        "name": "staff!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 9,
+        "name": "created_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "suppliers",
+            "name": "created_at"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      false,
+      null,
+      false,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      false
+    ]
+  },
+  "hash": "e61f190695cc448844068cb0998a1ed4c696e7b5a92fade0a3e60a0757221257"
+}

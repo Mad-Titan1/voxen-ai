@@ -82,3 +82,15 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: sim-report, path: apps/voice-agent/sim-report.json }
+
+  terraform:
+    # Azure files are written but never applied from CI. This only checks they're valid.
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: infra/azure } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with: { terraform_version: "1.14.3" }
+      - run: terraform fmt -check -recursive
+      - run: terraform init -backend=false -input=false
+      - run: terraform validate

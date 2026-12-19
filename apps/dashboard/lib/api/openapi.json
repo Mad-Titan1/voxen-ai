@@ -581,6 +581,186 @@
         }
       }
     },
+    "/api/v1/admin/reviews": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Flagged calls across all suppliers, newest first.",
+        "operationId": "admin_reviews",
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "description": "open | resolved | dismissed (default open)",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AdminReview"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/reviews/{id}": {
+      "patch": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Closes (or reopens) a flagged call.",
+        "operationId": "admin_update_review",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReviewUpdate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {}
+        }
+      }
+    },
+    "/api/v1/admin/suppliers": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Every supplier with this month's usage and open QA flags.",
+        "operationId": "admin_suppliers",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AdminSupplier"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/audit": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Who did what, newest first (owner only).",
+        "operationId": "dashboard_audit_log",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuditList"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/billing": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Plan, subscription status and this month's usage.",
+        "operationId": "dashboard_billing",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BillingOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/billing/subscribe": {
+      "post": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Starts a subscription on Paystack (owner only).",
+        "operationId": "dashboard_subscribe",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubscribeReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubscribeRes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/calls": {
       "get": {
         "tags": [
@@ -1430,6 +1610,38 @@
         }
       }
     },
+    "/api/v1/orders/{id}/payment-link": {
+      "post": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Makes a payment link for an order and sends it to the customer.",
+        "operationId": "dashboard_create_payment_link",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaymentLinkOut"
+                }
+              }
+            }
+          },
+          "409": {}
+        }
+      }
+    },
     "/api/v1/orders/{id}/picking-slip.pdf": {
       "get": {
         "tags": [
@@ -1452,6 +1664,66 @@
           "200": {
             "content": {
               "application/pdf": {}
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/privacy/erase": {
+      "post": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Erases one person: contact details, recordings, transcripts, message addresses.\nOrders and invoices stay (SARS), without the person's name.",
+        "operationId": "dashboard_erase",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubjectReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubjectReport"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/privacy/lookup": {
+      "post": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Everything Voxen holds about one phone number or email (owner only).",
+        "operationId": "dashboard_lookup",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubjectReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SubjectReport"
+                }
+              }
             }
           }
         }
@@ -2764,6 +3036,126 @@
           }
         }
       },
+      "AdminReview": {
+        "type": "object",
+        "required": [
+          "id",
+          "supplier_id",
+          "supplier_name",
+          "call_id",
+          "reviewer",
+          "issues",
+          "status",
+          "call_started_at"
+        ],
+        "properties": {
+          "call_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "call_started_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "call_summary": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Issue"
+            }
+          },
+          "resolution_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reviewer": {
+            "type": "string"
+          },
+          "score": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "status": {
+            "type": "string"
+          },
+          "supplier_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "supplier_name": {
+            "type": "string"
+          }
+        }
+      },
+      "AdminSupplier": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "plan",
+          "status",
+          "calls_month",
+          "minutes_month",
+          "orders_month",
+          "open_reviews",
+          "staff",
+          "created_at"
+        ],
+        "properties": {
+          "calls_month": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "minutes_month": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "open_reviews": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "orders_month": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "plan": {
+            "type": "string"
+          },
+          "staff": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "status": {
+            "type": "string",
+            "description": "trialing | active | past_due | cancelled"
+          }
+        }
+      },
       "ApproveReq": {
         "type": "object",
         "required": [
@@ -2772,6 +3164,117 @@
         "properties": {
           "approved": {
             "type": "boolean"
+          }
+        }
+      },
+      "AuditEntry": {
+        "type": "object",
+        "required": [
+          "id",
+          "at",
+          "actor",
+          "action",
+          "entity"
+        ],
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "actor": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "entity": {
+            "type": "string"
+          },
+          "entity_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      },
+      "AuditList": {
+        "type": "object",
+        "required": [
+          "entries",
+          "total"
+        ],
+        "properties": {
+          "entries": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AuditEntry"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "BillingOut": {
+        "type": "object",
+        "required": [
+          "plan",
+          "status",
+          "usage",
+          "plans",
+          "live",
+          "can_edit",
+          "payment_links"
+        ],
+        "properties": {
+          "can_edit": {
+            "type": "boolean"
+          },
+          "current_period_end": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "included_minutes": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64"
+          },
+          "live": {
+            "type": "boolean",
+            "description": "False when Paystack isn't set up: subscribing is simulated."
+          },
+          "payment_links": {
+            "type": "string",
+            "description": "Who makes payment links for customers: yoco | paystack | fake"
+          },
+          "plan": {
+            "type": "string",
+            "description": "trial | starter | growth | scale"
+          },
+          "plans": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanOut"
+            }
+          },
+          "status": {
+            "type": "string",
+            "description": "trialing | active | past_due | cancelled"
+          },
+          "usage": {
+            "$ref": "#/components/schemas/Usage"
           }
         }
       },
@@ -3904,6 +4407,29 @@
           }
         }
       },
+      "Issue": {
+        "type": "object",
+        "description": "One problem found in a call.",
+        "required": [
+          "kind",
+          "severity",
+          "detail"
+        ],
+        "properties": {
+          "detail": {
+            "type": "string",
+            "description": "One sentence a supplier can act on, quoting the call where useful."
+          },
+          "kind": {
+            "type": "string",
+            "description": "wrong_price | wrong_product | wrong_quantity | missed_confirmation | rude | made_up_info |\ncard_details | misunderstanding | unfinished_order | tool_error | handoff_missed | other"
+          },
+          "severity": {
+            "type": "string",
+            "description": "low | medium | high"
+          }
+        }
+      },
       "LineRes": {
         "type": "object",
         "required": [
@@ -4402,6 +4928,13 @@
             ],
             "format": "int64"
           },
+          "paid_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
           "status": {
             "type": "string"
           },
@@ -4584,6 +5117,62 @@
             "type": "string"
           },
           "total_cents": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "PaymentLinkOut": {
+        "type": "object",
+        "required": [
+          "id",
+          "url",
+          "status",
+          "amount_cents",
+          "provider"
+        ],
+        "properties": {
+          "amount_cents": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "provider": {
+            "type": "string",
+            "description": "yoco | paystack | fake"
+          },
+          "status": {
+            "type": "string",
+            "description": "open | paid | expired | cancelled"
+          },
+          "url": {
+            "type": "string"
+          }
+        }
+      },
+      "PlanOut": {
+        "type": "object",
+        "required": [
+          "code",
+          "name",
+          "price_cents",
+          "minutes"
+        ],
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "minutes": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "name": {
+            "type": "string"
+          },
+          "price_cents": {
             "type": "integer",
             "format": "int64"
           }
@@ -4922,6 +5511,24 @@
           "suggestion_value_cents": {
             "type": "integer",
             "format": "int64"
+          }
+        }
+      },
+      "ReviewUpdate": {
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "properties": {
+          "note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "description": "resolved | dismissed | open"
           }
         }
       },
@@ -5586,6 +6193,92 @@
           }
         }
       },
+      "SubjectContact": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "business_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "SubjectReport": {
+        "type": "object",
+        "required": [
+          "matched",
+          "contacts",
+          "calls",
+          "recordings",
+          "transcript_lines",
+          "messages",
+          "orders"
+        ],
+        "properties": {
+          "calls": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "contacts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubjectContact"
+            }
+          },
+          "matched": {
+            "type": "string",
+            "description": "What we searched for, as stored (e.g. +27821234567)."
+          },
+          "messages": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "orders": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Orders are kept for SARS (5 years); erasing only unlinks the person."
+          },
+          "recordings": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "transcript_lines": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "SubjectReq": {
+        "type": "object",
+        "required": [
+          "who"
+        ],
+        "properties": {
+          "confirm": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "For erase: must be the word ERASE."
+          },
+          "who": {
+            "type": "string",
+            "description": "Phone number in any South African format, or an email address."
+          }
+        }
+      },
       "SubmitRes": {
         "type": "object",
         "required": [
@@ -5628,6 +6321,30 @@
           "total_incl_vat_cents": {
             "type": "integer",
             "format": "int64"
+          }
+        }
+      },
+      "SubscribeReq": {
+        "type": "object",
+        "required": [
+          "plan"
+        ],
+        "properties": {
+          "plan": {
+            "type": "string",
+            "description": "starter | growth | scale"
+          }
+        }
+      },
+      "SubscribeRes": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Send the browser here (Paystack's page, or back to Settings in test mode)."
           }
         }
       },
@@ -6159,6 +6876,34 @@
           "qty": {
             "type": "integer",
             "format": "int32"
+          }
+        }
+      },
+      "Usage": {
+        "type": "object",
+        "required": [
+          "month",
+          "calls",
+          "minutes",
+          "orders"
+        ],
+        "properties": {
+          "calls": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "minutes": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Rounded up per call, like phone billing."
+          },
+          "month": {
+            "type": "string",
+            "description": "First day of the month, SAST."
+          },
+          "orders": {
+            "type": "integer",
+            "format": "int64"
           }
         }
       },

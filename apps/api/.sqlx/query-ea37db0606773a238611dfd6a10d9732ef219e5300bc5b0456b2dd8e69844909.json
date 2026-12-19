@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update messages set \"to\" = 'erased' where \"to\" = $1 or contact_id = any($2)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "UuidArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ea37db0606773a238611dfd6a10d9732ef219e5300bc5b0456b2dd8e69844909"
+}

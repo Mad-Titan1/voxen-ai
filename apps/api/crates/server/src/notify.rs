@@ -25,6 +25,9 @@ pub fn queue_names() -> Vec<String> {
         queues::ACCOUNTING_PUSH_ORDER,
         queues::ACCOUNTING_INVOICE,
         queues::ACCOUNTING_SYNC,
+        queues::CALL_REVIEW,
+        queues::MAINTENANCE,
+        queues::PAYMENT_LINK_NOTICE,
     ]
     .iter()
     .map(|q| (*q).to_string())
@@ -96,6 +99,14 @@ pub async fn handle(state: &AppState, job: Job) -> Result<(), JobError> {
             .await
         }
         queues::ACCOUNTING_SYNC => crate::accounting::sync(state, sid).await,
+        queues::CALL_REVIEW => {
+            crate::qa_review::review_call(state, sid, uuid_field(&job.payload, "call_id")?).await
+        }
+        queues::MAINTENANCE => crate::privacy::maintenance(state, sid).await,
+        queues::PAYMENT_LINK_NOTICE => {
+            crate::billing::send_payment_link(state, sid, uuid_field(&job.payload, "order_id")?)
+                .await
+        }
         other => Err(JobError::Fail(format!("no handler for queue {other}"))),
     }
 }
@@ -284,14 +295,14 @@ fn delivery_text(o: &OrderForMessage) -> String {
     )
 }
 
-async fn supplier_name(conn: &mut PgConnection) -> Result<String, JobError> {
+pub(crate) async fn supplier_name(conn: &mut PgConnection) -> Result<String, JobError> {
     Ok(db::agent::supplier_settings(conn)
         .await?
         .map(|s| s.trading_name.unwrap_or(s.name))
         .unwrap_or_else(|| "your supplier".into()))
 }
 
-async fn already_sent(
+pub(crate) async fn already_sent(
     conn: &mut PgConnection,
     order_id: Uuid,
     template: &str,
@@ -472,7 +483,7 @@ async fn send_order_confirmation(
 }
 
 #[allow(clippy::too_many_arguments)]
-async fn record(
+pub(crate) async fn record(
     conn: &mut PgConnection,
     sid: Uuid,
     o: &OrderForMessage,

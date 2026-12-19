@@ -1,0 +1,31 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update call_reviews set status = $2, resolution_note = $3, resolved_by = $4 where id = $1 returning supplier_id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "supplier_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "call_reviews",
+            "name": "supplier_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "2428be802200da33e3310e3c2118502021a1c0ad92a7c69a2ef57c3d67824e4a"
+}

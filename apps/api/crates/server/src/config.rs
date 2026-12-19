@@ -6,6 +6,7 @@ use std::time::Duration;
 use integrations::accounting::{FakeAccounting, XeroApp};
 use integrations::crypto::Sealer;
 use integrations::email::Email;
+use integrations::payments::{FakePayments, PaymentLinks, Paystack, Yoco};
 use integrations::whatsapp::WhatsApp;
 
 #[derive(Debug, Clone)]
@@ -41,6 +42,25 @@ pub struct Config {
     pub accounting_fake: Option<FakeAccounting>,
     /// How often to pull customers, products, prices and stock.
     pub accounting_sync_minutes: i32,
+    /// Paystack for Voxen's own subscriptions. `None` = billing in test mode.
+    pub paystack: Option<Paystack>,
+    /// Paystack plan codes by Voxen plan (starter, growth, scale).
+    pub paystack_plans: Vec<(String, String)>,
+    /// Makes payment links for customers: Yoco if set, else Paystack, else fake.
+    pub payment_links: PaymentLinks,
+    /// Yoco webhook signing secret (`whsec_...`).
+    pub yoco_webhook_secret: Option<String>,
+    /// LLM review of finished calls. `None` = rule checks only.
+    pub qa_llm: Option<QaLlm>,
+    /// Daily housekeeping (retention, usage) runs at this SAST hour.
+    pub maintenance_hour: u32,
+}
+
+/// The model that reviews finished calls.
+#[derive(Debug, Clone)]
+pub struct QaLlm {
+    pub api_key: String,
+    pub model: String,
 }
 
 fn env(name: &str) -> Option<String> {
@@ -103,6 +123,33 @@ impl Config {
             accounting_sync_minutes: env("ACCOUNTING_SYNC_MINUTES")
                 .and_then(|m| m.parse().ok())
                 .unwrap_or(30),
+            paystack: env("PAYSTACK_SECRET_KEY").map(|k| Paystack::new(&k)),
+            paystack_plans: ["starter", "growth", "scale"]
+                .iter()
+                .filter_map(|p| {
+                    env(&format!("PAYSTACK_PLAN_{}", p.to_uppercase()))
+                        .map(|code| ((*p).to_string(), code))
+                })
+                .collect(),
+            payment_links: match (env("YOCO_SECRET_KEY"), env("PAYSTACK_SECRET_KEY")) {
+                (Some(k), _) => PaymentLinks::Yoco(Yoco::new(&k)),
+                (None, Some(k)) => PaymentLinks::Paystack(Paystack::new(&k)),
+                (None, None) => PaymentLinks::Fake(
+                    FakePayments::default(),
+                    env("API_PUBLIC_URL")
+                        .or_else(|| env("API_BASE_URL"))
+                        .unwrap_or_else(|| "http://localhost:8080".into()),
+                ),
+            },
+            yoco_webhook_secret: env("YOCO_WEBHOOK_SECRET"),
+            qa_llm: env("ANTHROPIC_API_KEY").map(|api_key| QaLlm {
+                api_key,
+                model: env("QA_LLM_MODEL").unwrap_or_else(|| "claude-opus-5-5".into()),
+            }),
+            maintenance_hour: env("MAINTENANCE_HOUR_SAST")
+                .and_then(|h| h.parse().ok())
+                .filter(|h| *h < 24)
+                .unwrap_or(2),
         }
     }
 
@@ -128,6 +175,12 @@ impl Config {
             oauth_redirect_base: "http://api.test/oauth".into(),
             accounting_fake: Some(FakeAccounting::default()),
             accounting_sync_minutes: 30,
+            paystack: None,
+            paystack_plans: vec![],
+            payment_links: PaymentLinks::Fake(FakePayments::default(), "http://api.test".into()),
+            yoco_webhook_secret: Some("whsec_c2VjcmV0LWtleS1mb3ItdGVzdHM=".into()),
+            qa_llm: None,
+            maintenance_hour: 2,
         }
     }
 

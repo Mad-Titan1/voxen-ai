@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select supplier_id from payment_links where id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "supplier_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "payment_links",
+            "name": "supplier_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "369e6e879b4ff9a13cc27e8b9284392fc0867cc18c4d7c13a2d8691fc7c0f267"
+}

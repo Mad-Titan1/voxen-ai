@@ -97,6 +97,13 @@ export default function OrderPage() {
     void action.run(async () => order.set(await ok(api.POST("/api/v1/orders/{id}/actions", { params: { path: { id } }, body: { action: name } }))));
   };
 
+  const sendPayLink = () =>
+    void action.run(async () => {
+      const link = await ok(api.POST("/api/v1/orders/{id}/payment-link", { params: { path: { id } } }));
+      window.alert(`Payment link sent to the customer:\n${link.url}`);
+      order.reload();
+    });
+
   return (
     <>
       <PageTitle
@@ -107,9 +114,16 @@ export default function OrderPage() {
           </>
         }
         actions={
-          <a className="inline-flex min-h-10 items-center rounded-lg px-4 text-sm font-medium ring-1 ring-zinc-300 hover:bg-zinc-50" href={backendUrl(`/api/v1/orders/${id}/picking-slip.pdf`)} target="_blank" rel="noreferrer">
-            Picking slip (PDF)
-          </a>
+          <span className="flex flex-wrap gap-2">
+            {!h.paid_at && !["draft", "cancelled"].includes(h.status) && canSell ? (
+              <Button variant="secondary" busy={action.busy} onClick={sendPayLink}>
+                Send payment link
+              </Button>
+            ) : null}
+            <a className="inline-flex min-h-10 items-center rounded-lg px-4 text-sm font-medium ring-1 ring-zinc-300 hover:bg-zinc-50" href={backendUrl(`/api/v1/orders/${id}/picking-slip.pdf`)} target="_blank" rel="noreferrer">
+              Picking slip (PDF)
+            </a>
+          </span>
         }
       >
         {o.reference} <StatusBadge status={h.status} />
@@ -208,6 +222,10 @@ export default function OrderPage() {
                   <dd>{dateTime(h.dispatched_at)}</dd>
                 </div>
               ) : null}
+              <div>
+                <dt className="text-zinc-500">Payment</dt>
+                <dd>{h.paid_at ? `Paid ${dateTime(h.paid_at)}` : "Not paid online"}</dd>
+              </div>
               <div>
                 <dt className="text-zinc-500">Accounting</dt>
                 <dd>

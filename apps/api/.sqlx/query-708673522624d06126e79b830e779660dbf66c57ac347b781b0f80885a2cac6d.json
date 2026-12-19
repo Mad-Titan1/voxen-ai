@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update subscriptions set status = $1,\n                   provider_ref = coalesce($2, provider_ref),\n                   email_token = coalesce($3, email_token),\n                   current_period_end = coalesce($4, current_period_end)\n                 where provider_customer_ref = $5 or ($2::text is not null and provider_ref = $2)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Timestamptz",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "708673522624d06126e79b830e779660dbf66c57ac347b781b0f80885a2cac6d"
+}

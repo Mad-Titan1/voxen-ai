@@ -1,0 +1,7 @@
+#cloud-config
+# The Python voice agent (apps/voice-agent) runs here as a container.
+package_update: true
+packages: [docker.io, jq]
+runcmd:
+  - systemctl enable --now docker
+  - mkdir -p /opt/voxen-agent

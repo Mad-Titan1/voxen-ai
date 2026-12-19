@@ -285,6 +285,108 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/admin/reviews": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Flagged calls across all suppliers, newest first. */
+        get: operations["admin_reviews"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/reviews/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Closes (or reopens) a flagged call. */
+        patch: operations["admin_update_review"];
+        trace?: never;
+    };
+    "/api/v1/admin/suppliers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every supplier with this month's usage and open QA flags. */
+        get: operations["admin_suppliers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/audit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Who did what, newest first (owner only). */
+        get: operations["dashboard_audit_log"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Plan, subscription status and this month's usage. */
+        get: operations["dashboard_billing"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/billing/subscribe": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Starts a subscription on Paystack (owner only). */
+        post: operations["dashboard_subscribe"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/calls": {
         parameters: {
             query?: never;
@@ -596,6 +698,23 @@ export interface paths {
         patch: operations["dashboard_update_line"];
         trace?: never;
     };
+    "/api/v1/orders/{id}/payment-link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Makes a payment link for an order and sends it to the customer. */
+        post: operations["dashboard_create_payment_link"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/orders/{id}/picking-slip.pdf": {
         parameters: {
             query?: never;
@@ -607,6 +726,43 @@ export interface paths {
         get: operations["dashboard_picking_slip"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/privacy/erase": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Erases one person: contact details, recordings, transcripts, message addresses.
+         *     Orders and invoices stay (SARS), without the person's name.
+         */
+        post: operations["dashboard_erase"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/privacy/lookup": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Everything Voxen holds about one phone number or email (owner only). */
+        post: operations["dashboard_lookup"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1205,8 +1361,79 @@ export interface components {
             /** @description What the caller said, kept for QA. */
             spoken_text?: string | null;
         };
+        AdminReview: {
+            /** Format: uuid */
+            call_id: string;
+            /** Format: date-time */
+            call_started_at: string;
+            call_summary?: string | null;
+            /** Format: uuid */
+            id: string;
+            issues: components["schemas"]["Issue"][];
+            resolution_note?: string | null;
+            reviewer: string;
+            /** Format: int32 */
+            score?: number | null;
+            status: string;
+            /** Format: uuid */
+            supplier_id: string;
+            supplier_name: string;
+        };
+        AdminSupplier: {
+            /** Format: int64 */
+            calls_month: number;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: uuid */
+            id: string;
+            /** Format: int64 */
+            minutes_month: number;
+            name: string;
+            /** Format: int64 */
+            open_reviews: number;
+            /** Format: int64 */
+            orders_month: number;
+            plan: string;
+            /** Format: int64 */
+            staff: number;
+            /** @description trialing | active | past_due | cancelled */
+            status: string;
+        };
         ApproveReq: {
             approved: boolean;
+        };
+        AuditEntry: {
+            action: string;
+            actor: string;
+            /** Format: date-time */
+            at: string;
+            entity: string;
+            /** Format: uuid */
+            entity_id?: string | null;
+            /** Format: uuid */
+            id: string;
+        };
+        AuditList: {
+            entries: components["schemas"]["AuditEntry"][];
+            /** Format: int64 */
+            total: number;
+        };
+        BillingOut: {
+            can_edit: boolean;
+            /** Format: date-time */
+            current_period_end?: string | null;
+            /** Format: int64 */
+            included_minutes?: number | null;
+            /** @description False when Paystack isn't set up: subscribing is simulated. */
+            live: boolean;
+            /** @description Who makes payment links for customers: yoco | paystack | fake */
+            payment_links: string;
+            /** @description trial | starter | growth | scale */
+            plan: string;
+            plans: components["schemas"]["PlanOut"][];
+            /** @description trialing | active | past_due | cancelled */
+            status: string;
+            usage: components["schemas"]["Usage"];
         };
         CallDetail: {
             call: components["schemas"]["CallRow"];
@@ -1523,6 +1750,18 @@ export interface components {
             /** Format: int64 */
             vat_cents: number;
         };
+        /** @description One problem found in a call. */
+        Issue: {
+            /** @description One sentence a supplier can act on, quoting the call where useful. */
+            detail: string;
+            /**
+             * @description wrong_price | wrong_product | wrong_quantity | missed_confirmation | rude | made_up_info |
+             *     card_details | misunderstanding | unfinished_order | tool_error | handoff_missed | other
+             */
+            kind: string;
+            /** @description low | medium | high */
+            severity: string;
+        };
         LineRes: {
             added: boolean;
             description: string;
@@ -1656,6 +1895,8 @@ export interface components {
             invoice_id?: string | null;
             /** Format: int64 */
             order_number?: number | null;
+            /** Format: date-time */
+            paid_at?: string | null;
             status: string;
             /** Format: int64 */
             subtotal_cents: number;
@@ -1714,6 +1955,25 @@ export interface components {
             status: string;
             /** Format: int64 */
             total_cents: number;
+        };
+        PaymentLinkOut: {
+            /** Format: int64 */
+            amount_cents: number;
+            /** Format: uuid */
+            id: string;
+            /** @description yoco | paystack | fake */
+            provider: string;
+            /** @description open | paid | expired | cancelled */
+            status: string;
+            url: string;
+        };
+        PlanOut: {
+            code: string;
+            /** Format: int64 */
+            minutes: number;
+            name: string;
+            /** Format: int64 */
+            price_cents: number;
         };
         PriceKey: {
             /** Format: int32 */
@@ -1825,6 +2085,11 @@ export interface components {
             suggestion_lines: number;
             /** Format: int64 */
             suggestion_value_cents: number;
+        };
+        ReviewUpdate: {
+            note?: string | null;
+            /** @description resolved | dismissed | open */
+            status: string;
         };
         RoleReq: {
             role: string;
@@ -2027,6 +2292,36 @@ export interface components {
             synced_at?: string | null;
             warehouse: string;
         };
+        SubjectContact: {
+            business_name?: string | null;
+            /** Format: uuid */
+            id: string;
+            name: string;
+        };
+        SubjectReport: {
+            /** Format: int64 */
+            calls: number;
+            contacts: components["schemas"]["SubjectContact"][];
+            /** @description What we searched for, as stored (e.g. +27821234567). */
+            matched: string;
+            /** Format: int64 */
+            messages: number;
+            /**
+             * Format: int64
+             * @description Orders are kept for SARS (5 years); erasing only unlinks the person.
+             */
+            orders: number;
+            /** Format: int64 */
+            recordings: number;
+            /** Format: int64 */
+            transcript_lines: number;
+        };
+        SubjectReq: {
+            /** @description For erase: must be the word ERASE. */
+            confirm?: string | null;
+            /** @description Phone number in any South African format, or an email address. */
+            who: string;
+        };
         SubmitRes: {
             confirmation_channel?: string | null;
             /** Format: date */
@@ -2039,6 +2334,14 @@ export interface components {
             status: string;
             /** Format: int64 */
             total_incl_vat_cents: number;
+        };
+        SubscribeReq: {
+            /** @description starter | growth | scale */
+            plan: string;
+        };
+        SubscribeRes: {
+            /** @description Send the browser here (Paystack's page, or back to Settings in test mode). */
+            url: string;
         };
         Substitute: {
             description: string;
@@ -2204,6 +2507,19 @@ export interface components {
         UpdateLineReq: {
             /** Format: int32 */
             qty: number;
+        };
+        Usage: {
+            /** Format: int64 */
+            calls: number;
+            /**
+             * Format: int64
+             * @description Rounded up per call, like phone billing.
+             */
+            minutes: number;
+            /** @description First day of the month, SAST. */
+            month: string;
+            /** Format: int64 */
+            orders: number;
         };
         UsualItem: {
             description: string;
@@ -2635,6 +2951,134 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AccountingOut"];
+                };
+            };
+        };
+    };
+    admin_reviews: {
+        parameters: {
+            query?: {
+                /** @description open | resolved | dismissed (default open) */
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminReview"][];
+                };
+            };
+        };
+    };
+    admin_update_review: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewUpdate"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    admin_suppliers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminSupplier"][];
+                };
+            };
+        };
+    };
+    dashboard_audit_log: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AuditList"];
+                };
+            };
+        };
+    };
+    dashboard_billing: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BillingOut"];
+                };
+            };
+        };
+    };
+    dashboard_subscribe: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubscribeReq"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubscribeRes"];
                 };
             };
         };
@@ -3184,6 +3628,33 @@ export interface operations {
             };
         };
     };
+    dashboard_create_payment_link: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentLinkOut"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     dashboard_picking_slip: {
         parameters: {
             query?: never;
@@ -3201,6 +3672,52 @@ export interface operations {
                 };
                 content: {
                     "application/pdf": unknown;
+                };
+            };
+        };
+    };
+    dashboard_erase: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubjectReq"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubjectReport"];
+                };
+            };
+        };
+    };
+    dashboard_lookup: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SubjectReq"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SubjectReport"];
                 };
             };
         };

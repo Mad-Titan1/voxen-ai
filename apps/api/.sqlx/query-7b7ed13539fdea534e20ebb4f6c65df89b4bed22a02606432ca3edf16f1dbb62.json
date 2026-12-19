@@ -1,0 +1,21 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select (settings->>'recording_retention_days')::bigint from suppliers where id = current_supplier_id()",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "int8",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": []
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "7b7ed13539fdea534e20ebb4f6c65df89b4bed22a02606432ca3edf16f1dbb62"
+}

@@ -1,0 +1,47 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select o.status as \"status!\", o.total_cents as \"total_cents!\",\n                  (select count(*) from order_lines l where l.order_id = o.id) as \"lines!\"\n           from orders o where o.call_id = $1 order by o.created_at desc limit 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "status!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "status"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "total_cents!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "total_cents"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "lines!",
+        "type_info": "Int8",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      null
+    ]
+  },
+  "hash": "df707c29a0685229118b98d3fa89c5629dad23e3fbdefa54289288a75d8ffd46"
+}

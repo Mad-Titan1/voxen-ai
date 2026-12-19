@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update payment_links set status = 'expired' where status = 'open' and created_at < $1::timestamptz - interval '14 days'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Timestamptz"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "42022d6562f85f62a8542e05685b5cbee3e28e819785f605261f75a070bcd4be"
+}

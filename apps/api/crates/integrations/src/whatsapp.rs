@@ -20,6 +20,8 @@ pub mod templates {
     pub const INVOICE: &str = "voxen_invoice";
     /// Body: {{1}} staff alert text. Sent to the supplier's own alert number.
     pub const STAFF_ALERT: &str = "voxen_staff_alert";
+    /// Body: {{1}} business name, {{2}} order ref, {{3}} amount, {{4}} payment link.
+    pub const PAYMENT_LINK: &str = "voxen_payment_link";
 }
 
 #[derive(Debug, Clone)]

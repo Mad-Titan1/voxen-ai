@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select a.payment_type as \"payment_type?\", (s.settings->>'auto_payment_links') as auto\n           from orders o join suppliers s on s.id = o.supplier_id\n           left join customer_accounts a on a.id = o.customer_account_id where o.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "payment_type?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "payment_type"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "auto",
+        "type_info": "Text",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      null
+    ]
+  },
+  "hash": "099beabc8e2b072ce4d4021f66e8dcd64e0e824b7191af6771a0a336e6b249a1"
+}

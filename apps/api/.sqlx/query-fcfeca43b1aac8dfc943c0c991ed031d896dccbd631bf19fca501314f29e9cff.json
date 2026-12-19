@@ -1,0 +1,59 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select speaker as \"speaker!\", coalesce(text_english, text_original) as text, tool_name, tool_payload\n           from call_turns where call_id = $1 order by coalesce(started_ms, 0), created_at",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "speaker!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "call_turns",
+            "name": "speaker"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "text",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "tool_name",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "call_turns",
+            "name": "tool_name"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "tool_payload",
+        "type_info": "Jsonb",
+        "origin": {
+          "Table": {
+            "table": "call_turns",
+            "name": "tool_payload"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      false,
+      null,
+      true,
+      true
+    ]
+  },
+  "hash": "fcfeca43b1aac8dfc943c0c991ed031d896dccbd631bf19fca501314f29e9cff"
+}

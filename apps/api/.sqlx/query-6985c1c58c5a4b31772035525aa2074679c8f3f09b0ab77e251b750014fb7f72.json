@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update calls set recording_url = null, recording_deleted_at = $1\n             where recording_url is not null and started_at < $1::timestamptz - make_interval(days => $2::int)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Timestamptz",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "6985c1c58c5a4b31772035525aa2074679c8f3f09b0ab77e251b750014fb7f72"
+}

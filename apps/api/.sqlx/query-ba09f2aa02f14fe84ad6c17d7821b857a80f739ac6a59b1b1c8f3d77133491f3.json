@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update customer_contacts set name = 'Erased', phone_e164 = null, email = null,\n           whatsapp_opt_in = false, can_order = false, erased_at = now()\n         where id = any($1)",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "UuidArray"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "ba09f2aa02f14fe84ad6c17d7821b857a80f739ac6a59b1b1c8f3d77133491f3"
+}

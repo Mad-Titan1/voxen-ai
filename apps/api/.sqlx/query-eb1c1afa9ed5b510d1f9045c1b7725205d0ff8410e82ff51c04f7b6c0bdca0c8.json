@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into call_reviews (supplier_id, call_id, reviewer, score, issues, flagged)\n         values ($1, $2, $3, $4, $5, $6) on conflict (call_id) do nothing",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Text",
+        "Int4",
+        "Jsonb",
+        "Bool"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "eb1c1afa9ed5b510d1f9045c1b7725205d0ff8410e82ff51c04f7b6c0bdca0c8"
+}

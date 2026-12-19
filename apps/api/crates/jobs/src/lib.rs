@@ -30,6 +30,12 @@ pub mod queues {
     pub const ACCOUNTING_INVOICE: &str = "accounting_invoice";
     /// Payload: `{"supplier_id"}`. Phase 7, scheduled.
     pub const ACCOUNTING_SYNC: &str = "accounting_sync";
+    /// Payload: `{"supplier_id", "call_id"}`. Phase 8: QA review of a finished call.
+    pub const CALL_REVIEW: &str = "call_review";
+    /// Payload: `{"supplier_id"}`. Phase 8: daily retention and usage.
+    pub const MAINTENANCE: &str = "maintenance";
+    /// Payload: `{"supplier_id", "order_id", "link_id"}`. Phase 8.
+    pub const PAYMENT_LINK_NOTICE: &str = "payment_link_notice";
     /// Payload: `{"supplier_id", "invoice_id"}`.
     pub const INVOICE_NOTICE: &str = "invoice_notice";
     /// Payload: `{}`. Phase 8, nightly.

@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update calls set qa_flagged = true where id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "3af8ab59a958b5f909a9d646963695f1309bf797d36fa66799ed5519dbb43523"
+}

@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update calls set summary = null, transcript_deleted_at = $1\n           where transcript_deleted_at is null and started_at < $1::timestamptz - make_interval(days => $2::int)\n           returning id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "calls",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Timestamptz",
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "d9961e3255dd16345fd5e5c6cf4b41c9ab08088a30ce79d0c4aac7e8988c0f37"
+}

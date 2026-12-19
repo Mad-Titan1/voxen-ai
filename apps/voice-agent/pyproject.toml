@@ -11,6 +11,7 @@ dependencies = [
     "livekit-plugins-google==1.9.2",
     "livekit-plugins-openai==1.9.2",
     "pydantic-settings==2.16.4",
+    "sentry-sdk>=3.1.0",
 ]
 
 [project.scripts]

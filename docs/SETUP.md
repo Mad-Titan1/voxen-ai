@@ -225,6 +225,37 @@ into tax invoices. If you'd rather Voxen issue SARS tax invoices itself, choose
 "Voxen" under **Who makes tax invoices?** (your VAT number and address must be set
 under Settings → Business).
 
+## Phase 8: billing, payment links, call reviews, monitoring (all optional)
+
+Everything works without these keys: billing runs in test mode, payment links open a
+pretend page, and call reviews use rule checks only.
+
+**Yoco (payment links for cash-on-delivery customers)**
+1. Sign up at https://www.yoco.com/za/ and open the **Yoco portal** → **Sales** → **Payment gateway**.
+2. Copy the **test secret key** (starts `sk_test_`) into `YOCO_SECRET_KEY`.
+3. Webhooks: in the same area add `https://<your API address>/webhooks/yoco` and copy the
+   signing secret (starts `whsec_`) into `YOCO_WEBHOOK_SECRET`. (Needs a public address,
+   so do this once Voxen is hosted.)
+
+**Paystack (Voxen's own subscriptions)**
+1. Sign up at https://paystack.com/za and stay in **Test mode**.
+2. **Settings → API Keys & Webhooks**: copy the test secret key into `PAYSTACK_SECRET_KEY`,
+   and set the webhook URL to `https://<your API address>/webhooks/paystack`.
+3. **Products → Plans → Create plan** three times (Starter R1,499, Growth R2,999, Scale
+   R6,999, monthly). Put each plan code (starts `PLN_`) in `PAYSTACK_PLAN_STARTER`,
+   `PAYSTACK_PLAN_GROWTH`, `PAYSTACK_PLAN_SCALE`.
+
+**Call reviews by Claude** use the same `ANTHROPIC_API_KEY` as the agent. Set
+`QA_LLM_MODEL=claude-haiku-5-5` for a much cheaper review per call.
+
+**Sentry (error alerts)**
+1. Sign up at https://sentry.io (free plan), create a project of type **Rust**.
+2. Copy the DSN into `SENTRY_DSN`. The voice agent uses the same variable.
+
+**Becoming the founder admin:** after you sign in once, run
+`psql "$DATABASE_URL" -c "insert into platform_admins (user_id) select id from users where email = 'you@example.com'"`
+and turn on the authenticator app. **Founder admin** then appears in the menu.
+
 ## Keys for later phases
 
 When we reach each phase, this guide gets the exact steps and the `.env` line each

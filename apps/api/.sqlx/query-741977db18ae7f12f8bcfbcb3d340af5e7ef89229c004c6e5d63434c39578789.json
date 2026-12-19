@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update orders set paid_at = now() where id = $1 and paid_at is null",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "741977db18ae7f12f8bcfbcb3d340af5e7ef89229c004c6e5d63434c39578789"
+}

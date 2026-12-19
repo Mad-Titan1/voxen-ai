@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update calls set from_e164 = null, summary = null, recording_url = null,\n           recording_deleted_at = coalesce(recording_deleted_at, now()), transcript_deleted_at = now()\n         where from_e164 = $1 returning id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "calls",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "a8f59cf4a855d4e4a1d8fca824beef80195ff29b871ee16628471a57fc2ba9cd"
+}
