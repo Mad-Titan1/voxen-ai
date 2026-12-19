@@ -53,6 +53,18 @@ async fn main() -> anyhow::Result<()> {
             .await;
         });
     }
+    if std::env::var("JOBS_ENABLED").map_or(true, |v| v != "false") {
+        let sched = state.clone();
+        tokio::spawn(async move {
+            let mut tick = tokio::time::interval(std::time::Duration::from_secs(60));
+            loop {
+                tick.tick().await;
+                if let Err(e) = server::accounting::queue_due_syncs(&sched).await {
+                    tracing::warn!(error = %e, "could not queue accounting syncs");
+                }
+            }
+        });
+    }
     let app = server::router(state);
     let listener = tokio::net::TcpListener::bind(("0.0.0.0", port)).await?;
     tracing::info!("API listening on http://localhost:{port}");

@@ -1,0 +1,28 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select supplier_id from accounting_connections\n         where status = 'connected' and (last_sync_at is null or last_sync_at < now() - make_interval(mins => $1))",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "supplier_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "accounting_connections",
+            "name": "supplier_id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Int4"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "b57963b6948e5d329d7da0e4575a5948841bfcac47f5f73865a0bb48a99a061c"
+}

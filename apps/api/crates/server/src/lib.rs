@@ -1,12 +1,14 @@
 //! Voxen HTTP API (axum): health, OpenAPI, the voice agent's tools (`/agent/v1/*`),
 //! sign-in (`/auth/*`) and the dashboard (`/api/v1/*`).
 
+pub mod accounting;
 pub mod accounting_hooks;
 pub mod agent;
 pub mod auth;
 pub mod config;
 pub mod dash_misc;
 pub mod dash_orders;
+pub mod invoices;
 pub mod notify;
 pub mod pdf;
 pub mod webhooks;
@@ -88,6 +90,17 @@ pub struct Health {
         dash_orders::import_fallback,
         dash_orders::list_tasks,
         dash_orders::update_task,
+        accounting::get_accounting,
+        accounting::update_accounting_settings,
+        accounting::connect_sage,
+        accounting::xero_start,
+        accounting::sync_now,
+        accounting::disconnect,
+        invoices::list_invoices,
+        invoices::invoice_detail,
+        invoices::invoice_pdf,
+        invoices::create_credit_note,
+        invoices::credit_note_pdf,
         dash_misc::list_calls,
         dash_misc::call_detail,
         dash_misc::call_recording,
@@ -207,6 +220,8 @@ pub fn router(state: AppState) -> Router {
         .merge(auth::routes())
         .merge(dash_orders::routes())
         .merge(dash_misc::routes())
+        .merge(accounting::routes())
+        .merge(invoices::routes())
         .layer(tower_http::trace::TraceLayer::new_for_http())
         .with_state(state)
 }

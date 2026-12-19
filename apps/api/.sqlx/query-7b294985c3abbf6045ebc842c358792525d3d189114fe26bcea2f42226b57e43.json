@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update suppliers set settings = settings || $2, updated_at = now() where id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7b294985c3abbf6045ebc842c358792525d3d189114fe26bcea2f42226b57e43"
+}

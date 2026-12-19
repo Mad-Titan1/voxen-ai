@@ -180,6 +180,111 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/accounting": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Accounting connections and who issues tax invoices. */
+        get: operations["dashboard_get_accounting"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/accounting/sage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Connects Sage Business Cloud Accounting (South Africa) with the business's Sage login.
+         *     The password is encrypted before it is stored.
+         */
+        post: operations["dashboard_connect_sage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/accounting/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Chooses who issues tax invoices, and the codes the accounting system needs. */
+        patch: operations["dashboard_update_accounting_settings"];
+        trace?: never;
+    };
+    "/api/v1/accounting/xero/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Starts connecting Xero: returns the Xero sign-in page to send the browser to. */
+        post: operations["dashboard_xero_start"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/accounting/{provider}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Disconnects and forgets the login or tokens. Orders already sent keep their references. */
+        delete: operations["dashboard_disconnect"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/accounting/{provider}/sync": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Pulls customers, products, prices and stock now (runs in the background). */
+        post: operations["dashboard_sync_now"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/calls": {
         parameters: {
             query?: never;
@@ -249,6 +354,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/credit-notes/{id}/pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A credit note as a PDF. */
+        get: operations["dashboard_credit_note_pdf"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/customers": {
         parameters: {
             query?: never;
@@ -296,6 +418,74 @@ export interface paths {
         put?: never;
         /** Adds a person who may call in for this account. */
         post: operations["dashboard_add_contact"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Tax invoices Voxen issued, newest first. */
+        get: operations["dashboard_list_invoices"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One invoice with its lines and credit notes. */
+        get: operations["dashboard_invoice_detail"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/{id}/credit-notes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Credits returned goods against an invoice. */
+        post: operations["dashboard_create_credit_note"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/invoices/{id}/pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The invoice as a PDF. */
+        get: operations["dashboard_invoice_pdf"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -977,6 +1167,27 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        AccountingOut: {
+            can_edit: boolean;
+            connections: components["schemas"]["ConnectionSummary"][];
+            /** @description accounting (Sage/Xero makes invoices) | voxen (Voxen issues SARS tax invoices) | none */
+            invoicing: string;
+            sage_available: boolean;
+            xero_available: boolean;
+        };
+        AccountingSettingsReq: {
+            /** @description accounting | voxen | none */
+            invoicing?: string | null;
+            /**
+             * Format: int64
+             * @description Sage tax type id for 15% sales.
+             */
+            sage_tax_type_id?: number | null;
+            /** @description Xero revenue account code (default 200). */
+            xero_sales_account?: string | null;
+            /** @description Xero tax type for 15% sales (default OUTPUT). */
+            xero_tax_type?: string | null;
+        };
         ActionReq: {
             /** @description One of the order's `actions`. */
             action: string;
@@ -1029,6 +1240,21 @@ export interface components {
         CodeReq: {
             code: string;
         };
+        CompanyOut: {
+            id: string;
+            name: string;
+        };
+        ConnectionSummary: {
+            company_name?: string | null;
+            last_error?: string | null;
+            /** Format: date-time */
+            last_sync_at?: string | null;
+            last_sync_counts?: Record<string, never> | null;
+            /** @description sage_za | xero */
+            provider: string;
+            /** @description disconnected | connecting | connected | error */
+            status: string;
+        };
         ContactReq: {
             can_hear_balance?: boolean;
             can_order?: boolean;
@@ -1064,6 +1290,33 @@ export interface components {
         CreateOrderRes: {
             /** Format: uuid */
             order_id: string;
+        };
+        CreditLine: {
+            /** @description Position of the line on the invoice, from 0. */
+            line: number;
+            /** Format: int32 */
+            qty: number;
+        };
+        CreditNoteOut: components["schemas"]["CreditNoteRow"] & {
+            display_number: string;
+        };
+        CreditNoteReq: {
+            lines: components["schemas"]["CreditLine"][];
+            /** @description Printed on the credit note, e.g. "2 cases returned damaged". */
+            reason: string;
+        };
+        CreditNoteRow: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            invoice_id: string;
+            /** Format: date-time */
+            issued_at: string;
+            /** Format: int64 */
+            number: number;
+            reason: string;
+            /** Format: int64 */
+            total_cents: number;
         };
         CustomerDetail: {
             account_code: string;
@@ -1220,6 +1473,56 @@ export interface components {
             dev_link?: string | null;
             team: components["schemas"]["TeamMember"][];
         };
+        InvoiceDetail: {
+            credit_notes: components["schemas"]["CreditNoteOut"][];
+            display_number: string;
+            invoice: components["schemas"]["InvoiceRow"];
+            lines: components["schemas"]["InvoiceLine"][];
+        };
+        InvoiceLine: {
+            /**
+             * Format: int64
+             * @description Not yet credited.
+             */
+            creditable_qty: number;
+            description: string;
+            /** Format: int64 */
+            line_total_excl_vat_cents: number;
+            /** Format: int64 */
+            qty: number;
+            sku: string;
+            /** Format: int64 */
+            unit_price_excl_vat_cents: number;
+        };
+        InvoiceList: {
+            invoices: components["schemas"]["InvoiceRow"][];
+            /** Format: int64 */
+            total: number;
+        };
+        InvoiceRow: {
+            /**
+             * Format: int64
+             * @description Total of credit notes against it.
+             */
+            credited_cents: number;
+            /** Format: uuid */
+            customer_account_id?: string | null;
+            customer_name?: string | null;
+            /** Format: uuid */
+            id: string;
+            /** Format: date-time */
+            issued_at: string;
+            /** Format: int64 */
+            number: number;
+            /** Format: uuid */
+            order_id?: string | null;
+            /** Format: int64 */
+            subtotal_cents: number;
+            /** Format: int64 */
+            total_cents: number;
+            /** Format: int64 */
+            vat_cents: number;
+        };
         LineRes: {
             added: boolean;
             description: string;
@@ -1323,6 +1626,9 @@ export interface components {
         };
         OrderHead: {
             account_code?: string | null;
+            accounting_error?: string | null;
+            accounting_invoice_ref?: string | null;
+            accounting_status: string;
             /** Format: uuid */
             call_id?: string | null;
             /** Format: date-time */
@@ -1346,6 +1652,8 @@ export interface components {
             hold_reason?: string | null;
             /** Format: uuid */
             id: string;
+            /** Format: uuid */
+            invoice_id?: string | null;
             /** Format: int64 */
             order_number?: number | null;
             status: string;
@@ -1551,6 +1859,19 @@ export interface components {
             days: components["schemas"]["RouteDayIn"][];
             name: string;
         };
+        SageConnectReq: {
+            /** @description Needed when the login has more than one company. */
+            company_id?: string | null;
+            password: string;
+            /** @description The email you sign in to Sage Accounting with. */
+            username: string;
+        };
+        SageConnectRes: {
+            accounting: components["schemas"]["AccountingOut"];
+            /** @description When the login has several companies and none was chosen. */
+            companies: components["schemas"]["CompanyOut"][];
+            connected: boolean;
+        };
         SearchHit: {
             /** Format: float */
             confidence: number;
@@ -1687,6 +2008,10 @@ export interface components {
             language: string;
             /** Format: uuid */
             supplier_id: string;
+        };
+        StartRes: {
+            /** @description Send the browser here. */
+            url: string;
         };
         StockReq: {
             /** Format: int32 */
@@ -2188,6 +2513,132 @@ export interface operations {
             };
         };
     };
+    dashboard_get_accounting: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountingOut"];
+                };
+            };
+        };
+    };
+    dashboard_connect_sage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SageConnectReq"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SageConnectRes"];
+                };
+            };
+        };
+    };
+    dashboard_update_accounting_settings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AccountingSettingsReq"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountingOut"];
+                };
+            };
+        };
+    };
+    dashboard_xero_start: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StartRes"];
+                };
+            };
+        };
+    };
+    dashboard_disconnect: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                provider: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountingOut"];
+                };
+            };
+        };
+    };
+    dashboard_sync_now: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                provider: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountingOut"];
+                };
+            };
+        };
+    };
     dashboard_list_calls: {
         parameters: {
             query?: {
@@ -2304,6 +2755,27 @@ export interface operations {
             };
         };
     };
+    dashboard_credit_note_pdf: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/pdf": unknown;
+                };
+            };
+        };
+    };
     dashboard_list_customers: {
         parameters: {
             query?: {
@@ -2417,6 +2889,101 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CustomerFull"];
+                };
+            };
+        };
+    };
+    dashboard_list_invoices: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceList"];
+                };
+            };
+        };
+    };
+    dashboard_invoice_detail: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceDetail"];
+                };
+            };
+        };
+    };
+    dashboard_create_credit_note: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreditNoteReq"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InvoiceDetail"];
+                };
+            };
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    dashboard_invoice_pdf: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/pdf": unknown;
                 };
             };
         };

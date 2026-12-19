@@ -133,6 +133,20 @@ fn actions_for(status: &str) -> Vec<String> {
     a.iter().map(|s| (*s).to_string()).collect()
 }
 
+/// Status actions plus "push_to_accounting" when the last write failed.
+fn actions_for_head(head: &d::OrderHead) -> Vec<String> {
+    let mut a = actions_for(&head.status);
+    if matches!(head.accounting_status.as_str(), "failed" | "pending")
+        && !matches!(
+            head.status.as_str(),
+            "draft" | "cancelled" | "awaiting_confirmation" | "on_hold"
+        )
+    {
+        a.push("push_to_accounting".into());
+    }
+    a
+}
+
 async fn detail(conn: &mut PgConnection, id: Uuid) -> Result<OrderDetail, ApiError> {
     let order = d::order_head(conn, id)
         .await?
@@ -143,7 +157,7 @@ async fn detail(conn: &mut PgConnection, id: Uuid) -> Result<OrderDetail, ApiErr
     Ok(OrderDetail {
         reference: db::messaging::order_ref(order.order_number, id),
         editable: EDITABLE.contains(&order.status.as_str()),
-        actions: actions_for(&order.status),
+        actions: actions_for_head(&order),
         order,
         lines,
         holds,
@@ -377,7 +391,7 @@ pub async fn order_action(
     let head = d::order_head(&mut tx, id)
         .await?
         .ok_or(ApiError::NotFound("order"))?;
-    if !actions_for(&head.status).contains(&req.action) {
+    if !actions_for_head(&head).contains(&req.action) {
         return Err(ApiError::Conflict(format!(
             "Can't {} an order that is {}.",
             req.action.replace('_', " "),
@@ -466,6 +480,11 @@ pub async fn order_action(
                 None,
             )
             .await?
+        }
+        "push_to_accounting" => {
+            staff.require(&["accounts"])?;
+            crate::accounting::requeue_push(&mut tx, sid, id).await?;
+            true
         }
         _ => false,
     };

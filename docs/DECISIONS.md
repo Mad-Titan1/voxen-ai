@@ -138,3 +138,25 @@ Where the build brief was open, this is what we chose and why. Newest at the bot
     in progress or abandoned) don't.
 44. **500 errors never show internal details** to the browser or caller; they go to
     the log.
+45. **Sage SA uses its own API** (accounting.sageone.co.za/api/2.0.0), not the global
+    Sage API. It authenticates with HTTP Basic (the supplier's Sage login, stored
+    encrypted) plus Voxen's API key. Field names were written from Sage's docs and
+    must be checked against a Sage sandbox before the first pilot.
+46. **Xero has no sales orders.** A confirmed order becomes a DRAFT sales invoice;
+    dispatch makes it AUTHORISED. Writes send an `Idempotency-Key`, and refresh
+    tokens rotate on every refresh, so each refresh is committed straight away.
+47. **One accounting system per supplier at a time.** Connecting a second is refused
+    until the first is disconnected.
+48. **Voxen always issues full tax invoices** (never abridged), even under R5,000,
+    so customers can always claim input VAT.
+49. **Invoice and credit note numbers are gap-free** per supplier: a counter row is
+    locked inside the issuing transaction, so a rolled-back issue gives the number back.
+    Invoices and credit notes can't be updated or deleted (database trigger).
+50. **Totals check:** after writing to Sage/Xero we compare their total with ours;
+    a difference of more than 1 cent makes a task for staff instead of silently passing.
+51. **Accounting failures:** temporary errors retry quietly; after 3 tries, or at once
+    for something only a person can fix (wrong password, unlinked customer), staff get
+    one task and one alert per order, never one per retry.
+52. **Sync pulls, never pushes master data:** customers, products, default prices and
+    stock come from the accounting system every 30 minutes (ACCOUNTING_SYNC_MINUTES).
+    Voxen-only fields (spoken names, contacts' languages) are never overwritten.

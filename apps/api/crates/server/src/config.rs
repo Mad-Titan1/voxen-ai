@@ -3,6 +3,7 @@
 
 use std::time::Duration;
 
+use integrations::accounting::{FakeAccounting, XeroApp};
 use integrations::crypto::Sealer;
 use integrations::email::Email;
 use integrations::whatsapp::WhatsApp;
@@ -29,6 +30,17 @@ pub struct Config {
     pub google_client_secret: Option<String>,
     /// Owners and platform admins must use an authenticator app.
     pub require_totp: bool,
+    /// Integrator key for Sage Business Cloud Accounting (South Africa).
+    pub sage_api_key: Option<String>,
+    /// Xero OAuth app.
+    pub xero: Option<XeroApp>,
+    /// OAuth providers send people back to `{oauth_redirect_base}/{provider}/callback`.
+    pub oauth_redirect_base: String,
+    /// When set, every accounting connection talks to this in-memory book instead
+    /// (tests, and development with ACCOUNTING_FAKE=true).
+    pub accounting_fake: Option<FakeAccounting>,
+    /// How often to pull customers, products, prices and stock.
+    pub accounting_sync_minutes: i32,
 }
 
 fn env(name: &str) -> Option<String> {
@@ -73,6 +85,24 @@ impl Config {
                 || env("APP_ENV").as_deref() == Some("production"),
                 |v| v == "true",
             ),
+            sage_api_key: env("SAGE_ZA_API_KEY"),
+            xero: match (env("XERO_CLIENT_ID"), env("XERO_CLIENT_SECRET")) {
+                (Some(id), Some(secret)) => Some(XeroApp::new(&id, &secret)),
+                _ => None,
+            },
+            oauth_redirect_base: env("OAUTH_REDIRECT_BASE").unwrap_or_else(|| {
+                format!(
+                    "{}/oauth",
+                    env("API_PUBLIC_URL")
+                        .or_else(|| env("API_BASE_URL"))
+                        .unwrap_or_else(|| "http://localhost:8080".into())
+                )
+            }),
+            accounting_fake: (env("ACCOUNTING_FAKE").as_deref() == Some("true"))
+                .then(FakeAccounting::with_sample_data),
+            accounting_sync_minutes: env("ACCOUNTING_SYNC_MINUTES")
+                .and_then(|m| m.parse().ok())
+                .unwrap_or(30),
         }
     }
 
@@ -93,6 +123,11 @@ impl Config {
             google_client_id: None,
             google_client_secret: None,
             require_totp: true,
+            sage_api_key: None,
+            xero: None,
+            oauth_redirect_base: "http://api.test/oauth".into(),
+            accounting_fake: Some(FakeAccounting::default()),
+            accounting_sync_minutes: 30,
         }
     }
 

@@ -1,0 +1,16 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into stock_levels (supplier_id, product_id, warehouse, on_hand, synced_at) values ($1, $2, 'main', $3, now())\n         on conflict (product_id, warehouse) do update set on_hand = excluded.on_hand, synced_at = now(), updated_at = now()\n           where stock_levels.on_hand is distinct from excluded.on_hand",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int4"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "7fdb605067c2387930a8a854fb63da2c1e08a9323e9abb9981d4151aaf157966"
+}

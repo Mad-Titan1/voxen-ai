@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update stock_levels set synced_at = now() where product_id = $1 and warehouse = 'main'",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "aede1b63cb5bee362a3c00729addc052ac65e82fa42a7272fe67f3afb541d950"
+}

@@ -1,0 +1,52 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update accounting_connections set oauth_state = null, updated_at = now()\n         where oauth_state = $1 and updated_at > now() - interval '30 minutes'\n         returning id, supplier_id, provider",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "accounting_connections",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "supplier_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "accounting_connections",
+            "name": "supplier_id"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "provider",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "accounting_connections",
+            "name": "provider"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": [
+      false,
+      false,
+      false
+    ]
+  },
+  "hash": "7eaa08fe47731cf1cd69b52069c078e808458619248c345ea422684a1c129df1"
+}

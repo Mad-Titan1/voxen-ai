@@ -1,0 +1,7 @@
+{
+  "TotalResults": 1,
+  "ReturnedResults": 1,
+  "Results": [
+    { "ID": 7001, "Code": "MZ1001", "Description": "Coca-Cola Original 2L", "PriceExclusive": 19.99, "QuantityOnHand": 48, "Active": true }
+  ]
+}

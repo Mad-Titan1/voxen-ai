@@ -2,6 +2,7 @@
 //! one; the fake is used whenever the keys are missing, so nothing crashes in
 //! development and tests never touch the network.
 
+pub mod accounting;
 pub mod crypto;
 pub mod email;
 pub mod whatsapp;
@@ -15,6 +16,9 @@ pub enum ProviderError {
     /// Retrying won't help (bad number, template not approved, bad key).
     #[error("permanent failure: {0}")]
     Permanent(String),
+    /// The login or token was refused: someone has to connect again.
+    #[error("not authorised: {0}")]
+    Auth(String),
 }
 
 impl ProviderError {

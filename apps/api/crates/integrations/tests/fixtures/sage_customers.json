@@ -1,0 +1,8 @@
+{
+  "TotalResults": 2,
+  "ReturnedResults": 2,
+  "Results": [
+    { "ID": 5001, "Name": "Thabo's Spaza (fixture)", "TaxReference": "4123456789", "Mobile": "0821234567", "Email": "thabo@example.test", "Balance": 12500.5, "CreditLimit": 25000, "Active": true },
+    { "ID": 5002, "Name": "Annelie's Builders (fixture)", "Telephone": "0115550000", "Balance": 0, "CreditLimit": 0, "Active": true }
+  ]
+}

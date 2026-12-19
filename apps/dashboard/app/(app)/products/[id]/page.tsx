@@ -187,7 +187,7 @@ function Stock({ d, onSaved }: { d: Full; onSaved: (f: Full) => void }) {
 function SpokenNames({ d, onSaved }: { d: Full; onSaved: (f: Full) => void }) {
   const canEdit = useCan("sales");
   const [phrase, setPhrase] = useState("");
-  const [language, setLanguage] = useState("en");
+  const [language, setLanguage] = useState("en-ZA");
   const action = useAction();
   return (
     <Card title="What customers call it">
@@ -213,9 +213,9 @@ function SpokenNames({ d, onSaved }: { d: Full; onSaved: (f: Full) => void }) {
         >
           <Input className="w-48 flex-1" required placeholder="e.g. Coke two litre" value={phrase} onChange={(e) => setPhrase(e.target.value)} aria-label="Name" />
           <Select className="w-32" value={language} onChange={(e) => setLanguage(e.target.value)} aria-label="Language">
-            <option value="en">English</option>
-            <option value="af">Afrikaans</option>
-            <option value="zu">isiZulu</option>
+            <option value="en-ZA">English</option>
+            <option value="af-ZA">Afrikaans</option>
+            <option value="zu-ZA">isiZulu</option>
           </Select>
           <Button type="submit" variant="secondary" busy={action.busy}>
             Add

@@ -21,6 +21,10 @@ pub fn queue_names() -> Vec<String> {
         queues::CONFIRMATION_CHECK,
         queues::DISPATCH_NOTICE,
         queues::STAFF_ALERT,
+        queues::INVOICE_NOTICE,
+        queues::ACCOUNTING_PUSH_ORDER,
+        queues::ACCOUNTING_INVOICE,
+        queues::ACCOUNTING_SYNC,
     ]
     .iter()
     .map(|q| (*q).to_string())
@@ -56,6 +60,15 @@ pub async fn handle(state: &AppState, job: Job) -> Result<(), JobError> {
         queues::DISPATCH_NOTICE => {
             send_dispatch_notice(state, sid, uuid_field(&job.payload, "order_id")?).await
         }
+        queues::INVOICE_NOTICE => {
+            send_invoice_notice(
+                state,
+                sid,
+                uuid_field(&job.payload, "order_id")?,
+                uuid_field(&job.payload, "invoice_id")?,
+            )
+            .await
+        }
         queues::STAFF_ALERT => {
             let subject = job
                 .payload
@@ -69,6 +82,20 @@ pub async fn handle(state: &AppState, job: Job) -> Result<(), JobError> {
                 .unwrap_or_default();
             send_staff_alert(state, sid, subject, body, &job.id.to_string()).await
         }
+        queues::ACCOUNTING_PUSH_ORDER => {
+            crate::accounting::push_order(state, sid, uuid_field(&job.payload, "order_id")?, &job)
+                .await
+        }
+        queues::ACCOUNTING_INVOICE => {
+            crate::accounting::invoice_order(
+                state,
+                sid,
+                uuid_field(&job.payload, "order_id")?,
+                &job,
+            )
+            .await
+        }
+        queues::ACCOUNTING_SYNC => crate::accounting::sync(state, sid).await,
         other => Err(JobError::Fail(format!("no handler for queue {other}"))),
     }
 }
@@ -106,6 +133,34 @@ pub fn confirm_token_ok(secret: &str, order_id: Uuid, token: &str) -> bool {
     mac.update(b"confirm-order:");
     mac.update(order_id.as_bytes());
     mac.verify_truncated_left(&given).is_ok() && given.len() == 16
+}
+
+/// A short signed token for a public link to one record (`purpose` keeps links for
+/// different things apart).
+#[must_use]
+pub fn signed_token(secret: &str, purpose: &str, id: Uuid) -> String {
+    let Ok(mut mac) = Hmac::<Sha256>::new_from_slice(secret.as_bytes()) else {
+        return String::new();
+    };
+    mac.update(purpose.as_bytes());
+    mac.update(b":");
+    mac.update(id.as_bytes());
+    hex::encode(&mac.finalize().into_bytes()[..16])
+}
+
+/// Constant-time check of [`signed_token`].
+#[must_use]
+pub fn signed_token_ok(secret: &str, purpose: &str, id: Uuid, token: &str) -> bool {
+    let Ok(given) = hex::decode(token) else {
+        return false;
+    };
+    let Ok(mut mac) = Hmac::<Sha256>::new_from_slice(secret.as_bytes()) else {
+        return false;
+    };
+    mac.update(purpose.as_bytes());
+    mac.update(b":");
+    mac.update(id.as_bytes());
+    given.len() == 16 && mac.verify_truncated_left(&given).is_ok()
 }
 
 /// Queues a staff alert. Call inside the transaction that caused it.
@@ -164,6 +219,27 @@ pub async fn queue_resend_confirmation(
         &json!({"supplier_id": supplier_id, "order_id": order_id, "resend": true}),
         None,
         None,
+    )
+    .await?;
+    Ok(())
+}
+
+/// Sends the customer a link to their tax invoice.
+///
+/// # Errors
+/// Database error.
+pub async fn queue_invoice_notice(
+    conn: &mut PgConnection,
+    supplier_id: Uuid,
+    order_id: Uuid,
+    invoice_id: Uuid,
+) -> Result<(), sqlx::Error> {
+    jobs::enqueue(
+        conn,
+        queues::INVOICE_NOTICE,
+        &json!({"supplier_id": supplier_id, "order_id": order_id, "invoice_id": invoice_id}),
+        None,
+        Some(&format!("invoice-notice:{invoice_id}")),
     )
     .await?;
     Ok(())
@@ -548,6 +624,129 @@ async fn send_dispatch_notice(state: &AppState, sid: Uuid, order_id: Uuid) -> Re
                     &o,
                     "email",
                     templates::DISPATCH_NOTICE,
+                    &email,
+                    "failed",
+                    None,
+                    Some(&e.to_string()),
+                )
+                .await?
+            }
+        }
+    }
+    tx.commit().await?;
+    Ok(())
+}
+
+async fn send_invoice_notice(
+    state: &AppState,
+    sid: Uuid,
+    order_id: Uuid,
+    invoice_id: Uuid,
+) -> Result<(), JobError> {
+    let mut tx = db::begin_tenant(&state.pool, sid)
+        .await
+        .map_err(|e| JobError::Retry(e.to_string()))?;
+    let Some(o) = m::order_for_message(&mut tx, order_id).await? else {
+        return Err(JobError::Fail("order not found".into()));
+    };
+    if already_sent(&mut tx, order_id, templates::INVOICE).await? {
+        return Ok(());
+    }
+    let name = supplier_name(&mut tx).await?;
+    let reference = order_ref(o.order_number, order_id);
+    let Some((number, total)) = sqlx::query!(
+        "select number, total_cents from invoices where id = $1",
+        invoice_id
+    )
+    .fetch_optional(&mut *tx)
+    .await?
+    .map(|r| {
+        (
+            crate::invoices::invoice_display_number(r.number),
+            r.total_cents,
+        )
+    }) else {
+        return Err(JobError::Fail("invoice not found".into()));
+    };
+    let link = crate::invoices::public_link(state, invoice_id);
+    if let (true, Some(phone)) = (o.whatsapp_opt_in, o.contact_phone.as_deref()) {
+        let msg = TemplateMessage {
+            to_e164: phone.to_string(),
+            template: templates::INVOICE,
+            language: wa_language(o.language.as_deref()).into(),
+            body_params: vec![
+                name.clone(),
+                number.clone(),
+                domain::format_rand(total),
+                link.clone(),
+            ],
+            button_payloads: vec![],
+        };
+        match state.cfg.whatsapp.send_template(&msg).await {
+            Ok(id) => {
+                record(
+                    &mut tx,
+                    sid,
+                    &o,
+                    "whatsapp",
+                    templates::INVOICE,
+                    phone,
+                    "sent",
+                    Some(&id),
+                    None,
+                )
+                .await?
+            }
+            Err(e) if e.is_temporary() => return Err(JobError::Retry(e.to_string())),
+            Err(e) => {
+                record(
+                    &mut tx,
+                    sid,
+                    &o,
+                    "whatsapp",
+                    templates::INVOICE,
+                    phone,
+                    "failed",
+                    None,
+                    Some(&e.to_string()),
+                )
+                .await?
+            }
+        }
+    } else if let Some(email) = o.contact_email.clone() {
+        let msg = EmailMessage {
+            to: vec![email.clone()],
+            subject: format!("Tax invoice {number} from {name}"),
+            text: format!(
+                "Tax invoice {number} for order {reference} ({}) from {name}: {link}",
+                domain::format_rand(total)
+            ),
+            html: None,
+            idempotency_key: Some(format!("invoice-{invoice_id}")),
+        };
+        match state.cfg.email.send(&msg).await {
+            Ok(id) => {
+                record(
+                    &mut tx,
+                    sid,
+                    &o,
+                    "email",
+                    templates::INVOICE,
+                    &email,
+                    "sent",
+                    Some(&id),
+                    None,
+                )
+                .await?
+            }
+            Err(e) if e.is_temporary() => return Err(JobError::Retry(e.to_string())),
+            Err(e) => {
+                record(
+                    &mut tx,
+                    sid,
+                    &o,
+                    "email",
+                    templates::INVOICE,
                     &email,
                     "failed",
                     None,

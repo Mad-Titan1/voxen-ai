@@ -421,6 +421,166 @@
         }
       }
     },
+    "/api/v1/accounting": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Accounting connections and who issues tax invoices.",
+        "operationId": "dashboard_get_accounting",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountingOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/accounting/sage": {
+      "post": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Connects Sage Business Cloud Accounting (South Africa) with the business's Sage login.\nThe password is encrypted before it is stored.",
+        "operationId": "dashboard_connect_sage",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SageConnectReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SageConnectRes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/accounting/settings": {
+      "patch": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Chooses who issues tax invoices, and the codes the accounting system needs.",
+        "operationId": "dashboard_update_accounting_settings",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AccountingSettingsReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountingOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/accounting/xero/start": {
+      "post": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Starts connecting Xero: returns the Xero sign-in page to send the browser to.",
+        "operationId": "dashboard_xero_start",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StartRes"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/accounting/{provider}": {
+      "delete": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Disconnects and forgets the login or tokens. Orders already sent keep their references.",
+        "operationId": "dashboard_disconnect",
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountingOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/accounting/{provider}/sync": {
+      "post": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Pulls customers, products, prices and stock now (runs in the background).",
+        "operationId": "dashboard_sync_now",
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountingOut"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/calls": {
       "get": {
         "tags": [
@@ -596,6 +756,33 @@
         ],
         "responses": {
           "200": {}
+        }
+      }
+    },
+    "/api/v1/credit-notes/{id}/pdf": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "A credit note as a PDF.",
+        "operationId": "dashboard_credit_note_pdf",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/pdf": {}
+            }
+          }
         }
       }
     },
@@ -781,6 +968,146 @@
                   "$ref": "#/components/schemas/CustomerFull"
                 }
               }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/invoices": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Tax invoices Voxen issued, newest first.",
+        "operationId": "dashboard_list_invoices",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvoiceList"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/invoices/{id}": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "One invoice with its lines and credit notes.",
+        "operationId": "dashboard_invoice_detail",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvoiceDetail"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/invoices/{id}/credit-notes": {
+      "post": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "Credits returned goods against an invoice.",
+        "operationId": "dashboard_create_credit_note",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreditNoteReq"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvoiceDetail"
+                }
+              }
+            }
+          },
+          "409": {}
+        }
+      }
+    },
+    "/api/v1/invoices/{id}/pdf": {
+      "get": {
+        "tags": [
+          "dashboard"
+        ],
+        "summary": "The invoice as a PDF.",
+        "operationId": "dashboard_invoice_pdf",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/pdf": {}
             }
           }
         }
@@ -2316,6 +2643,71 @@
   },
   "components": {
     "schemas": {
+      "AccountingOut": {
+        "type": "object",
+        "required": [
+          "connections",
+          "invoicing",
+          "sage_available",
+          "xero_available",
+          "can_edit"
+        ],
+        "properties": {
+          "can_edit": {
+            "type": "boolean"
+          },
+          "connections": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConnectionSummary"
+            }
+          },
+          "invoicing": {
+            "type": "string",
+            "description": "accounting (Sage/Xero makes invoices) | voxen (Voxen issues SARS tax invoices) | none"
+          },
+          "sage_available": {
+            "type": "boolean"
+          },
+          "xero_available": {
+            "type": "boolean"
+          }
+        }
+      },
+      "AccountingSettingsReq": {
+        "type": "object",
+        "properties": {
+          "invoicing": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "accounting | voxen | none"
+          },
+          "sage_tax_type_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "Sage tax type id for 15% sales."
+          },
+          "xero_sales_account": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Xero revenue account code (default 200)."
+          },
+          "xero_tax_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Xero tax type for 15% sales (default OUTPUT)."
+          }
+        }
+      },
       "ActionReq": {
         "type": "object",
         "required": [
@@ -2508,6 +2900,63 @@
           }
         }
       },
+      "CompanyOut": {
+        "type": "object",
+        "required": [
+          "id",
+          "name"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      },
+      "ConnectionSummary": {
+        "type": "object",
+        "required": [
+          "provider",
+          "status"
+        ],
+        "properties": {
+          "company_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "last_error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "last_sync_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "last_sync_counts": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "provider": {
+            "type": "string",
+            "description": "sage_za | xero"
+          },
+          "status": {
+            "type": "string",
+            "description": "disconnected | connecting | connected | error"
+          }
+        }
+      },
       "ContactReq": {
         "type": "object",
         "required": [
@@ -2634,6 +3083,97 @@
           "order_id": {
             "type": "string",
             "format": "uuid"
+          }
+        }
+      },
+      "CreditLine": {
+        "type": "object",
+        "required": [
+          "line",
+          "qty"
+        ],
+        "properties": {
+          "line": {
+            "type": "integer",
+            "description": "Position of the line on the invoice, from 0.",
+            "minimum": 0
+          },
+          "qty": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "CreditNoteOut": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/CreditNoteRow"
+          },
+          {
+            "type": "object",
+            "required": [
+              "display_number"
+            ],
+            "properties": {
+              "display_number": {
+                "type": "string"
+              }
+            }
+          }
+        ]
+      },
+      "CreditNoteReq": {
+        "type": "object",
+        "required": [
+          "lines",
+          "reason"
+        ],
+        "properties": {
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreditLine"
+            }
+          },
+          "reason": {
+            "type": "string",
+            "description": "Printed on the credit note, e.g. \"2 cases returned damaged\"."
+          }
+        }
+      },
+      "CreditNoteRow": {
+        "type": "object",
+        "required": [
+          "id",
+          "invoice_id",
+          "number",
+          "issued_at",
+          "reason",
+          "total_cents"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "invoice_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "issued_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "number": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "total_cents": {
+            "type": "integer",
+            "format": "int64"
           }
         }
       },
@@ -3217,6 +3757,153 @@
           }
         }
       },
+      "InvoiceDetail": {
+        "type": "object",
+        "required": [
+          "invoice",
+          "display_number",
+          "lines",
+          "credit_notes"
+        ],
+        "properties": {
+          "credit_notes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CreditNoteOut"
+            }
+          },
+          "display_number": {
+            "type": "string"
+          },
+          "invoice": {
+            "$ref": "#/components/schemas/InvoiceRow"
+          },
+          "lines": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InvoiceLine"
+            }
+          }
+        }
+      },
+      "InvoiceLine": {
+        "type": "object",
+        "required": [
+          "sku",
+          "description",
+          "qty",
+          "creditable_qty",
+          "unit_price_excl_vat_cents",
+          "line_total_excl_vat_cents"
+        ],
+        "properties": {
+          "creditable_qty": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Not yet credited."
+          },
+          "description": {
+            "type": "string"
+          },
+          "line_total_excl_vat_cents": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "qty": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "sku": {
+            "type": "string"
+          },
+          "unit_price_excl_vat_cents": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "InvoiceList": {
+        "type": "object",
+        "required": [
+          "invoices",
+          "total"
+        ],
+        "properties": {
+          "invoices": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InvoiceRow"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
+      "InvoiceRow": {
+        "type": "object",
+        "required": [
+          "id",
+          "number",
+          "issued_at",
+          "subtotal_cents",
+          "vat_cents",
+          "total_cents",
+          "credited_cents"
+        ],
+        "properties": {
+          "credited_cents": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Total of credit notes against it."
+          },
+          "customer_account_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "customer_name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "issued_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "number": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "order_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "subtotal_cents": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "total_cents": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "vat_cents": {
+            "type": "integer",
+            "format": "int64"
+          }
+        }
+      },
       "LineRes": {
         "type": "object",
         "required": [
@@ -3584,7 +4271,8 @@
           "vat_cents",
           "total_cents",
           "verified_caller",
-          "created_at"
+          "created_at",
+          "accounting_status"
         ],
         "properties": {
           "account_code": {
@@ -3592,6 +4280,21 @@
               "string",
               "null"
             ]
+          },
+          "accounting_error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "accounting_invoice_ref": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "accounting_status": {
+            "type": "string"
           },
           "call_id": {
             "type": [
@@ -3683,6 +4386,13 @@
           },
           "id": {
             "type": "string",
+            "format": "uuid"
+          },
+          "invoice_id": {
+            "type": [
+              "string",
+              "null"
+            ],
             "format": "uuid"
           },
           "order_number": {
@@ -4308,6 +5018,52 @@
           }
         }
       },
+      "SageConnectReq": {
+        "type": "object",
+        "required": [
+          "username",
+          "password"
+        ],
+        "properties": {
+          "company_id": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Needed when the login has more than one company."
+          },
+          "password": {
+            "type": "string"
+          },
+          "username": {
+            "type": "string",
+            "description": "The email you sign in to Sage Accounting with."
+          }
+        }
+      },
+      "SageConnectRes": {
+        "type": "object",
+        "required": [
+          "connected",
+          "companies",
+          "accounting"
+        ],
+        "properties": {
+          "accounting": {
+            "$ref": "#/components/schemas/AccountingOut"
+          },
+          "companies": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompanyOut"
+            },
+            "description": "When the login has several companies and none was chosen."
+          },
+          "connected": {
+            "type": "boolean"
+          }
+        }
+      },
       "SearchHit": {
         "type": "object",
         "required": [
@@ -4769,6 +5525,18 @@
           "supplier_id": {
             "type": "string",
             "format": "uuid"
+          }
+        }
+      },
+      "StartRes": {
+        "type": "object",
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Send the browser here."
           }
         }
       },

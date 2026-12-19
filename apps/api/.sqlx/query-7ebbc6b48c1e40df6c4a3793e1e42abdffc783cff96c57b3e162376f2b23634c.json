@@ -1,0 +1,36 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into credit_notes (supplier_id, invoice_id, number, issued_at, reason, subtotal_cents, vat_cents, total_cents, snapshot)\n         values ($1, $2, $3, $4, $5, $6, $7, $8, $9) returning id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "credit_notes",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Uuid",
+        "Int8",
+        "Timestamptz",
+        "Text",
+        "Int8",
+        "Int8",
+        "Int8",
+        "Jsonb"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "7ebbc6b48c1e40df6c4a3793e1e42abdffc783cff96c57b3e162376f2b23634c"
+}

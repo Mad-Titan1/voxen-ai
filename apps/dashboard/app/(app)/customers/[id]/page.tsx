@@ -129,7 +129,7 @@ function Account({ data, onSaved }: { data: Full; onSaved: (f: Full) => void }) 
   );
 }
 
-const emptyContact: Schemas["ContactReq"] = { name: "", phone: "", email: "", preferred_language: "en", can_order: true, can_hear_balance: false, whatsapp_opt_in: true };
+const emptyContact: Schemas["ContactReq"] = { name: "", phone: "", email: "", preferred_language: "en-ZA", can_order: true, can_hear_balance: false, whatsapp_opt_in: true };
 
 function ContactForm({ initial, onSubmit, onCancel, busy }: { initial: Schemas["ContactReq"]; onSubmit: (c: Schemas["ContactReq"]) => void; onCancel: () => void; busy: boolean }) {
   const [c, setC] = useState(initial);
@@ -151,10 +151,10 @@ function ContactForm({ initial, onSubmit, onCancel, busy }: { initial: Schemas["
         <Input type="email" value={c.email ?? ""} onChange={(e) => setC({ ...c, email: e.target.value })} />
       </Field>
       <Field label="Language">
-        <Select value={c.preferred_language ?? "en"} onChange={(e) => setC({ ...c, preferred_language: e.target.value })}>
-          <option value="en">English</option>
-          <option value="af">Afrikaans</option>
-          <option value="zu">isiZulu</option>
+        <Select value={c.preferred_language ?? "en-ZA"} onChange={(e) => setC({ ...c, preferred_language: e.target.value })}>
+          <option value="en-ZA">English</option>
+          <option value="af-ZA">Afrikaans</option>
+          <option value="zu-ZA">isiZulu</option>
         </Select>
       </Field>
       <div className="flex flex-col justify-end gap-1 text-sm sm:col-span-2">

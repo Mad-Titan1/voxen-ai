@@ -11,6 +11,7 @@ use sqlx::{Postgres, Transaction};
 use thiserror::Error;
 use uuid::Uuid;
 
+pub mod accounting;
 pub mod agent;
 pub mod auth;
 pub mod dash;

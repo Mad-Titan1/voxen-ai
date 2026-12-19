@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select id from customer_accounts where external_ref = $1\n         union all\n         select id from customer_accounts where $2::text is not null and account_code = $2 and external_ref is null\n         limit 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "35d229b2ec34456435345ae087c664967d2974235bc103fe20ef470d0fc81611"
+}

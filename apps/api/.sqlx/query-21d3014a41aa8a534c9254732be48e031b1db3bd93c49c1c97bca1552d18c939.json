@@ -1,0 +1,18 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update orders set accounting_status = $2, external_ref = coalesce($3, external_ref),\n           accounting_invoice_ref = coalesce($4, accounting_invoice_ref), accounting_error = $5, updated_at = now()\n         where id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "21d3014a41aa8a534c9254732be48e031b1db3bd93c49c1c97bca1552d18c939"
+}

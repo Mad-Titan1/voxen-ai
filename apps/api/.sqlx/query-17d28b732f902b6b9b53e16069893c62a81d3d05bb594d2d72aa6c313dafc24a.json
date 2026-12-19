@@ -1,0 +1,29 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into document_counters (supplier_id, kind, last_number) values ($1, $2, 1)\n         on conflict (supplier_id, kind) do update set last_number = document_counters.last_number + 1\n         returning last_number",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "last_number",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "document_counters",
+            "name": "last_number"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "17d28b732f902b6b9b53e16069893c62a81d3d05bb594d2d72aa6c313dafc24a"
+}

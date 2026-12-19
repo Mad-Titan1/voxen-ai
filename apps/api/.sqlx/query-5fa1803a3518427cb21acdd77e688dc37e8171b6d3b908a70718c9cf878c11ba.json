@@ -1,0 +1,35 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "insert into customer_accounts (supplier_id, account_code, business_name, vat_number, balance_cents, overdue_cents, credit_limit_cents, external_ref)\n         values ($1, $2, $3, $4, coalesce($5::bigint, 0), coalesce($6::bigint, 0), coalesce($7::bigint, 0), $8) returning id",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "id"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Int8",
+        "Int8",
+        "Int8",
+        "Text"
+      ]
+    },
+    "nullable": [
+      false
+    ]
+  },
+  "hash": "5fa1803a3518427cb21acdd77e688dc37e8171b6d3b908a70718c9cf878c11ba"
+}

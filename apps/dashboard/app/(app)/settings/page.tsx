@@ -593,27 +593,136 @@ function Connections({ s }: { s: S }) {
         {row("Email", i.email === "resend", i.email === "resend" ? "Resend" : "emails are logged, not sent")}
         {row("Google sign-in", i.google_sign_in, i.google_sign_in ? "" : "not set up")}
       </ul>
-      <AccountingConnections connections={i.accounting} />
+      <AccountingConnections />
     </Card>
   );
 }
 
+const PROVIDER: Record<string, string> = { sage_za: "Sage Business Cloud", xero: "Xero" };
+
 /** Sage and Xero (phase 7). */
-function AccountingConnections({ connections }: { connections: Record<string, unknown>[] }) {
+function AccountingConnections() {
+  const acct = useApi(() => ok(api.GET("/api/v1/accounting")), "accounting");
+  const act = useAction();
+  const [sage, setSage] = useState({ username: "", password: "", company_id: "" });
+  const [companies, setCompanies] = useState<Schemas["CompanyOut"][]>([]);
+  if (acct.error) return <ErrorBox>{acct.error}</ErrorBox>;
+  if (!acct.data) return <Loading />;
+  const a = acct.data;
+  const active = a.connections.find((c) => c.status !== "disconnected");
+  const provider = active?.provider ?? "";
+
+  const connectSage = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const res = await act.run(() =>
+      ok(api.POST("/api/v1/accounting/sage", { body: { username: sage.username, password: sage.password, company_id: sage.company_id || null } })),
+    );
+    if (!res) return;
+    setCompanies(res.companies);
+    if (res.connected) setSage({ username: "", password: "", company_id: "" });
+    acct.set(res.accounting);
+  };
+  const startXero = async () => {
+    const res = await act.run(() => ok(api.POST("/api/v1/accounting/xero/start")));
+    // Xero's sign-in is a full-page redirect.
+    if (res) window.location.assign(res.url);
+  };
+  const sync = async () => {
+    const res = await act.run(() => ok(api.POST("/api/v1/accounting/{provider}/sync", { params: { path: { provider } } })));
+    if (res) acct.set(res);
+  };
+  const disconnect = async () => {
+    if (!window.confirm(`Disconnect ${PROVIDER[provider] ?? provider}? Orders stop going to it until you connect again.`)) return;
+    const res = await act.run(() => ok(api.DELETE("/api/v1/accounting/{provider}", { params: { path: { provider } } })));
+    if (res) acct.set(res);
+  };
+  const setInvoicing = async (invoicing: string) => {
+    const res = await act.run(() => ok(api.PATCH("/api/v1/accounting/settings", { body: { invoicing } })));
+    if (res) acct.set(res);
+  };
+
   return (
     <div className="mt-4 border-t border-zinc-100 pt-4 text-sm">
       <h3 className="mb-2 font-semibold">Accounting</h3>
-      {connections.length ? (
-        <ul className="space-y-1">
-          {connections.map((c, n) => (
-            <li key={n}>
-              {str(c.provider)} <span className="text-zinc-500">{str(c.status)}</span>
-            </li>
-          ))}
-        </ul>
+      {active ? (
+        <div className="space-y-2">
+          <p>
+            <span className="font-medium">{PROVIDER[active.provider] ?? active.provider}</span>{" "}
+            {active.company_name ? <span className="text-zinc-500">({active.company_name})</span> : null}{" "}
+            <Badge tone={active.status === "connected" ? "green" : active.status === "error" ? "red" : "amber"}>{active.status}</Badge>
+          </p>
+          {active.last_error ? <ErrorBox>{active.last_error}</ErrorBox> : null}
+          <p className="text-zinc-500">
+            Last sync: {active.last_sync_at ? dateTime(active.last_sync_at) : "not yet"}. Customers, products, prices and stock come across automatically.
+          </p>
+          {a.can_edit ? (
+            <div className="flex flex-wrap gap-2">
+              <Button variant="secondary" busy={act.busy} onClick={sync}>
+                Sync now
+              </Button>
+              <Button variant="secondary" busy={act.busy} onClick={disconnect}>
+                Disconnect
+              </Button>
+            </div>
+          ) : null}
+        </div>
+      ) : a.can_edit ? (
+        <div className="grid gap-4 sm:grid-cols-2">
+          <form onSubmit={connectSage} className="space-y-2 rounded-lg p-3 ring-1 ring-zinc-200">
+            <p className="font-medium">Sage Business Cloud Accounting (South Africa)</p>
+            {a.sage_available ? (
+              <>
+                <Field label="Sage email">
+                  <Input type="email" autoComplete="off" required value={sage.username} onChange={(e) => setSage({ ...sage, username: e.target.value })} />
+                </Field>
+                <Field label="Sage password">
+                  <Input type="password" autoComplete="new-password" required value={sage.password} onChange={(e) => setSage({ ...sage, password: e.target.value })} />
+                </Field>
+                {companies.length ? (
+                  <Field label="Company">
+                    <Select value={sage.company_id} onChange={(e) => setSage({ ...sage, company_id: e.target.value })} required>
+                      <option value="">Choose…</option>
+                      {companies.map((c) => (
+                        <option key={c.id} value={c.id}>
+                          {c.name}
+                        </option>
+                      ))}
+                    </Select>
+                  </Field>
+                ) : null}
+                <p className="text-xs text-zinc-500">Tip: make a separate Sage user for Voxen. The password is stored encrypted.</p>
+                <Button type="submit" busy={act.busy}>
+                  Connect Sage
+                </Button>
+              </>
+            ) : (
+              <p className="text-zinc-500">Not set up on this server yet (SAGE_ZA_API_KEY).</p>
+            )}
+          </form>
+          <div className="space-y-2 rounded-lg p-3 ring-1 ring-zinc-200">
+            <p className="font-medium">Xero</p>
+            {a.xero_available ? (
+              <Button busy={act.busy} onClick={startXero}>
+                Connect Xero
+              </Button>
+            ) : (
+              <p className="text-zinc-500">Not set up on this server yet (XERO_CLIENT_ID).</p>
+            )}
+          </div>
+        </div>
       ) : (
         <p className="text-zinc-500">Not connected.</p>
       )}
+      <div className="mt-4">
+        <Field label="Who makes tax invoices?">
+          <Select className="w-auto" value={a.invoicing} disabled={!a.can_edit || act.busy} onChange={(e) => void setInvoicing(e.target.value)}>
+            <option value="accounting">Sage or Xero (when connected)</option>
+            <option value="voxen">Voxen (SARS tax invoices INV-000001…)</option>
+            <option value="none">Nobody (we invoice another way)</option>
+          </Select>
+        </Field>
+      </div>
+      <ErrorBox>{act.error}</ErrorBox>
     </div>
   );
 }

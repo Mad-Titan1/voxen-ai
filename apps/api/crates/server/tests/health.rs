@@ -31,3 +31,20 @@ async fn openapi_lists_health(pool: PgPool) {
     let json: serde_json::Value = serde_json::from_slice(&body).unwrap();
     assert!(json["paths"]["/health"].is_object());
 }
+
+#[test]
+fn operation_ids_are_unique() {
+    use utoipa::OpenApi;
+    let doc = server::ApiDoc::openapi();
+    let mut seen = std::collections::HashSet::new();
+    for item in doc.paths.paths.values() {
+        for op in [&item.get, &item.post, &item.put, &item.patch, &item.delete]
+            .into_iter()
+            .flatten()
+        {
+            if let Some(id) = &op.operation_id {
+                assert!(seen.insert(id.clone()), "duplicate operationId {id}");
+            }
+        }
+    }
+}

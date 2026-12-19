@@ -1,0 +1,24 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select id from products where external_ref = $1\n         union all\n         select id from products where sku = $2 and external_ref is null\n         limit 1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id",
+        "type_info": "Uuid",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null
+    ]
+  },
+  "hash": "898dc4ed93057a9ecfce8244787d5c4871418aed2bb9dac4bfa76aaa7f6eeb48"
+}

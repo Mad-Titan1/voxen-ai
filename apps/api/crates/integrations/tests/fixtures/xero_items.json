@@ -1,0 +1,20 @@
+{
+  "Items": [
+    {
+      "ItemID": "1f6e0000-0000-4000-8000-0000000000a1",
+      "Code": "MZ1001",
+      "Name": "Coca-Cola Original 2L",
+      "IsSold": true,
+      "IsTrackedAsInventory": true,
+      "QuantityOnHand": 48.0000,
+      "SalesDetails": { "UnitPrice": 19.99, "AccountCode": "200", "TaxType": "OUTPUT" }
+    },
+    {
+      "ItemID": "1f6e0000-0000-4000-8000-0000000000a2",
+      "Code": "PACKAGING",
+      "Name": "Packaging we buy",
+      "IsSold": false,
+      "PurchaseDetails": { "UnitPrice": 3.5 }
+    }
+  ]
+}

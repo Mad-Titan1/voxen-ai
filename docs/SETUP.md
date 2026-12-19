@@ -193,6 +193,38 @@ by putting `REQUIRE_TOTP=false` in `.env`. In production it is always on for own
 Google sign-in only works for emails that already have a Voxen account (invite people
 from **Settings → Team**).
 
+## Phase 7: Sage or Xero (optional, for testing with a real accounting system)
+
+You can try everything without keys: set `ACCOUNTING_FAKE=true` in `.env` and
+Voxen uses a pretend accounting system. For the real thing:
+
+**Sage Business Cloud Accounting (South Africa)**
+1. Go to https://www.sage.com/en-za/ and start a free 30-day trial of Sage
+   Business Cloud Accounting (use made-up test data only).
+2. Ask Sage for an API key: in Sage, open **Help** (the ? icon) → **Contact us**
+   and request "an API key for an integration" (Sage SA issues these by email).
+3. Put it in `.env` as `SAGE_ZA_API_KEY=...`.
+4. In the Voxen dashboard: **Settings → Connections → Connect Sage**, and sign in
+   with the Sage trial's email and password.
+
+**Xero**
+1. Sign up for a free Xero account at https://www.xero.com/za/ and choose the
+   **Demo Company** (it's free and full of fake data).
+2. Go to https://developer.xero.com/app/manage → **New app**.
+   - Integration type: **Web app**
+   - Company or application URL: `http://localhost:3000`
+   - Redirect URI: `http://localhost:8080/oauth/xero/callback`
+3. Open the app → **Configuration** → **Generate a secret**.
+4. Put the **Client id** in `XERO_CLIENT_ID` and the secret in `XERO_CLIENT_SECRET`.
+5. Restart the API, then **Settings → Connections → Connect Xero** and pick the
+   Demo Company.
+
+Customers and products sync within a minute and then every 30 minutes. Confirmed
+orders go across as sales orders (Sage) or draft invoices (Xero); dispatch turns them
+into tax invoices. If you'd rather Voxen issue SARS tax invoices itself, choose
+"Voxen" under **Who makes tax invoices?** (your VAT number and address must be set
+under Settings → Business).
+
 ## Keys for later phases
 
 When we reach each phase, this guide gets the exact steps and the `.env` line each

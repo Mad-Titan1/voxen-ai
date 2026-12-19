@@ -1,0 +1,20 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update customer_accounts set external_ref = $2, business_name = $3, vat_number = coalesce($4, vat_number),\n           balance_cents = coalesce($5, balance_cents), overdue_cents = coalesce($6, overdue_cents),\n           credit_limit_cents = coalesce($7, credit_limit_cents), updated_at = now()\n         where id = $1 and (external_ref is distinct from $2 or business_name is distinct from $3\n           or ($4::text is not null and vat_number is distinct from $4)\n           or ($5::bigint is not null and balance_cents is distinct from $5)\n           or ($6::bigint is not null and overdue_cents is distinct from $6)\n           or ($7::bigint is not null and credit_limit_cents is distinct from $7))",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Text",
+        "Text",
+        "Text",
+        "Int8",
+        "Int8",
+        "Int8"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "92d7710797b9c1a2c94770e44c246fea54587676070efa3122668e607cbe6d41"
+}

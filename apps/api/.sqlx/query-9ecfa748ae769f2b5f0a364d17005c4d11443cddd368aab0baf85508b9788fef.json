@@ -1,0 +1,19 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update accounting_connections set access_token_enc = $2, refresh_token_enc = $3, token_expires_at = $4,\n           tenant_ref = coalesce($5, tenant_ref), company_name = coalesce($6, company_name),\n           status = 'connected', last_error = null, updated_at = now()\n         where id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Bytea",
+        "Bytea",
+        "Timestamptz",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "9ecfa748ae769f2b5f0a364d17005c4d11443cddd368aab0baf85508b9788fef"
+}

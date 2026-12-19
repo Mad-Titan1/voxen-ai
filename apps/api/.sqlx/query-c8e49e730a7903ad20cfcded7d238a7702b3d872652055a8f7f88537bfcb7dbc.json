@@ -1,0 +1,14 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update accounting_connections set status = 'disconnected', access_token_enc = null, refresh_token_enc = null,\n           username_enc = null, password_enc = null, oauth_state = null, token_expires_at = null, updated_at = now()\n         where provider = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Text"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "c8e49e730a7903ad20cfcded7d238a7702b3d872652055a8f7f88537bfcb7dbc"
+}

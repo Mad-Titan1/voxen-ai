@@ -10,6 +10,7 @@ name = "voxen-api"
 path = "src/main.rs"
 
 [dependencies]
+thiserror.workspace = true
 anyhow.workspace = true
 chrono.workspace = true
 domain.workspace = true

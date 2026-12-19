@@ -1,0 +1,196 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "select o.id as \"id!\", o.order_number, o.status as \"status!\", o.accounting_status as \"accounting_status!\",\n                  o.accounting_error, o.external_ref,\n                  o.accounting_invoice_ref, o.customer_account_id, a.external_ref as \"customer_ext_ref?\",\n                  a.business_name as \"customer_name?\", o.created_at as \"created_at!\", o.dispatched_at,\n                  o.subtotal_cents as \"subtotal_cents!\", o.vat_cents as \"vat_cents!\", o.total_cents as \"total_cents!\"\n           from orders o left join customer_accounts a on a.id = o.customer_account_id where o.id = $1",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "id!",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "id"
+          }
+        }
+      },
+      {
+        "ordinal": 1,
+        "name": "order_number",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "order_number"
+          }
+        }
+      },
+      {
+        "ordinal": 2,
+        "name": "status!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "status"
+          }
+        }
+      },
+      {
+        "ordinal": 3,
+        "name": "accounting_status!",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "accounting_status"
+          }
+        }
+      },
+      {
+        "ordinal": 4,
+        "name": "accounting_error",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "accounting_error"
+          }
+        }
+      },
+      {
+        "ordinal": 5,
+        "name": "external_ref",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "external_ref"
+          }
+        }
+      },
+      {
+        "ordinal": 6,
+        "name": "accounting_invoice_ref",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "accounting_invoice_ref"
+          }
+        }
+      },
+      {
+        "ordinal": 7,
+        "name": "customer_account_id",
+        "type_info": "Uuid",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "customer_account_id"
+          }
+        }
+      },
+      {
+        "ordinal": 8,
+        "name": "customer_ext_ref?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "external_ref"
+          }
+        }
+      },
+      {
+        "ordinal": 9,
+        "name": "customer_name?",
+        "type_info": "Text",
+        "origin": {
+          "Table": {
+            "table": "customer_accounts",
+            "name": "business_name"
+          }
+        }
+      },
+      {
+        "ordinal": 10,
+        "name": "created_at!",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "created_at"
+          }
+        }
+      },
+      {
+        "ordinal": 11,
+        "name": "dispatched_at",
+        "type_info": "Timestamptz",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "dispatched_at"
+          }
+        }
+      },
+      {
+        "ordinal": 12,
+        "name": "subtotal_cents!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "subtotal_cents"
+          }
+        }
+      },
+      {
+        "ordinal": 13,
+        "name": "vat_cents!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "vat_cents"
+          }
+        }
+      },
+      {
+        "ordinal": 14,
+        "name": "total_cents!",
+        "type_info": "Int8",
+        "origin": {
+          "Table": {
+            "table": "orders",
+            "name": "total_cents"
+          }
+        }
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Uuid"
+      ]
+    },
+    "nullable": [
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      true,
+      false,
+      true,
+      true,
+      true,
+      true,
+      true
+    ]
+  },
+  "hash": "c868177b8bd27273d42c0272e609b11b2b590fbbd43ec290b15130480c376e97"
+}

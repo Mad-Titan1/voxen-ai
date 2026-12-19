@@ -33,6 +33,7 @@ const NAV = [
   { href: "/calls", label: "Calls" },
   { href: "/customers", label: "Customers" },
   { href: "/products", label: "Products" },
+  { href: "/invoices", label: "Invoices" },
   { href: "/tasks", label: "Tasks" },
   { href: "/reports", label: "Reports" },
   { href: "/settings", label: "Settings" },

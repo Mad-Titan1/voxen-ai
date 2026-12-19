@@ -18,6 +18,7 @@ const ACTION_LABELS: Record<string, { label: string; variant?: "primary" | "seco
   release_hold: { label: "Release hold", confirm: "Release this hold? The order goes ahead as normal." },
   mark_picked: { label: "Mark picked" },
   mark_dispatched: { label: "Mark dispatched" },
+  push_to_accounting: { label: "Send to accounting", variant: "secondary" },
   cancel: { label: "Cancel order", variant: "danger", confirm: "Cancel this order? This can't be undone." },
 };
 
@@ -207,11 +208,19 @@ export default function OrderPage() {
                   <dd>{dateTime(h.dispatched_at)}</dd>
                 </div>
               ) : null}
-              {h.external_ref ? (
-                <div>
-                  <dt className="text-zinc-500">Accounting reference</dt>
-                  <dd>{h.external_ref}</dd>
-                </div>
+              <div>
+                <dt className="text-zinc-500">Accounting</dt>
+                <dd>
+                  {words(h.accounting_status)}
+                  {h.external_ref ? ` · ${h.external_ref}` : ""}
+                  {h.accounting_invoice_ref ? ` · invoice ${h.accounting_invoice_ref}` : ""}
+                  {h.accounting_error ? <span className="mt-1 block text-red-700">{h.accounting_error}</span> : null}
+                </dd>
+              </div>
+              {h.invoice_id ? (
+                <Link className="block text-emerald-800 underline" href={`/invoices/${h.invoice_id}`}>
+                  Tax invoice
+                </Link>
               ) : null}
               {h.customer_account_id ? (
                 <Link className="block text-emerald-800 underline" href={`/customers/${h.customer_account_id}`}>

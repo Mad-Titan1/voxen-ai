@@ -1,0 +1,15 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "update accounting_connections set last_sync_at = now(), last_sync_counts = $2,\n           status = 'connected', last_error = null, updated_at = now() where id = $1",
+  "describe": {
+    "columns": [],
+    "parameters": {
+      "Left": [
+        "Uuid",
+        "Jsonb"
+      ]
+    },
+    "nullable": []
+  },
+  "hash": "5ab7dac74536ce2e3ea36afe8328dd535ba57815333dfc342c4ab407ad1c41b9"
+}

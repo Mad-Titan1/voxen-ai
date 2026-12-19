@@ -1,0 +1,27 @@
+{
+  "Id": "fixture",
+  "Status": "OK",
+  "Contacts": [
+    {
+      "ContactID": "8d3c4b2a-0000-4000-8000-000000000001",
+      "ContactStatus": "ACTIVE",
+      "Name": "Thabo's Spaza (fixture)",
+      "AccountNumber": "SPAZ001",
+      "TaxNumber": "4123456789",
+      "EmailAddress": "thabo@example.test",
+      "IsCustomer": true,
+      "Phones": [
+        { "PhoneType": "DEFAULT", "PhoneNumber": "", "PhoneAreaCode": "", "PhoneCountryCode": "" },
+        { "PhoneType": "MOBILE", "PhoneNumber": "1234567", "PhoneAreaCode": "82", "PhoneCountryCode": "27" }
+      ],
+      "Balances": { "AccountsReceivable": { "Outstanding": 12500.50, "Overdue": 200.00 } }
+    },
+    {
+      "ContactID": "8d3c4b2a-0000-4000-8000-000000000002",
+      "ContactStatus": "ARCHIVED",
+      "Name": "Closed Cafe (fixture)",
+      "IsCustomer": true,
+      "Phones": []
+    }
+  ]
+}
